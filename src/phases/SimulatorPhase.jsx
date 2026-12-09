@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import ControlEngine from '../core/controlEngine'
 import Dashboard from '../dashboard/Dashboard'
+import { SCENARIOS } from '../core/constants'
 import './SimulatorPhase.css'
 
 /**
@@ -11,7 +12,7 @@ import './SimulatorPhase.css'
 export default function SimulatorPhase() {
   const [engine] = useState(() => new ControlEngine())
   const [scenario, setScenario] = useState({
-    wellSalinity: 600,
+    wellSalinity: SCENARIOS.wellSalinity.default,
     sunHours: 10,
     farmCount: 1
   })

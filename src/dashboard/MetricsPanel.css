@@ -84,9 +84,9 @@
 }
 
 .metric-icon {
-  font-size: 32px;
+  display: flex;
+  justify-content: center;
   margin-bottom: 10px;
-  display: block;
   animation: slideUpFade 0.6s ease-out;
 }
 

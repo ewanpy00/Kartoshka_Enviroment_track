@@ -36,8 +36,11 @@
   --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
 }
 
+/* Dark palette lives in one place and is applied by two selectors below:
+   the system preference (unless the user explicitly picked light) and an
+   explicit [data-theme='dark'] set by the header toggle. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --bg-primary: #0f172a;
     --bg-secondary: #1e293b;
     --bg-tertiary: #334155;
@@ -62,6 +65,32 @@
     --danger: #f87171;
     --danger-light: #7f1d1d;
   }
+}
+
+:root[data-theme='dark'] {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-tertiary: #334155;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border: #475569;
+  --border-strong: #64748b;
+
+  --accent: #14b8a6;
+  --accent-light: #134e4a;
+  --accent-dark: #5eead4;
+
+  --terracotta: #fb923c;
+  --terracotta-light: #7c2d12;
+  --terracotta-dark: #fdba74;
+
+  --success: #34d399;
+  --success-light: #064e3b;
+  --warning: #fbbf24;
+  --warning-light: #78350f;
+  --danger: #f87171;
+  --danger-light: #7f1d1d;
 }
 
 * {

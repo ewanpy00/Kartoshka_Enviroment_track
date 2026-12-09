@@ -1,7 +1,15 @@
 import { useState } from 'react'
 import Dashboard from './dashboard/Dashboard'
 import SimulatorPhase from './phases/SimulatorPhase'
+import Select from './components/Select'
+import ThemeToggle from './components/ThemeToggle'
 import './App.css'
+
+const PHASES = [
+  { value: 'simulator', label: 'Phase 1: Simulator' },
+  { value: 'hardware', label: 'Phase 2: Hardware', hint: 'Coming soon' },
+  { value: 'farm', label: 'Phase 3: Real Farm', hint: 'Coming soon' }
+]
 
 export default function App() {
   const [currentPhase, setCurrentPhase] = useState('simulator')
@@ -14,17 +22,20 @@ export default function App() {
             <h1>Liwa Farms</h1>
             <p className="tagline">Closed-Loop Salinity Solution</p>
           </div>
-          <div className="phase-selector">
-            <label htmlFor="phase-dropdown">Phase:</label>
-            <select
-              id="phase-dropdown"
-              value={currentPhase}
-              onChange={(e) => setCurrentPhase(e.target.value)}
-            >
-              <option value="simulator">Phase 1: Simulator</option>
-              <option value="hardware">Phase 2: Hardware (Coming soon)</option>
-              <option value="farm">Phase 3: Real Farm (Coming soon)</option>
-            </select>
+          <div className="header-actions">
+            <ThemeToggle />
+            <div className="phase-selector">
+              <span className="phase-selector-label" id="phase-label">
+                Phase:
+              </span>
+              <Select
+                id="phase-dropdown"
+                label="Simulation phase"
+                value={currentPhase}
+                onChange={setCurrentPhase}
+                options={PHASES}
+              />
+            </div>
           </div>
         </div>
       </header>

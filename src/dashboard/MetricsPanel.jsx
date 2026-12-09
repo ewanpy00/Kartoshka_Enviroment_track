@@ -1,6 +1,9 @@
+import { Mountain, Sprout, Shell, Sun, Coins, TrendingUp } from 'lucide-react'
 import { ControlEngine } from '../core/controlEngine'
 import { FARM_DATA } from '../core/constants'
 import './MetricsPanel.css'
+
+const ICON = { size: 28, strokeWidth: 1.75 }
 
 export default function MetricsPanel({ wellSalinity, farmCount, sunHours, revenue, soilHealth, pumpStatus }) {
   const engine = new ControlEngine()
@@ -16,7 +19,9 @@ export default function MetricsPanel({ wellSalinity, farmCount, sunHours, revenu
 
       <div className="metrics-grid">
         <div className="metric">
-          <div className="metric-icon">🧂</div>
+          <div className="metric-icon" style={{ color: 'var(--success)' }}>
+            <Mountain {...ICON} />
+          </div>
           <div className="metric-value" style={{ color: 'var(--success)' }}>
             {saltRemoved} kg
           </div>
@@ -25,7 +30,9 @@ export default function MetricsPanel({ wellSalinity, farmCount, sunHours, revenu
         </div>
 
         <div className="metric">
-          <div className="metric-icon">🌱</div>
+          <div className="metric-icon" style={{ color: 'var(--accent)' }}>
+            <Sprout {...ICON} />
+          </div>
           <div className="metric-value" style={{ color: 'var(--accent)' }}>
             {dailyRevenue.salicornia.toFixed(0)} AED
           </div>
@@ -36,7 +43,9 @@ export default function MetricsPanel({ wellSalinity, farmCount, sunHours, revenu
         </div>
 
         <div className="metric">
-          <div className="metric-icon">🦐</div>
+          <div className="metric-icon" style={{ color: 'var(--accent)' }}>
+            <Shell {...ICON} />
+          </div>
           <div className="metric-value" style={{ color: 'var(--accent)' }}>
             {dailyRevenue.shrimp.toFixed(0)} AED
           </div>
@@ -47,7 +56,9 @@ export default function MetricsPanel({ wellSalinity, farmCount, sunHours, revenu
         </div>
 
         <div className="metric">
-          <div className="metric-icon">⛲️</div>
+          <div className="metric-icon" style={{ color: 'var(--accent)' }}>
+            <Sun {...ICON} />
+          </div>
           <div className="metric-value" style={{ color: 'var(--accent)' }}>
             {dailyRevenue.salt.toFixed(0)} AED
           </div>
@@ -58,7 +69,9 @@ export default function MetricsPanel({ wellSalinity, farmCount, sunHours, revenu
         </div>
 
         <div className="metric highlight">
-          <div className="metric-icon">💰</div>
+          <div className="metric-icon" style={{ color: 'var(--warning)' }}>
+            <Coins {...ICON} />
+          </div>
           <div className="metric-value" style={{ color: 'var(--warning)' }}>
             {dailyRevenue.total.toFixed(0)} AED
           </div>
@@ -67,7 +80,9 @@ export default function MetricsPanel({ wellSalinity, farmCount, sunHours, revenu
         </div>
 
         <div className="metric highlight">
-          <div className="metric-icon">📈</div>
+          <div className="metric-icon" style={{ color: 'var(--terracotta)' }}>
+            <TrendingUp {...ICON} />
+          </div>
           <div className="metric-value">
             {(dailyRevenue.total * 365).toFixed(0)} AED
           </div>

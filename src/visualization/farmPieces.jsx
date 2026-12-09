@@ -1,0 +1,427 @@
+import { useMemo, useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import * as THREE from 'three'
+import { seeded } from './farmLayout'
+
+/* ------------------------------------------------------------------ *
+ * Scale reference. A 1.75 m person is the fastest way to read the
+ * size of everything else in the scene.
+ * ------------------------------------------------------------------ */
+export function Person({ position = [0, 0, 0], rotation = 0, color = '#1e293b' }) {
+  return (
+    <group position={position} rotation-y={rotation}>
+      <mesh castShadow position={[0, 0.42, 0]}>
+        <cylinderGeometry args={[0.13, 0.15, 0.84, 7]} />
+        <meshStandardMaterial color="#334155" roughness={0.9} />
+      </mesh>
+      <mesh castShadow position={[0, 1.12, 0]}>
+        <capsuleGeometry args={[0.2, 0.42, 4, 8]} />
+        <meshStandardMaterial color={color} roughness={0.85} />
+      </mesh>
+      <mesh castShadow position={[0, 1.62, 0]}>
+        <sphereGeometry args={[0.13, 12, 12]} />
+        <meshStandardMaterial color="#d8b48a" roughness={0.8} />
+      </mesh>
+    </group>
+  )
+}
+
+/* ------------------------------------------------------------------ *
+ * Date palm, ~9 m to the crown.
+ * ------------------------------------------------------------------ */
+export function Palm({ position = [0, 0, 0], height = 9, seed = 1 }) {
+  const fronds = useMemo(() => {
+    const rand = seeded(seed)
+    return Array.from({ length: 9 }, (_, i) => ({
+      angle: (i / 9) * Math.PI * 2 + rand() * 0.3,
+      droop: 0.5 + rand() * 0.45,
+      length: 2.5 + rand() * 1.1,
+      shade: 0.75 + rand() * 0.35
+    }))
+  }, [seed])
+
+  return (
+    <group position={position}>
+      <mesh castShadow position={[0, height / 2, 0]}>
+        <cylinderGeometry args={[0.21, 0.34, height, 9]} />
+        <meshStandardMaterial color="#8a6b4f" roughness={0.95} />
+      </mesh>
+
+      <group position={[0, height, 0]}>
+        {fronds.map((f, i) => (
+          <group key={i} rotation-y={f.angle} rotation-z={f.droop}>
+            <mesh castShadow position={[f.length / 2, 0, 0]}>
+              <boxGeometry args={[f.length, 0.07, 0.52]} />
+              <meshStandardMaterial
+                color={new THREE.Color('#2f7d4f').multiplyScalar(f.shade)}
+                roughness={0.85}
+              />
+            </mesh>
+          </group>
+        ))}
+        <mesh castShadow position={[0, -0.35, 0]}>
+          <sphereGeometry args={[0.52, 10, 10]} />
+          <meshStandardMaterial color="#b58a3c" roughness={0.9} />
+        </mesh>
+      </group>
+    </group>
+  )
+}
+
+/* ------------------------------------------------------------------ *
+ * Zone 1 — well head: pad, pump housing, riser.
+ * ------------------------------------------------------------------ */
+export function WellHead({ position = [0, 0, 0] }) {
+  return (
+    <group position={position}>
+      <mesh receiveShadow position={[0, 0.08, 0]}>
+        <boxGeometry args={[9, 0.16, 9]} />
+        <meshStandardMaterial color="#b9b2a4" roughness={0.95} />
+      </mesh>
+      <mesh castShadow receiveShadow position={[0, 1.4, 0]}>
+        <boxGeometry args={[3.2, 2.5, 2.6]} />
+        <meshStandardMaterial color="#e2e8f0" roughness={0.75} />
+      </mesh>
+      <mesh castShadow position={[0, 2.78, 0]}>
+        <boxGeometry args={[3.5, 0.3, 2.9]} />
+        <meshStandardMaterial color="#64748b" roughness={0.7} metalness={0.3} />
+      </mesh>
+      {/* riser from the borehole */}
+      <mesh castShadow position={[2.1, 1.0, 0]}>
+        <cylinderGeometry args={[0.17, 0.17, 2.0, 12]} />
+        <meshStandardMaterial color="#94a3b8" metalness={0.55} roughness={0.4} />
+      </mesh>
+      <mesh castShadow position={[2.6, 2.0, 0]} rotation-z={Math.PI / 2}>
+        <cylinderGeometry args={[0.17, 0.17, 1.2, 12]} />
+        <meshStandardMaterial color="#94a3b8" metalness={0.55} roughness={0.4} />
+      </mesh>
+    </group>
+  )
+}
+
+/* ------------------------------------------------------------------ *
+ * Zone 2 — date palm grove on an irrigated pad.
+ * ------------------------------------------------------------------ */
+export function PalmGrove({ position = [0, 0, 0] }) {
+  const palms = useMemo(() => {
+    const rand = seeded(7)
+    const out = []
+    for (let col = 0; col < 3; col++) {
+      for (let row = 0; row < 3; row++) {
+        out.push({
+          x: (col - 1) * 4.2 + (rand() - 0.5) * 0.7,
+          z: (row - 1) * 5.2 + (rand() - 0.5) * 0.7,
+          height: 7.6 + rand() * 2.6,
+          seed: 11 + col * 3 + row
+        })
+      }
+    }
+    return out
+  }, [])
+
+  return (
+    <group position={position}>
+      <mesh receiveShadow position={[0, 0.05, 0]}>
+        <boxGeometry args={[13.5, 0.1, 17]} />
+        <meshStandardMaterial color="#8d7a5c" roughness={1} />
+      </mesh>
+      {palms.map((p, i) => (
+        <group key={i}>
+          <mesh receiveShadow position={[p.x, 0.12, p.z]}>
+            <cylinderGeometry args={[1.5, 1.5, 0.12, 14]} />
+            <meshStandardMaterial color="#6f5f45" roughness={1} />
+          </mesh>
+          <Palm position={[p.x, 0.12, p.z]} height={p.height} seed={p.seed} />
+        </group>
+      ))}
+    </group>
+  )
+}
+
+/* ------------------------------------------------------------------ *
+ * Zone 3 — raised Salicornia beds.
+ * ------------------------------------------------------------------ */
+export function SalicorniaBeds({ position = [0, 0, 0], vigour = 1 }) {
+  const rows = useMemo(() => {
+    const rand = seeded(23)
+    return Array.from({ length: 4 }, (_, r) => ({
+      z: (r - 1.5) * 4.1,
+      plants: Array.from({ length: 16 }, (__, p) => ({
+        x: (p - 7.5) * 0.78,
+        scale: 0.7 + rand() * 0.6
+      }))
+    }))
+  }, [])
+
+  return (
+    <group position={position}>
+      {rows.map((row, r) => (
+        <group key={r} position={[0, 0, row.z]}>
+          <mesh receiveShadow castShadow position={[0, 0.22, 0]}>
+            <boxGeometry args={[13.5, 0.44, 2.9]} />
+            <meshStandardMaterial color="#9a8560" roughness={1} />
+          </mesh>
+          <mesh receiveShadow position={[0, 0.45, 0]}>
+            <boxGeometry args={[12.9, 0.05, 2.4]} />
+            <meshStandardMaterial color="#6b5a3e" roughness={1} />
+          </mesh>
+          {row.plants.map((plant, p) => (
+            <mesh
+              key={p}
+              castShadow
+              position={[plant.x, 0.48 + plant.scale * 0.22 * vigour, 0]}
+              scale={[1, vigour, 1]}
+            >
+              <coneGeometry args={[0.2, plant.scale * 0.52, 6]} />
+              <meshStandardMaterial color="#8fbf3f" roughness={0.8} />
+            </mesh>
+          ))}
+        </group>
+      ))}
+    </group>
+  )
+}
+
+/* ------------------------------------------------------------------ *
+ * Zone 4 — shrimp basin, 18 x 12 m with earth berms.
+ * ------------------------------------------------------------------ */
+export function ShrimpBasin({ position = [0, 0, 0], level = 1 }) {
+  const water = useRef()
+
+  useFrame(({ clock }) => {
+    if (!water.current) return
+    // Gentle swell so the surface does not read as a flat plastic slab.
+    water.current.position.y = 0.52 + Math.sin(clock.elapsedTime * 0.8) * 0.012
+  })
+
+  return (
+    <group position={position}>
+      {/* berm ring */}
+      {[
+        { args: [14, 1.1, 1.5], pos: [0, 0.55, 5.8] },
+        { args: [14, 1.1, 1.5], pos: [0, 0.55, -5.8] },
+        { args: [1.5, 1.1, 13], pos: [6.25, 0.55, 0] },
+        { args: [1.5, 1.1, 13], pos: [-6.25, 0.55, 0] }
+      ].map((b, i) => (
+        <mesh key={i} castShadow receiveShadow position={b.pos}>
+          <boxGeometry args={b.args} />
+          <meshStandardMaterial color="#9b8763" roughness={1} />
+        </mesh>
+      ))}
+
+      <mesh receiveShadow position={[0, 0.06, 0]}>
+        <boxGeometry args={[12.6, 0.12, 11.4]} />
+        <meshStandardMaterial color="#5c4f38" roughness={1} />
+      </mesh>
+
+      <mesh ref={water} position={[0, 0.52, 0]} receiveShadow>
+        <boxGeometry args={[12.5, Math.max(0.2, level * 0.85), 11.2]} />
+        <meshStandardMaterial
+          color="#1f7a6b"
+          transparent
+          opacity={0.88}
+          roughness={0.12}
+          metalness={0.25}
+        />
+      </mesh>
+    </group>
+  )
+}
+
+/* ------------------------------------------------------------------ *
+ * Zone 5 — terraced solar salt pans with a growing crust.
+ * ------------------------------------------------------------------ */
+export function SaltPans({ position = [0, 0, 0], crust = 0.5 }) {
+  const pans = [
+    { z: 4.6, brine: '#d8c766' },
+    { z: 0, brine: '#e3d891' },
+    { z: -4.6, brine: '#efe9c2' }
+  ]
+
+  return (
+    <group position={position}>
+      {pans.map((pan, i) => (
+        <group key={i} position={[0, 0, pan.z]}>
+          <mesh castShadow receiveShadow position={[0, 0.16, 0]}>
+            <boxGeometry args={[15, 0.32, 4.2]} />
+            <meshStandardMaterial color="#b4a888" roughness={1} />
+          </mesh>
+          {/* shallow brine, only ankle deep */}
+          <mesh receiveShadow position={[0, 0.34, 0]}>
+            <boxGeometry args={[14.3, 0.1, 3.6]} />
+            <meshStandardMaterial
+              color={pan.brine}
+              roughness={0.18}
+              metalness={0.15}
+              transparent
+              opacity={0.9}
+            />
+          </mesh>
+          {/* harvested crust ridges along the pan edge */}
+          <mesh castShadow position={[0, 0.42 + crust * 0.1, 1.55]} scale={[1, crust, 1]}>
+            <boxGeometry args={[13.6, 0.26, 0.5]} />
+            <meshStandardMaterial color="#fbfbf7" roughness={0.75} />
+          </mesh>
+          <mesh castShadow position={[0, 0.42 + crust * 0.1, -1.55]} scale={[1, crust, 1]}>
+            <boxGeometry args={[13.6, 0.26, 0.5]} />
+            <meshStandardMaterial color="#fbfbf7" roughness={0.75} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  )
+}
+
+/* ------------------------------------------------------------------ *
+ * Zone 6 — flushed soil plots, furrowed and planted back.
+ * ------------------------------------------------------------------ */
+export function SoilPlots({ position = [0, 0, 0], health = 0.6 }) {
+  const furrows = useMemo(() => Array.from({ length: 9 }, (_, i) => (i - 4) * 1.55), [])
+
+  return (
+    <group position={position}>
+      <mesh receiveShadow position={[0, 0.04, 0]}>
+        <boxGeometry args={[14, 0.08, 16]} />
+        <meshStandardMaterial color="#7a6240" roughness={1} />
+      </mesh>
+      {furrows.map((z, i) => (
+        <group key={i}>
+          <mesh castShadow receiveShadow position={[0, 0.17, z]}>
+            <boxGeometry args={[13.2, 0.26, 0.85]} />
+            <meshStandardMaterial color="#6b5435" roughness={1} />
+          </mesh>
+          {i % 2 === 0 && (
+            <mesh castShadow position={[0, 0.34, z]} scale={[1, health, 1]}>
+              <boxGeometry args={[12.6, 0.3, 0.34]} />
+              <meshStandardMaterial color="#4e8f3a" roughness={0.85} />
+            </mesh>
+          )}
+        </group>
+      ))}
+    </group>
+  )
+}
+
+/* ------------------------------------------------------------------ *
+ * Pipe run between two zones, with droplets that move only while the
+ * controlling pump is on.
+ * ------------------------------------------------------------------ */
+const DROPS = 5
+
+/**
+ * Above-ground transfer main on stanchions, running between any two ground
+ * points. Carried at 2.1 m — above the 1.1 m basin berms — and 560 mm across,
+ * which is a plausible farm transfer line and wide enough to read at site scale.
+ *
+ * The whole run is built along local +X and the group is yawed into place, so
+ * the same component works for the linear, ring and block plans.
+ */
+export function FlowPipe({
+  from = [0, 0],
+  to = [1, 0],
+  y = 2.1,
+  active = false,
+  color = '#14b8a6'
+}) {
+  const dropsRef = useRef([])
+  const tubeRef = useRef()
+  const rotorRef = useRef()
+  const lampRef = useRef()
+  const flow = useRef(0)
+
+  const dx = to[0] - from[0]
+  const dz = to[1] - from[1]
+  const length = Math.max(Math.hypot(dx, dz), 0.1)
+  const midX = (from[0] + to[0]) / 2
+  const midZ = (from[1] + to[1]) / 2
+  // +X rotated by -angle around Y maps onto the (dx, dz) direction.
+  const yaw = -Math.atan2(dz, dx)
+  const half = length / 2
+
+  useFrame((_, delta) => {
+    const dt = Math.min(delta, 0.1)
+    flow.current += ((active ? 1 : 0) - flow.current) * Math.min(dt * 5, 1)
+    const f = flow.current
+
+    if (tubeRef.current) tubeRef.current.material.emissiveIntensity = f * 1.5
+    if (lampRef.current) {
+      lampRef.current.material.emissiveIntensity = f * 3
+      lampRef.current.material.color.set(f > 0.5 ? color : '#64748b')
+    }
+    // Spinning rotor makes a running pump obvious even when zoomed out.
+    if (rotorRef.current) rotorRef.current.rotation.x += dt * f * 14
+
+    dropsRef.current.forEach((drop, i) => {
+      if (!drop) return
+      const t = ((performance.now() / 1000) * 0.33 + i / DROPS) % 1
+      drop.position.x = -half + t * length
+      drop.material.opacity = f
+      drop.visible = f > 0.03
+    })
+  })
+
+  return (
+    <group position={[midX, 0, midZ]} rotation-y={yaw}>
+      <mesh ref={tubeRef} castShadow position={[0, y, 0]} rotation-z={Math.PI / 2}>
+        <cylinderGeometry args={[0.28, 0.28, length, 16]} />
+        <meshStandardMaterial
+          color="#5d6b7d"
+          metalness={0.6}
+          roughness={0.35}
+          emissive={color}
+          emissiveIntensity={0}
+        />
+      </mesh>
+
+      {/* risers into each zone, so the run reads as plumbed in */}
+      {[-half, half].map((x, i) => (
+        <group key={`riser-${i}`}>
+          <mesh castShadow position={[x, y / 2, 0]}>
+            <cylinderGeometry args={[0.26, 0.26, y, 14]} />
+            <meshStandardMaterial color="#5d6b7d" metalness={0.6} roughness={0.35} />
+          </mesh>
+          <mesh castShadow position={[x, y, 0]}>
+            <sphereGeometry args={[0.34, 12, 12]} />
+            <meshStandardMaterial color="#4a5663" metalness={0.65} roughness={0.3} />
+          </mesh>
+        </group>
+      ))}
+
+      {[-0.22, 0.22].map((f, i) => (
+        <mesh key={i} castShadow position={[length * f, y / 2, 0]}>
+          <boxGeometry args={[0.16, y, 0.16]} />
+          <meshStandardMaterial color="#6b7280" roughness={0.8} metalness={0.25} />
+        </mesh>
+      ))}
+
+      {/* pump skid at the inlet end: housing, spinning rotor, status lamp */}
+      <group position={[-half + 1.5, 0, 0]}>
+        <mesh castShadow receiveShadow position={[0, 0.55, 0]}>
+          <boxGeometry args={[1.9, 1.1, 1.3]} />
+          <meshStandardMaterial color="#cbd5e1" roughness={0.6} metalness={0.2} />
+        </mesh>
+        <mesh ref={rotorRef} castShadow position={[1.0, 0.75, 0]} rotation-z={Math.PI / 2}>
+          <cylinderGeometry args={[0.42, 0.42, 0.34, 10]} />
+          <meshStandardMaterial color="#475569" metalness={0.7} roughness={0.3} />
+        </mesh>
+        <mesh ref={lampRef} position={[0, 1.26, 0]}>
+          <sphereGeometry args={[0.2, 12, 12]} />
+          <meshStandardMaterial color="#64748b" emissive={color} emissiveIntensity={0} />
+        </mesh>
+      </group>
+
+      {Array.from({ length: DROPS }, (_, i) => (
+        <mesh key={i} ref={(el) => (dropsRef.current[i] = el)} position={[-half, y, 0]}>
+          <sphereGeometry args={[0.36, 12, 12]} />
+          <meshStandardMaterial
+            color={color}
+            emissive={color}
+            emissiveIntensity={1.1}
+            transparent
+            opacity={0}
+          />
+        </mesh>
+      ))}
+    </group>
+  )
+}

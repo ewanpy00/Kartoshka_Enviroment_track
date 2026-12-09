@@ -29,7 +29,10 @@ export const FARM_DATA = {
 
 // Scenario parameters
 export const SCENARIOS = {
-  wellSalinity: { min: 400, max: 800, default: 600 },
+  // Range must span the CONTROL_RULES thresholds (500 / 800 / 1200 / 1500 /
+  // 2200) or most pumps can never switch on. The old 400-800 cap made four of
+  // the five stages unreachable at any slider position.
+  wellSalinity: { min: 400, max: 2500, default: 950 },
   sunHours: { min: 4, max: 14, default: 10 },
   farmCount: { min: 1, max: 20, default: 3 }
 }

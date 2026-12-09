@@ -56,7 +56,13 @@
   backdrop-filter: blur(10px);
 }
 
-.phase-selector label {
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.phase-selector-label {
   font-weight: 600;
   color: rgba(255, 255, 255, 0.9);
   font-size: 13px;
@@ -65,31 +71,8 @@
   white-space: nowrap;
 }
 
-.phase-selector select {
-  flex: 1;
-  padding: 10px 12px;
-  border: 1.5px solid rgba(255, 255, 255, 0.2);
-  border-radius: 8px;
-  background-color: rgba(255, 255, 255, 0.95);
-  /* Fixed, not var(--text-primary): the header is teal in both themes, so the
-     theme's light-on-dark text colour would go white-on-white here. */
-  color: #1a1a1a;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.phase-selector select:hover {
-  border-color: rgba(255, 255, 255, 0.4);
-  background-color: white;
-}
-
-.phase-selector select:focus {
-  outline: none;
-  border-color: white;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
-}
+/* The phase control is a custom listbox (components/Select.jsx), not a native
+   <select> — the OS-drawn popup could not be styled to match the UI. */
 
 .app-main {
   flex: 1;
@@ -263,12 +246,12 @@
     gap: 10px;
   }
 
-  .phase-selector label {
+  .phase-selector-label {
     font-size: 12px;
   }
 
-  .phase-selector select {
-    padding: 8px 10px;
+  .phase-selector .ui-select-trigger {
+    padding: 9px 12px;
     font-size: 13px;
   }
 

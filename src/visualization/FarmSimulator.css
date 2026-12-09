@@ -1,0 +1,286 @@
+.farm-simulator {
+  position: relative;
+  width: 100%;
+  /* A definite height, not height:100% + min-height. R3F's wrapper uses
+     height:100%, which resolves to auto against a parent whose height comes
+     from min-height — the canvas then falls back to its 300x150 default. */
+  height: 620px;
+  background-color: var(--accent-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+}
+
+.farm-simulator canvas {
+  display: block;
+  touch-action: none;
+}
+
+/* ---------- floating zone labels (drei <Html>) ---------- */
+.farm-label-wrap {
+  pointer-events: none;
+}
+
+.farm-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  white-space: nowrap;
+  background-color: rgba(255, 255, 255, 0.93);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(6px);
+  transform: translateY(-4px);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.farm-label.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 4px 18px rgba(15, 118, 110, 0.35);
+}
+
+/* During the tour, everything but the stage in view recedes. */
+.farm-label.is-dimmed {
+  opacity: 0.28;
+  transition: opacity 0.5s ease;
+}
+
+.farm-label-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.farm-label-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.farm-label-text strong {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.farm-label-text em {
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.farm-label-ppm {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin-left: 4px;
+  padding-left: 8px;
+  border-left: 1px solid rgba(15, 23, 42, 0.12);
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+.farm-label-ppm i {
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+/* ---------- overlays ---------- */
+.farm-simulator .simulator-info {
+  position: absolute;
+  z-index: 2;
+  bottom: 16px;
+  left: 16px;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+.farm-simulator .simulator-info p {
+  margin: 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+}
+
+.simulator-hint {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background-color: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+.simulator-scalebar {
+  position: absolute;
+  z-index: 2;
+  bottom: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--text-secondary);
+  background-color: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+.simulator-scalebar-line {
+  width: 42px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--terracotta));
+}
+
+/* ---------- guided tour bar ---------- */
+.tour-bar {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-md);
+}
+
+.tour-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: none;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.tour-btn:hover {
+  background-color: var(--accent-dark);
+  transform: translateY(-1px);
+}
+
+.tour-btn.is-running {
+  background-color: var(--terracotta);
+}
+
+.tour-step {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  min-width: 128px;
+}
+
+.tour-step strong {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tour-step em {
+  font-size: 10px;
+  font-style: normal;
+  color: var(--text-muted);
+}
+
+.tour-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.tour-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--border-strong);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.tour-dots i.is-on {
+  background-color: var(--accent);
+  transform: scale(1.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  .tour-bar {
+    background-color: rgba(15, 23, 42, 0.92);
+  }
+}
+
+:root[data-theme='dark'] .tour-bar {
+  background-color: rgba(15, 23, 42, 0.92);
+}
+
+:root[data-theme='light'] .tour-bar {
+  background-color: rgba(255, 255, 255, 0.94);
+}
+
+@media (prefers-color-scheme: dark) {
+  .farm-simulator .simulator-info,
+  .simulator-hint,
+  .simulator-scalebar {
+    background-color: rgba(15, 23, 42, 0.9);
+  }
+}
+
+:root[data-theme='dark'] .farm-simulator .simulator-info,
+:root[data-theme='dark'] .simulator-hint,
+:root[data-theme='dark'] .simulator-scalebar {
+  background-color: rgba(15, 23, 42, 0.9);
+}
+
+:root[data-theme='light'] .farm-simulator .simulator-info,
+:root[data-theme='light'] .simulator-hint,
+:root[data-theme='light'] .simulator-scalebar {
+  background-color: rgba(255, 255, 255, 0.92);
+}
+
+@media (max-width: 768px) {
+  .simulator-scalebar {
+    display: none;
+  }
+
+  .farm-simulator {
+    height: 420px;
+  }
+}

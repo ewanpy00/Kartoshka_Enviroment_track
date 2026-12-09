@@ -3,7 +3,8 @@ import MetricsPanel from './MetricsPanel'
 import ControlPanel from './ControlPanel'
 import SalinityGraph from './SalinityGraph'
 import LogPanel from './LogPanel'
-import ThreeSimulator from '../visualization/ThreeSimulator'
+import FarmSimulator from '../visualization/FarmSimulator'
+import { SCENARIOS } from '../core/constants'
 import './Dashboard.css'
 
 /**
@@ -12,7 +13,7 @@ import './Dashboard.css'
  * Phase-agnostic: receives data from phase adapters
  */
 export default function Dashboard({
-  wellSalinity = 600,
+  wellSalinity = SCENARIOS.wellSalinity.default,
   onScenarioChange = () => {},
   reasoning = [],
   pumpStatus = {},
@@ -60,7 +61,7 @@ export default function Dashboard({
       />
 
       <div className="simulator-container">
-        <ThreeSimulator
+        <FarmSimulator
           wellSalinity={scenario.wellSalinity}
           pumpStatus={pumpStatus}
           sunHours={scenario.sunHours}
