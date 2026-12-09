@@ -1,24 +1,128 @@
 .dashboard {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 320px 1fr 320px;
   gap: 24px;
+  align-items: start;
+}
+
+.simulator-container {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 600px;
+}
+
+.simulator-placeholder {
+  background: linear-gradient(135deg, var(--accent-light) 0%, rgba(37, 99, 235, 0.08) 100%);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 60px 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.simulator-placeholder:hover {
+  border-color: var(--accent-dark);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.simulator-icon {
+  font-size: 80px;
+  line-height: 1;
+}
+
+.simulator-placeholder h3 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent-dark);
+  margin: 0;
+}
+
+.simulator-placeholder p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.simulator-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: 12px;
 }
 
 .dashboard-top {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  display: contents;
 }
 
 .dashboard-bottom {
+  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 24px;
 }
 
-@media (max-width: 1200px) {
-  .dashboard-top {
+.control-panel {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+.metrics-panel {
+  grid-column: 3;
+  grid-row: 1 / 3;
+}
+
+.salinity-graph {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+
+.log-panel {
+  grid-column: 2 / -1;
+  grid-row: 3;
+}
+
+@media (max-width: 1400px) {
+  .dashboard {
+    grid-template-columns: 280px 1fr 280px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .dashboard {
     grid-template-columns: 1fr;
+  }
+
+  .control-panel {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .metrics-panel {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .salinity-graph {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .log-panel {
+    grid-column: 1;
+    grid-row: auto;
   }
 
   .dashboard-bottom {
@@ -28,10 +132,6 @@
 
 @media (max-width: 768px) {
   .dashboard {
-    gap: 16px;
-  }
-
-  .dashboard-top {
     gap: 16px;
   }
 

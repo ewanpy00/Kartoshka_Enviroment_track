@@ -53,26 +53,31 @@ export default function Dashboard({
 
   return (
     <div className="dashboard">
-      <div className="dashboard-top">
-        <ControlPanel
-          scenario={scenario}
-          onScenarioChange={setScenario}
-        />
+      <ControlPanel
+        scenario={scenario}
+        onScenarioChange={setScenario}
+      />
 
-        <MetricsPanel
-          wellSalinity={scenario.wellSalinity}
-          farmCount={scenario.farmCount}
-          sunHours={scenario.sunHours}
-          revenue={revenue}
-          soilHealth={soilHealth}
-          pumpStatus={pumpStatus}
-        />
+      <div className="simulator-container">
+        <div className="simulator-placeholder">
+          <div className="simulator-icon">🌊</div>
+          <h3>3D Closed-Loop Simulator</h3>
+          <p>Interactive visualization coming soon</p>
+          <p className="simulator-hint">Watch water flow through 5 steps in real-time</p>
+        </div>
       </div>
 
-      <div className="dashboard-bottom">
-        <SalinityGraph history={history} />
-        <LogPanel reasoning={reasoning} pumpStatus={pumpStatus} />
-      </div>
+      <MetricsPanel
+        wellSalinity={scenario.wellSalinity}
+        farmCount={scenario.farmCount}
+        sunHours={scenario.sunHours}
+        revenue={revenue}
+        soilHealth={soilHealth}
+        pumpStatus={pumpStatus}
+      />
+
+      <SalinityGraph history={history} />
+      <LogPanel reasoning={reasoning} pumpStatus={pumpStatus} />
     </div>
   )
 }
