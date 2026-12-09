@@ -1,55 +1,87 @@
 .metrics-panel {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
 }
 
 .metrics-panel h2 {
   margin: 0;
+  font-size: 22px;
+  font-weight: 700;
 }
 
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  gap: 14px;
 }
 
 .metric {
-  background-color: var(--bg-secondary);
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 20px;
   text-align: center;
   border: 1px solid var(--border);
-  transition: border-color 0.2s;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.metric::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
 .metric:hover {
-  border-color: var(--border-strong);
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-lg);
+}
+
+.metric:hover::before {
+  opacity: 1;
 }
 
 .metric.highlight {
-  border: 1.5px solid var(--accent);
-  background-color: var(--accent-light);
+  border: 2px solid var(--accent);
+  background: linear-gradient(135deg, var(--accent-light) 0%, rgba(37, 99, 235, 0.1) 100%);
+  box-shadow: var(--shadow-md);
+}
+
+.metric.highlight:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
 }
 
 .metric-value {
-  font-size: 24px;
-  font-weight: 500;
-  margin-bottom: 4px;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1;
+  letter-spacing: -0.5px;
 }
 
 .metric-label {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 11px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
   color: var(--text-secondary);
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .metric-note {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
+  line-height: 1.4;
 }
 
 @media (max-width: 768px) {
