@@ -229,6 +229,158 @@ We build three things that work together in one live demo: a tabletop model, a w
 
 **Includes:** Slides and a backup video of the working demo.
 
+## Shared Core Architecture
+
+**One codebase, three phase adapters.** The dashboard and control logic are identical across all phases. Only the input/output adapters change.
+
+### How it works
+
+**Layer 1: Dashboard UI (Shared)**
+- React components for sliders, graphs, metrics, farm scenario selector
+- Phase dropdown to switch between simulator, hardware, real project
+- Same look and feel regardless of phase
+- Sends user inputs → Core Logic
+
+**Layer 2: Core Control Logic (Shared)**
+- Salinity thresholds → pump decisions
+- State machine for the five steps
+- Input: salinity (ppm), sun hours, farm count
+- Output: pump state (on/off), reasoning log
+- Written in JavaScript (simulator) and C (Arduino) — same algorithm
+- Phase-agnostic; doesn't care where inputs come from
+
+**Layer 3: Phase Connection Adapters (Swappable)**
+- **Phase 1 (Simulator):** UI sliders → Core Logic → Three.js animation + state array
+- **Phase 2 (Hardware):** Web Serial API → Core Logic → Serial commands to Arduino
+- **Phase 3 (Real Farm):** IoT cloud API → Core Logic → Field telemetry + logging
+
+### Benefits
+
+- **No duplicate code:** Control logic is written once, reused everywhere
+- **Fast phase transitions:** Switch from simulator to hardware without rewriting logic
+- **Easy testing:** Test the algorithm in isolation, then plug into any phase
+- **Consistent user experience:** Dashboard works the same way in all phases
+- **Scalable:** Add more phases (simulation in AR, mobile app, etc.) by adding adapters
+
+---
+
+## Tech Stack
+
+| Layer | Technology | Purpose |
+|-------|-----------|---------|
+| **Frontend** | React 18 | UI framework, state management |
+| | Vite | Build tool, dev server |
+| | TypeScript | Type safety |
+| | Chart.js | Real-time metrics and graphs |
+| | Three.js | 3D animation for phase 1 |
+| **Core Logic** | JavaScript/TypeScript | Simulator engine |
+| | C (Arduino) | Hardware firmware (ported from JS) |
+| **Communication** | Web Serial API | Phase 2 (Arduino ↔ browser via USB) |
+| | REST or MQTT | Phase 3 (cloud ↔ field devices) |
+| **Build & Deploy** | Vite | Local dev + production build |
+| | GitHub Pages or Vercel | Host the web app |
+| | Arduino IDE | Upload firmware to Arduino |
+
+---
+
+## Project File Structure
+
+```
+liwa-farms/
+├── README.md                          # Project overview (this file)
+├── package.json                       # Dependencies for React + Vite
+├── vite.config.js                     # Build config
+│
+├── src/
+│   ├── App.jsx                        # Main app, phase selector dropdown
+│   ├── index.css                      # Global styles
+│   │
+│   ├── core/                          # Shared control logic (all phases use this)
+│   │   ├── controlEngine.js           # Salinity thresholds, pump decisions
+│   │   ├── stateManager.js            # State machine for 5 steps
+│   │   ├── constants.js               # Thresholds, farm data, defaults
+│   │   └── __tests__/                 # Unit tests for core logic
+│   │
+│   ├── dashboard/                     # Shared UI (all phases use this)
+│   │   ├── Dashboard.jsx              # Main dashboard layout
+│   │   ├── MetricsPanel.jsx           # Impact counters (salt, revenue, water)
+│   │   ├── ControlPanel.jsx           # Sliders for scenario control
+│   │   ├── Salinity Graph.jsx          # Real-time salinity graph
+│   │   ├── LogPanel.jsx               # Decision reasoning log
+│   │   └── PhaseSelector.jsx          # Dropdown to switch phases
+│   │
+│   ├── phases/                        # Phase-specific adapters (only adapters here)
+│   │   ├── SimulatorPhase.jsx         # Phase 1: input/output adapters
+│   │   ├── HardwarePhase.jsx          # Phase 2: Web Serial adapters
+│   │   ├── RealFarmPhase.jsx          # Phase 3: IoT cloud adapters
+│   │   │
+│   │   ├── simulatorAdapter.js        # Phase 1 logic
+│   │   │   ├── receives UI inputs
+│   │   │   ├── calls Core Logic
+│   │   │   ├── returns Three.js commands
+│   │   │   └── returns state array
+│   │   │
+│   │   ├── hardwareAdapter.js         # Phase 2 logic
+│   │   │   ├── Web Serial init
+│   │   │   ├── send commands to Arduino
+│   │   │   ├── parse sensor readings
+│   │   │   └── call Core Logic with real data
+│   │   │
+│   │   └── realFarmAdapter.js         # Phase 3 logic
+│   │       ├── IoT API connection
+│   │       ├── field device queries
+│   │       ├── call Core Logic with farm data
+│   │       └── log to cloud
+│   │
+│   ├── visualization/                 # Phase 1 specific (3D animation)
+│   │   ├── ThreeScene.jsx             # Three.js scene setup
+│   │   ├── containers.js              # 3D models of tanks, trays
+│   │   ├── pumps.js                   # Pump animations
+│   │   └── waterFlow.js               # Water level/color visualization
+│   │
+│   └── utils/
+│       ├── formatters.js              # Number formatting (ppm, AED, etc.)
+│       ├── calculations.js            # Revenue, salt removal, water recovery
+│       └── validators.js              # Input validation
+│
+├── arduino/                           # Arduino firmware for Phase 2
+│   ├── firmware.ino                   # Main sketch
+│   ├── SensorReader.cpp               # TDS/EC sensor reading
+│   ├── PumpController.cpp             # Relay module control
+│   ├── ControlLogic.cpp               # (ported from JS controlEngine.js)
+│   └── config.h                       # Pin assignments, thresholds
+│
+├── assets/                            # Images and diagrams
+│   ├── salicornia.jpg
+│   ├── brine-shrimp.jpg
+│   └── salt-trays.jpg
+│
+└── .github/
+    └── workflows/
+        └── deploy.yml                 # Auto-deploy to Vercel/GitHub Pages
+```
+
+### Key Design Decisions
+
+**Core Logic (Shared)**
+- `controlEngine.js`: Pure function, no side effects. Easy to test, easy to port to C.
+- Takes input (salinity, sun, farms) → returns pump state + reasoning
+- Same code runs in simulator and on Arduino
+
+**Dashboard (Shared)**
+- Completely phase-agnostic
+- Receives data from phase adapters, displays it
+- Sends user inputs to phase adapters
+- No knowledge of Three.js, Web Serial, or IoT APIs
+
+**Phase Adapters (Swappable)**
+- Each adapter is a small bridge between Dashboard and Core Logic
+- Adapter transforms phase-specific data → Core Logic inputs
+- Adapter transforms Core Logic outputs → phase-specific actions
+- Example: `hardwareAdapter.js` reads Arduino via Web Serial, calls Core Logic, sends commands
+
+---
+
 ## Hybrid Simulator Development Breakdown
 
 ### Three workstreams (can run in parallel)
