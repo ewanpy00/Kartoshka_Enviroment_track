@@ -1,0 +1,23 @@
+.simulator-phase {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.simulator-info {
+  background-color: var(--accent-light);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.simulator-info p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.simulator-info strong {
+  font-weight: 500;
+}

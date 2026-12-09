@@ -1,0 +1,94 @@
+.log-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.log-panel h3 {
+  margin: 0;
+}
+
+.log-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.log-list li {
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  font-size: 12px;
+  line-height: 1.5;
+  border-left: 3px solid var(--border);
+  background-color: var(--bg-secondary);
+}
+
+.log-list li.active {
+  border-left-color: var(--success);
+  background-color: rgba(12, 163, 12, 0.08);
+  color: var(--text-primary);
+}
+
+.log-list li.inactive {
+  border-left-color: var(--border-strong);
+  opacity: 0.7;
+}
+
+.no-data {
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 20px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.pump-commands {
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.pump-commands h4 {
+  margin: 0 0 10px 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+
+.commands-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.command {
+  padding: 6px 10px;
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.command span {
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .log-content {
+    max-height: none;
+  }
+}

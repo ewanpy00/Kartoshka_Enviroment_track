@@ -229,6 +229,40 @@ We build three things that work together in one live demo: a tabletop model, a w
 
 **Includes:** Slides and a backup video of the working demo.
 
+## Getting Started
+
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
+
+### Installation & Run
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Open browser to http://localhost:5173
+```
+
+The app opens automatically in your browser. You'll see the Phase 1 Simulator with:
+- **Control Panel** (left): Adjust well salinity, sun hours, farm count
+- **Metrics Panel** (right): Daily revenue, soil health, pump status
+- **Salinity Graph** (bottom left): Real-time salinity levels across the system
+- **Logic Log** (bottom right): Control decisions and reasoning
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+Outputs optimized files to `dist/` for deployment.
+
+---
+
 ## Shared Core Architecture
 
 **One codebase, three phase adapters.** The dashboard and control logic are identical across all phases. Only the input/output adapters change.
