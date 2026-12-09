@@ -16,6 +16,7 @@ export default function MetricsPanel({ wellSalinity, farmCount, sunHours, revenu
 
       <div className="metrics-grid">
         <div className="metric">
+          <div className="metric-icon">🧂</div>
           <div className="metric-value" style={{ color: 'var(--success)' }}>
             {saltRemoved} kg
           </div>
@@ -24,6 +25,7 @@ export default function MetricsPanel({ wellSalinity, farmCount, sunHours, revenu
         </div>
 
         <div className="metric">
+          <div className="metric-icon">🌱</div>
           <div className="metric-value" style={{ color: 'var(--accent)' }}>
             {dailyRevenue.salicornia.toFixed(0)} AED
           </div>
@@ -34,6 +36,7 @@ export default function MetricsPanel({ wellSalinity, farmCount, sunHours, revenu
         </div>
 
         <div className="metric">
+          <div className="metric-icon">🦐</div>
           <div className="metric-value" style={{ color: 'var(--accent)' }}>
             {dailyRevenue.shrimp.toFixed(0)} AED
           </div>
@@ -44,6 +47,7 @@ export default function MetricsPanel({ wellSalinity, farmCount, sunHours, revenu
         </div>
 
         <div className="metric">
+          <div className="metric-icon">⛲️</div>
           <div className="metric-value" style={{ color: 'var(--accent)' }}>
             {dailyRevenue.salt.toFixed(0)} AED
           </div>
@@ -54,6 +58,7 @@ export default function MetricsPanel({ wellSalinity, farmCount, sunHours, revenu
         </div>
 
         <div className="metric highlight">
+          <div className="metric-icon">💰</div>
           <div className="metric-value" style={{ color: 'var(--warning)' }}>
             {dailyRevenue.total.toFixed(0)} AED
           </div>
@@ -62,6 +67,7 @@ export default function MetricsPanel({ wellSalinity, farmCount, sunHours, revenu
         </div>
 
         <div className="metric highlight">
+          <div className="metric-icon">📈</div>
           <div className="metric-value">
             {(dailyRevenue.total * 365).toFixed(0)} AED
           </div>

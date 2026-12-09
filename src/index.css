@@ -8,9 +8,20 @@
   --border: #e0e0e0;
   --border-strong: #d0d0d0;
 
-  --accent: #2563eb;
-  --accent-light: #eff6ff;
-  --accent-dark: #1e40af;
+  --accent: #0f766e;
+  --accent-light: #f0fdfa;
+  --accent-dark: #115e59;
+
+  /* Warm counterweight to the teal. Kept clear of --warning (#f59e0b)
+     so chrome accents never read as a caution state. */
+  --terracotta: #c2410c;
+  --terracotta-light: #fff7ed;
+  --terracotta-dark: #9a3412;
+
+  /* Hero photo overlay stops, as variables so a palette swap reaches the hero. */
+  --hero-a: rgba(15, 118, 110, 0.82);
+  --hero-b: rgba(19, 78, 74, 0.78);
+  --hero-c: rgba(194, 65, 12, 0.45);
 
   --success: #10b981;
   --success-light: #ecfdf5;
@@ -36,9 +47,13 @@
     --border: #475569;
     --border-strong: #64748b;
 
-    --accent: #3b82f6;
-    --accent-light: #1e3a8a;
-    --accent-dark: #60a5fa;
+    --accent: #14b8a6;
+    --accent-light: #134e4a;
+    --accent-dark: #5eead4;
+
+    --terracotta: #fb923c;
+    --terracotta-light: #7c2d12;
+    --terracotta-dark: #fdba74;
 
     --success: #34d399;
     --success-light: #064e3b;

@@ -3,6 +3,7 @@ import MetricsPanel from './MetricsPanel'
 import ControlPanel from './ControlPanel'
 import SalinityGraph from './SalinityGraph'
 import LogPanel from './LogPanel'
+import ThreeSimulator from '../visualization/ThreeSimulator'
 import './Dashboard.css'
 
 /**
@@ -59,12 +60,12 @@ export default function Dashboard({
       />
 
       <div className="simulator-container">
-        <div className="simulator-placeholder">
-          <div className="simulator-icon">🌊</div>
-          <h3>3D Closed-Loop Simulator</h3>
-          <p>Interactive visualization coming soon</p>
-          <p className="simulator-hint">Watch water flow through 5 steps in real-time</p>
-        </div>
+        <ThreeSimulator
+          wellSalinity={scenario.wellSalinity}
+          pumpStatus={pumpStatus}
+          sunHours={scenario.sunHours}
+          farmCount={scenario.farmCount}
+        />
       </div>
 
       <MetricsPanel

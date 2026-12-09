@@ -15,7 +15,7 @@
 }
 
 .simulator-placeholder {
-  background: linear-gradient(135deg, var(--accent-light) 0%, rgba(37, 99, 235, 0.08) 100%);
+  background: linear-gradient(135deg, var(--accent-light) 0%, rgba(15, 118, 110, 0.08) 100%);
   border: 2px solid var(--accent);
   border-radius: var(--radius);
   padding: 60px 40px;
@@ -106,6 +106,13 @@
   }
 
   .control-panel {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  /* Without this the simulator keeps grid-column: 2 and spawns an
+     implicit second column that the canvas inflates, scrolling the page sideways. */
+  .simulator-container {
     grid-column: 1;
     grid-row: auto;
   }
