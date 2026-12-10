@@ -12,6 +12,10 @@
   align-items: center;
   justify-content: center;
   min-height: 600px;
+  /* A grid item defaults to min-width:auto, so the canvas's intrinsic width
+     becomes a floor the 1fr track cannot shrink below — which pushes the
+     metrics panel off-screen. */
+  min-width: 0;
 }
 
 .simulator-placeholder {

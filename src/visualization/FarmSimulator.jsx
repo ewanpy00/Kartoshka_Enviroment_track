@@ -4,6 +4,7 @@ import { Html, OrbitControls, Sky, AdaptiveDpr } from '@react-three/drei'
 import * as THREE from 'three'
 import { Droplets, Sun as SunIcon, Wheat, Move3d, Play, Square } from 'lucide-react'
 import { ZONES, NODES, TOUR_STOPS, OVERVIEW, sunPosition, seeded } from './farmLayout'
+import { useSettings } from '../settings/SettingsContext'
 import {
   WellHead,
   PalmGrove,
@@ -17,11 +18,6 @@ import {
 import './FarmSimulator.css'
 
 const MAX_PPM = 2000
-
-// Tour pacing, in seconds. Travel is deliberately long and the hold generous —
-// quick cuts are what make a camera feel mechanical.
-const TRAVEL = 2.9
-const HOLD = 3.6
 
 const lerp = (a, b, t) => a + (b - a) * t
 /** Smootherstep: zero velocity AND zero acceleration at both ends. */
@@ -143,7 +139,7 @@ function ZoneLabel({ position, zone, ppm, active, dimmed }) {
 }
 
 /* ---------------- guided tour camera ---------------- */
-function TourRig({ active, stopIndex, onArrive, onAdvance }) {
+function TourRig({ active, stopIndex, onArrive, onAdvance, travel, hold, arcHeight, drift }) {
   const camera = useThree((s) => s.camera)
   const controls = useThree((s) => s.controls)
   const run = useRef({ from: null, elapsed: 0, arrived: false, handedOff: false })
@@ -168,17 +164,17 @@ function TourRig({ active, stopIndex, onArrive, onAdvance }) {
 
     r.elapsed += Math.min(delta, 0.1)
     const stop = TOUR_STOPS[stopIndex]
-    const t = Math.min(r.elapsed / TRAVEL, 1)
+    const t = Math.min(r.elapsed / travel, 1)
     const e = ease(t)
 
     // Lift through the middle of the move so it arcs instead of dollying
     // dead straight, which is most of what reads as "robotic".
-    const arc = Math.sin(Math.PI * t) * 4
+    const arc = Math.sin(Math.PI * t) * arcHeight
 
     // Once settled, keep breathing slightly — a frozen camera looks dead.
-    const idle = t >= 1 ? r.elapsed - TRAVEL : 0
-    const driftX = Math.sin(idle * 0.45) * 0.8
-    const driftY = Math.sin(idle * 0.33 + 1.1) * 0.4
+    const idle = t >= 1 ? r.elapsed - travel : 0
+    const driftX = Math.sin(idle * 0.45) * 0.8 * drift
+    const driftY = Math.sin(idle * 0.33 + 1.1) * 0.4 * drift
 
     camera.position.set(
       lerp(r.from.camera[0], stop.camera[0], e) + driftX,
@@ -199,7 +195,7 @@ function TourRig({ active, stopIndex, onArrive, onAdvance }) {
     }
     // Fire once: the state update is async, so without this guard every frame
     // until it lands would advance again and skip stops.
-    if (r.elapsed >= TRAVEL + HOLD && !r.handedOff) {
+    if (r.elapsed >= travel + hold && !r.handedOff) {
       r.handedOff = true
       onAdvance()
     }
@@ -209,7 +205,7 @@ function TourRig({ active, stopIndex, onArrive, onAdvance }) {
 }
 
 /* ---------------- the site ---------------- */
-function FarmSite({ wellSalinity, pumpStatus, focusZone }) {
+function FarmSite({ wellSalinity, pumpStatus, focusZone, flowSpeed }) {
   const saltLoad = Math.min(wellSalinity / MAX_PPM, 1)
   const vigour = 0.65 + (1 - saltLoad) * 0.5
   const soilHealth = 0.35 + (1 - saltLoad) * 0.75
@@ -254,6 +250,7 @@ function FarmSite({ wellSalinity, pumpStatus, focusZone }) {
             to={[b.x - ux * ZONES[i + 1].halfWidth, b.z - uz * ZONES[i + 1].halfWidth]}
             active={forced || !!pumpStatus?.[zone.pumpKey]}
             color={zone.color}
+            speed={flowSpeed}
           />
         )
       })}
@@ -292,6 +289,9 @@ export default function FarmSimulator({
 }) {
   const [tour, setTour] = useState({ active: false, stop: 0 })
   const [focusZone, setFocusZone] = useState(null)
+  // Read outside the Canvas and pass down as props — R3F v8 does not bridge
+  // React context across the reconciler boundary.
+  const { settings } = useSettings()
 
   const stop = TOUR_STOPS[tour.stop]
 
@@ -334,6 +334,7 @@ export default function FarmSimulator({
             wellSalinity={wellSalinity}
             pumpStatus={pumpStatus}
             focusZone={focusZone}
+            flowSpeed={settings.flowSpeed}
           />
         </Suspense>
 
@@ -353,6 +354,10 @@ export default function FarmSimulator({
           stopIndex={tour.stop}
           onArrive={handleArrive}
           onAdvance={handleAdvance}
+          travel={settings.tourTravel}
+          hold={settings.tourHold}
+          arcHeight={settings.cameraArc}
+          drift={settings.idleDrift}
         />
         <AdaptiveDpr pixelated />
       </Canvas>

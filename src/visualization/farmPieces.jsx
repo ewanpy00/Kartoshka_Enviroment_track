@@ -321,7 +321,8 @@ export function FlowPipe({
   to = [1, 0],
   y = 2.1,
   active = false,
-  color = '#14b8a6'
+  color = '#14b8a6',
+  speed = 0.33
 }) {
   const dropsRef = useRef([])
   const tubeRef = useRef()
@@ -353,7 +354,7 @@ export function FlowPipe({
 
     dropsRef.current.forEach((drop, i) => {
       if (!drop) return
-      const t = ((performance.now() / 1000) * 0.33 + i / DROPS) % 1
+      const t = ((performance.now() / 1000) * speed + i / DROPS) % 1
       drop.position.x = -half + t * length
       drop.material.opacity = f
       drop.visible = f > 0.03

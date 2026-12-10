@@ -1,8 +1,12 @@
 import { useState } from 'react'
+import { LogIn, LogOut, SlidersHorizontal } from 'lucide-react'
 import Dashboard from './dashboard/Dashboard'
 import SimulatorPhase from './phases/SimulatorPhase'
 import Select from './components/Select'
 import ThemeToggle from './components/ThemeToggle'
+import LoginDialog from './components/LoginDialog'
+import SettingsPanel from './components/SettingsPanel'
+import { useAuth } from './auth/AuthContext'
 import './App.css'
 
 const PHASES = [
@@ -13,6 +17,9 @@ const PHASES = [
 
 export default function App() {
   const [currentPhase, setCurrentPhase] = useState('simulator')
+  const [loginOpen, setLoginOpen] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  const { isAdmin, user, signOut } = useAuth()
 
   return (
     <div className="app">
@@ -23,6 +30,40 @@ export default function App() {
             <p className="tagline">Closed-Loop Salinity Solution</p>
           </div>
           <div className="header-actions">
+            {isAdmin && (
+              <button
+                type="button"
+                className="header-btn"
+                onClick={() => setSettingsOpen(true)}
+                title="Demo settings"
+              >
+                <SlidersHorizontal size={16} strokeWidth={2} />
+                <span>Settings</span>
+              </button>
+            )}
+
+            {user ? (
+              <button
+                type="button"
+                className="header-btn"
+                onClick={signOut}
+                title={`Signed in as ${user.email}`}
+              >
+                <LogOut size={16} strokeWidth={2} />
+                <span>{user.label}</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="header-btn"
+                onClick={() => setLoginOpen(true)}
+                title="Presenter sign-in"
+              >
+                <LogIn size={16} strokeWidth={2} />
+                <span>Sign in</span>
+              </button>
+            )}
+
             <ThemeToggle />
             <div className="phase-selector">
               <span className="phase-selector-label" id="phase-label">
@@ -39,6 +80,9 @@ export default function App() {
           </div>
         </div>
       </header>
+
+      <LoginDialog open={loginOpen} onClose={() => setLoginOpen(false)} />
+      <SettingsPanel open={settingsOpen} onClose={() => setSettingsOpen(false)} />
 
       {currentPhase === 'simulator' && (
         <>

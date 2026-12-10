@@ -1,21 +1,25 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { X, LogIn } from 'lucide-react'
-import { useAuth } from '../auth/AuthContext'
+import { useAuth, DEMO_ACCOUNTS } from '../auth/AuthContext'
 import './Dialog.css'
 
+/**
+ * Pick a role and the credentials fill themselves in, so signing in during a
+ * demo costs one extra click rather than any typing.
+ */
 export default function LoginDialog({ open, onClose }) {
   const { signIn } = useAuth()
-  const [username, setUsername] = useState('')
-  const [password, setPassword] = useState('')
+  const [roleIndex, setRoleIndex] = useState(0)
+  const [email, setEmail] = useState(DEMO_ACCOUNTS[0].email)
+  const [password, setPassword] = useState(DEMO_ACCOUNTS[0].password)
   const [error, setError] = useState('')
-  const firstField = useRef(null)
 
   useEffect(() => {
     if (!open) return
-    setUsername('')
-    setPassword('')
+    setRoleIndex(0)
+    setEmail(DEMO_ACCOUNTS[0].email)
+    setPassword(DEMO_ACCOUNTS[0].password)
     setError('')
-    firstField.current?.focus()
     const onKey = (e) => e.key === 'Escape' && onClose()
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
@@ -23,9 +27,16 @@ export default function LoginDialog({ open, onClose }) {
 
   if (!open) return null
 
+  const pickRole = (i) => {
+    setRoleIndex(i)
+    setEmail(DEMO_ACCOUNTS[i].email)
+    setPassword(DEMO_ACCOUNTS[i].password)
+    setError('')
+  }
+
   const submit = (e) => {
     e.preventDefault()
-    const result = signIn(username, password)
+    const result = signIn(email, password)
     if (result.ok) onClose()
     else setError(result.error)
   }
@@ -40,19 +51,35 @@ export default function LoginDialog({ open, onClose }) {
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="dialog-head">
-          <h3 id="login-title">Presenter sign-in</h3>
+          <h3 id="login-title">Sign in</h3>
           <button type="button" className="dialog-close" onClick={onClose} aria-label="Close">
             <X size={16} strokeWidth={2.5} />
           </button>
         </div>
 
         <form className="dialog-body" onSubmit={submit}>
+          <div className="role-picker" role="radiogroup" aria-label="Role">
+            {DEMO_ACCOUNTS.map((a, i) => (
+              <button
+                key={a.role}
+                type="button"
+                role="radio"
+                aria-checked={i === roleIndex}
+                className={`role-card ${i === roleIndex ? 'is-active' : ''}`}
+                onClick={() => pickRole(i)}
+              >
+                <strong>{a.label}</strong>
+                <em>{a.blurb}</em>
+              </button>
+            ))}
+          </div>
+
           <label className="dialog-field">
-            <span>Username</span>
+            <span>Email</span>
             <input
-              ref={firstField}
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               autoComplete="username"
             />
           </label>
@@ -80,7 +107,7 @@ export default function LoginDialog({ open, onClose }) {
             </button>
             <button type="submit" className="dialog-btn primary">
               <LogIn size={14} strokeWidth={2.5} />
-              Sign in
+              Sign in as {DEMO_ACCOUNTS[roleIndex].label}
             </button>
           </div>
         </form>

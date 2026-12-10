@@ -9,7 +9,22 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react'
  * panel out of the way during a demo. Never put anything sensitive behind it;
  * real access control needs a server that verifies the password.
  */
-const DEMO_ACCOUNTS = [{ username: 'admin', password: 'liwa2026', role: 'admin' }]
+export const DEMO_ACCOUNTS = [
+  {
+    role: 'admin',
+    label: 'Admin',
+    blurb: 'Adds the Settings panel for tuning the demo',
+    email: 'admin@liwa.farm',
+    password: 'liwa2026'
+  },
+  {
+    role: 'viewer',
+    label: 'Viewer',
+    blurb: 'Standard view, no tuning controls',
+    email: 'viewer@liwa.farm',
+    password: 'viewer'
+  }
+]
 
 const STORAGE_KEY = 'liwa-demo-session'
 
@@ -34,12 +49,12 @@ export function AuthProvider({ children }) {
     () => ({
       user,
       isAdmin: user?.role === 'admin',
-      signIn: (username, password) => {
+      signIn: (email, password) => {
         const match = DEMO_ACCOUNTS.find(
-          (a) => a.username === username.trim() && a.password === password
+          (a) => a.email === email.trim().toLowerCase() && a.password === password
         )
-        if (!match) return { ok: false, error: 'Incorrect username or password.' }
-        setUser({ username: match.username, role: match.role })
+        if (!match) return { ok: false, error: 'Incorrect email or password.' }
+        setUser({ email: match.email, label: match.label, role: match.role })
         return { ok: true }
       },
       signOut: () => setUser(null)
