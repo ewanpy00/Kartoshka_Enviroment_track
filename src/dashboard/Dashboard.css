@@ -5,6 +5,13 @@
   align-items: start;
 }
 
+/* 1fr is minmax(auto, 1fr), so any panel holding a canvas (the 3D view, the
+   Chart.js graph) would otherwise force its track to the canvas's intrinsic
+   width and blow the grid past the viewport. */
+.dashboard > * {
+  min-width: 0;
+}
+
 .simulator-container {
   grid-column: 2;
   grid-row: 1 / 3;
@@ -94,8 +101,8 @@
 }
 
 .log-panel {
-  grid-column: 2 / -1;
-  grid-row: 3;
+  grid-column: 1 / -1;
+  grid-row: 4;
 }
 
 @media (max-width: 1400px) {

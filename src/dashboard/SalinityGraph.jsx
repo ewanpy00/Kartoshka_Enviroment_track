@@ -3,6 +3,7 @@ import {
   Chart as ChartJS,
   CategoryScale,
   LinearScale,
+  LogarithmicScale,
   PointElement,
   LineElement,
   Title,
@@ -13,6 +14,7 @@ import {
 ChartJS.register(
   CategoryScale,
   LinearScale,
+  LogarithmicScale,
   PointElement,
   LineElement,
   Title,
@@ -31,40 +33,41 @@ export default function SalinityGraph({ history = [] }) {
         data: history.map(h => h.well),
         borderColor: 'rgb(42, 120, 214)',
         backgroundColor: 'rgba(42, 120, 214, 0.1)',
-        tension: 0.4,
+        tension: 0,
         fill: false,
         borderWidth: 2,
-        pointRadius: 0
+        pointRadius: 2
       },
       {
         label: 'Palm Runoff',
         data: history.map(h => h.palms),
         borderColor: 'rgb(76, 175, 80)',
         backgroundColor: 'rgba(76, 175, 80, 0.1)',
-        tension: 0.4,
+        tension: 0,
         fill: false,
         borderWidth: 2,
-        pointRadius: 0
+        borderDash: [6, 4],
+        pointRadius: 2
       },
       {
         label: 'Salicornia Brine',
         data: history.map(h => h.salicornia),
         borderColor: 'rgb(255, 152, 0)',
         backgroundColor: 'rgba(255, 152, 0, 0.1)',
-        tension: 0.4,
+        tension: 0,
         fill: false,
         borderWidth: 2,
-        pointRadius: 0
+        pointRadius: 2
       },
       {
         label: 'Shrimp Brine',
         data: history.map(h => h.shrimp),
         borderColor: 'rgb(233, 30, 99)',
         backgroundColor: 'rgba(233, 30, 99, 0.1)',
-        tension: 0.4,
+        tension: 0,
         fill: false,
         borderWidth: 2,
-        pointRadius: 0
+        pointRadius: 2
       }
     ]
   }
@@ -88,11 +91,14 @@ export default function SalinityGraph({ history = [] }) {
     },
     scales: {
       y: {
-        beginAtZero: true,
-        max: 2500,
+        type: 'logarithmic',
+        min: 1000,
         ticks: {
           callback: function(value) {
-            return value + ' ppm'
+            const n = Number(value)
+            const exp = Math.log10(n)
+            if (Math.abs(exp - Math.round(exp)) > 0.01) return ''
+            return n >= 1000 ? `${Math.round(n / 1000)}k ppm` : `${n} ppm`
           }
         },
         title: {

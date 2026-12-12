@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { LogIn, LogOut, SlidersHorizontal } from 'lucide-react'
-import Dashboard from './dashboard/Dashboard'
+import { LogIn, LogOut } from 'lucide-react'
 import SimulatorPhase from './phases/SimulatorPhase'
 import Select from './components/Select'
 import ThemeToggle from './components/ThemeToggle'
 import LoginDialog from './components/LoginDialog'
-import SettingsPanel from './components/SettingsPanel'
+import Sidebar, { NAV } from './components/Sidebar'
+import { FarmsPage, AnalyticsPage, NotificationsPage, SettingsPage } from './pages/SectionPage'
 import { useAuth } from './auth/AuthContext'
 import './App.css'
 
@@ -17,31 +17,21 @@ const PHASES = [
 
 export default function App() {
   const [currentPhase, setCurrentPhase] = useState('simulator')
+  const [view, setView] = useState('dashboard')
   const [loginOpen, setLoginOpen] = useState(false)
-  const [settingsOpen, setSettingsOpen] = useState(false)
-  const { isAdmin, user, signOut } = useAuth()
+  const { user, signOut } = useAuth()
+  const pageTitle = NAV.find((item) => item.id === view)?.label ?? 'Dashboard'
 
   return (
     <div className="app">
+      <Sidebar view={view} onChange={setView} />
+      <div className="app-body">
       <header className="app-header">
         <div className="header-content">
           <div className="header-left">
-            <h1>Liwa Farms</h1>
-            <p className="tagline">Closed-Loop Salinity Solution</p>
+            <p className="page-title">{pageTitle}</p>
           </div>
           <div className="header-actions">
-            {isAdmin && (
-              <button
-                type="button"
-                className="header-btn"
-                onClick={() => setSettingsOpen(true)}
-                title="Demo settings"
-              >
-                <SlidersHorizontal size={16} strokeWidth={2} />
-                <span>Settings</span>
-              </button>
-            )}
-
             {user ? (
               <button
                 type="button"
@@ -65,55 +55,25 @@ export default function App() {
             )}
 
             <ThemeToggle />
-            <div className="phase-selector">
-              <span className="phase-selector-label" id="phase-label">
-                Phase:
-              </span>
-              <Select
-                id="phase-dropdown"
-                label="Simulation phase"
-                value={currentPhase}
-                onChange={setCurrentPhase}
-                options={PHASES}
-              />
-            </div>
+            {(view === 'dashboard' || view === 'settings') && (
+              <div className="phase-selector">
+                <Select
+                  id="phase-dropdown"
+                  label="Simulation phase"
+                  value={currentPhase}
+                  onChange={setCurrentPhase}
+                  options={PHASES}
+                />
+              </div>
+            )}
           </div>
         </div>
       </header>
 
       <LoginDialog open={loginOpen} onClose={() => setLoginOpen(false)} />
-      <SettingsPanel open={settingsOpen} onClose={() => setSettingsOpen(false)} />
 
-      {currentPhase === 'simulator' && (
-        <>
-          <section className="hero-section">
-            <div className="hero-content">
-              <h2>Transform Salty Water into 5 Harvests</h2>
-              <p>Convert rejected desalination brine into Salicornia, shrimp, salt, and fresh water—while restoring soil health.</p>
-              <div className="hero-stats">
-                <div className="stat">
-                  <span className="stat-value">50 kg</span>
-                  <span className="stat-label">Salt Removed Daily</span>
-                </div>
-                <div className="stat">
-                  <span className="stat-value">110 AED</span>
-                  <span className="stat-label">Daily Revenue</span>
-                </div>
-                <div className="stat">
-                  <span className="stat-value">40,150 AED</span>
-                  <span className="stat-label">Annual Impact</span>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <main className="app-main simulator-main">
-            <SimulatorPhase />
-          </main>
-        </>
-      )}
-
-      {currentPhase === 'hardware' && (
+      {(view === 'dashboard' || view === 'settings') && currentPhase === 'simulator' && <SimulatorPhase onNavigate={setView} />}
+      {(view === 'dashboard' || view === 'settings') && currentPhase === 'hardware' && (
         <main className="app-main">
           <div className="placeholder">
             <h2>Phase 2: Hardware Integration</h2>
@@ -121,8 +81,7 @@ export default function App() {
           </div>
         </main>
       )}
-
-      {currentPhase === 'farm' && (
+      {(view === 'dashboard' || view === 'settings') && currentPhase === 'farm' && (
         <main className="app-main">
           <div className="placeholder">
             <h2>Phase 3: Real Farm Deployment</h2>
@@ -130,6 +89,11 @@ export default function App() {
           </div>
         </main>
       )}
+      {view === 'farms' && <FarmsPage />}
+      {view === 'analytics' && <AnalyticsPage />}
+      {view === 'notifications' && <NotificationsPage />}
+      {view === 'settings' && <SettingsPage />}
+      </div>
     </div>
   )
 }

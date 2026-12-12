@@ -17,40 +17,36 @@
   touch-action: none;
 }
 
-/* ---------- floating zone labels (drei <Html>) ---------- */
+/* ---------- zone labels ---------- */
 .farm-label-wrap {
   pointer-events: none;
 }
 
 .farm-label {
+  --zone: #0f766e;
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 6px 10px;
-  border-radius: 9px;
+  border-radius: 10px;
   white-space: nowrap;
-  background-color: rgba(255, 255, 255, 0.93);
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-  backdrop-filter: blur(6px);
-  transform: translateY(-4px);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  background: color-mix(in srgb, var(--zone) 18%, white);
+  border: 1.5px solid var(--zone);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+  animation: labelFloat 2.8s ease-in-out infinite;
 }
 
 .farm-label.is-active {
-  border-color: var(--accent);
-  box-shadow: 0 4px 18px rgba(15, 118, 110, 0.35);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--zone) 45%, transparent);
 }
 
-/* During the tour, everything but the stage in view recedes. */
 .farm-label.is-dimmed {
-  opacity: 0.28;
-  transition: opacity 0.5s ease;
+  opacity: 0.4;
 }
 
 .farm-label-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -68,29 +64,20 @@
 }
 
 .farm-label-text em {
-  font-size: 10px;
+  font-size: 11px;
   font-style: normal;
-  font-weight: 500;
-  color: #64748b;
-}
-
-.farm-label-ppm {
-  display: flex;
-  align-items: baseline;
-  gap: 2px;
-  margin-left: 4px;
-  padding-left: 8px;
-  border-left: 1px solid rgba(15, 23, 42, 0.12);
-  font-size: 13px;
   font-weight: 700;
-  color: #0f766e;
+  color: var(--zone);
 }
 
-.farm-label-ppm i {
-  font-style: normal;
-  font-size: 9px;
-  font-weight: 600;
-  color: #64748b;
+@keyframes labelFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }
 
 /* ---------- overlays ---------- */
@@ -283,4 +270,311 @@
   .farm-simulator {
     height: 420px;
   }
+}
+
+/* ============================================================
+   Stage mode: the simulator is the page, not a panel on it.
+   Overlays float on the 3D so nothing competes with the scene.
+   ============================================================ */
+.farm-simulator.is-stage {
+  height: calc(100vh - 150px);
+  min-height: 560px;
+  border-radius: 16px;
+}
+
+.stage-overlay-surface {
+  background-color: color-mix(in srgb, var(--bg-primary) 78%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 10px 34px rgba(8, 20, 30, 0.22);
+}
+
+/* ---------- scenario controls, docked on the stage ---------- */
+.stage-controls {
+  position: absolute;
+  z-index: 4;
+  left: 16px;
+  bottom: 16px;
+  width: 380px;
+  max-height: calc(100% - 150px);
+  overflow-y: auto;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background-color: color-mix(in srgb, var(--bg-primary) 80%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 10px 34px rgba(8, 20, 30, 0.22);
+}
+
+.stage-controls .control-panel,
+.stage-controls .card {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.stage-controls h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-secondary);
+}
+
+.stage-controls .subtitle {
+  display: none;
+}
+
+/* ---------- section links ---------- */
+.stage-links {
+  position: absolute;
+  z-index: 4;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+.stage-links button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  background-color: color-mix(in srgb, var(--bg-primary) 80%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  transition: background-color 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+}
+
+.stage-links button:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- per-stage benefit card ---------- */
+@keyframes stageCardIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.stage-card {
+  position: absolute;
+  z-index: 5;
+  /* Sits in the band left free by the docked controls, not centred on the
+     whole stage — centring ran it underneath them. */
+  left: calc(var(--controls-w, 380px) + 32px);
+  right: 16px;
+  bottom: 18px;
+  display: flex;
+  gap: 0;
+  width: auto;
+  max-width: 540px;
+  margin-inline: auto;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--bg-primary) 86%, transparent);
+  border: 1px solid color-mix(in srgb, var(--stage) 45%, var(--border));
+  backdrop-filter: blur(16px) saturate(1.25);
+  box-shadow: 0 14px 40px rgba(8, 20, 30, 0.3);
+  animation: stageCardIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.stage-card-image {
+  flex: 0 0 118px;
+  background-size: cover;
+  background-position: center;
+}
+
+.stage-card-body {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.stage-card-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--stage);
+}
+
+.stage-card-step em {
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--text-muted);
+  text-transform: none;
+}
+
+.stage-card-product {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stage-card-benefit {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.stage-card-figures {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.stage-card-money {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--stage);
+}
+
+.stage-card-money i {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.stage-card-kg {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.stage-card-perf {
+  position: relative;
+  flex: 1;
+  min-width: 90px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding-top: 9px;
+}
+
+.stage-card-perf i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--stage);
+  transition: width 0.4s ease;
+}
+
+.stage-card-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.stage-card-close:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.farm-label {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* ---------- collapsible data drawer ---------- */
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.stage-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stage-drawer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+}
+
+.stage-drawer-grid > * {
+  min-width: 0;
+}
+
+.stage-drawer-close {
+  align-self: flex-start;
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+  .stage-controls {
+    position: static;
+    width: auto;
+    max-height: none;
+    margin-top: 14px;
+  }
+
+  .stage-card {
+    left: 16px;
+    right: 16px;
+    max-width: none;
+  }
+
+  .stage-drawer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* A wide comparison photo (the soil before/after) stacks above the text at
+   full width. Cropped into the narrow side slot it would show one sliver and
+   lose the whole point of the comparison. */
+.stage-card.has-wide-image {
+  flex-direction: column;
+  max-width: 560px;
+}
+
+.stage-card.has-wide-image .stage-card-image {
+  flex: 0 0 auto;
+  width: 100%;
+  height: 132px;
+  background-size: cover;
+  background-position: center;
 }

@@ -38,47 +38,49 @@
   gap: 14px;
 }
 
-.metric {
-  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+.metrics-panel .metric {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--metric, var(--border)) 14%, var(--bg-secondary)),
+    var(--bg-secondary)
+  );
   border-radius: var(--radius);
   padding: 20px;
   text-align: center;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--metric, var(--border)) 45%, var(--border));
   transition: all 0.3s ease;
   box-shadow: var(--shadow-sm);
   position: relative;
   overflow: hidden;
 }
 
-.metric::before {
+.metrics-panel .metric::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--accent), var(--terracotta));
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  background: var(--metric, var(--accent));
 }
 
-.metric:hover {
+.metrics-panel .metric:hover {
   transform: translateY(-4px);
-  border-color: var(--accent);
+  border-color: var(--metric, var(--accent));
   box-shadow: var(--shadow-lg);
 }
 
-.metric:hover::before {
-  opacity: 1;
-}
-
-.metric.highlight {
-  border: 2px solid var(--accent);
-  background: linear-gradient(135deg, var(--accent-light) 0%, rgba(15, 118, 110, 0.1) 100%);
+.metrics-panel .metric.highlight {
+  border: 2px solid var(--metric, var(--accent));
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--metric, var(--accent)) 18%, var(--bg-primary)),
+    var(--bg-secondary)
+  );
   box-shadow: var(--shadow-md);
 }
 
-.metric.highlight:hover {
+.metrics-panel .metric.highlight:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
 }

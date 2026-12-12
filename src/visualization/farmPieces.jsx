@@ -185,7 +185,7 @@ export function SalicorniaBeds({ position = [0, 0, 0], vigour = 1 }) {
 /* ------------------------------------------------------------------ *
  * Zone 4 — shrimp basin, 18 x 12 m with earth berms.
  * ------------------------------------------------------------------ */
-export function ShrimpBasin({ position = [0, 0, 0], level = 1 }) {
+export function ShrimpBasin({ position = [0, 0, 0], level = 1, density = 1 }) {
   const water = useRef()
 
   useFrame(({ clock }) => {
@@ -214,17 +214,79 @@ export function ShrimpBasin({ position = [0, 0, 0], level = 1 }) {
         <meshStandardMaterial color="#5c4f38" roughness={1} />
       </mesh>
 
+      {/* Artemia tint the water amber-pink at density — see assets/Brine_Shrimp.
+          Clearcoat gives the wet sheen a plain standard material cannot. */}
       <mesh ref={water} position={[0, 0.52, 0]} receiveShadow>
         <boxGeometry args={[12.5, Math.max(0.2, level * 0.85), 11.2]} />
-        <meshStandardMaterial
-          color="#1f7a6b"
+        <meshPhysicalMaterial
+          color={new THREE.Color('#1f7a6b').lerp(new THREE.Color('#c4683a'), density)}
           transparent
-          opacity={0.88}
-          roughness={0.12}
-          metalness={0.25}
+          opacity={0.9}
+          roughness={0.08}
+          metalness={0.05}
+          clearcoat={1}
+          clearcoatRoughness={0.05}
+          envMapIntensity={1.4}
         />
       </mesh>
+
+      <ArtemiaSwarm density={density} level={level} />
     </group>
+  )
+}
+
+/**
+ * The swarm itself. Artemia are ~1 cm, so at site scale they read as a tint
+ * and a shimmer rather than individual animals — which is why the basin looked
+ * empty before. Up close (during the tour) the individual specks resolve.
+ */
+function ArtemiaSwarm({ density = 1, level = 1 }) {
+  const ref = useRef()
+  const count = 420
+
+  const { positions, phases } = useMemo(() => {
+    const rand = seeded(57)
+    const positions = new Float32Array(count * 3)
+    const phases = new Float32Array(count)
+    for (let i = 0; i < count; i++) {
+      positions[i * 3] = (rand() - 0.5) * 11.6
+      positions[i * 3 + 1] = 0.25 + rand() * 0.5
+      positions[i * 3 + 2] = (rand() - 0.5) * 10.4
+      phases[i] = rand() * Math.PI * 2
+    }
+    return { positions, phases }
+  }, [])
+
+  useFrame(({ clock }) => {
+    const pts = ref.current
+    if (!pts) return
+    const t = clock.elapsedTime
+    const arr = pts.geometry.attributes.position.array
+    for (let i = 0; i < count; i++) {
+      // Lazy drift, the way a brine shrimp cloud actually moves.
+      arr[i * 3 + 1] =
+        0.3 + Math.sin(t * 0.6 + phases[i]) * 0.14 + (i % 7) * 0.03
+      arr[i * 3] += Math.sin(t * 0.3 + phases[i]) * 0.004
+    }
+    pts.geometry.attributes.position.needsUpdate = true
+    pts.material.opacity = 0.35 + density * 0.5
+    pts.visible = density > 0.05
+  })
+
+  return (
+    <points ref={ref} position={[0, 0.45, 0]}>
+      <bufferGeometry>
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+      </bufferGeometry>
+      <pointsMaterial
+        color="#e8a06a"
+        size={0.16}
+        sizeAttenuation
+        transparent
+        opacity={0.7}
+        depthWrite={false}
+      />
+    </points>
   )
 }
 
@@ -249,22 +311,37 @@ export function SaltPans({ position = [0, 0, 0], crust = 0.5 }) {
           {/* shallow brine, only ankle deep */}
           <mesh receiveShadow position={[0, 0.34, 0]}>
             <boxGeometry args={[14.3, 0.1, 3.6]} />
-            <meshStandardMaterial
+            <meshPhysicalMaterial
               color={pan.brine}
-              roughness={0.18}
-              metalness={0.15}
+              roughness={0.04}
+              metalness={0.0}
               transparent
-              opacity={0.9}
+              opacity={0.88}
+              clearcoat={1}
+              clearcoatRoughness={0.02}
+              envMapIntensity={1.8}
             />
           </mesh>
           {/* harvested crust ridges along the pan edge */}
           <mesh castShadow position={[0, 0.42 + crust * 0.1, 1.55]} scale={[1, crust, 1]}>
             <boxGeometry args={[13.6, 0.26, 0.5]} />
-            <meshStandardMaterial color="#fbfbf7" roughness={0.75} />
+            <meshPhysicalMaterial
+              color="#fbfbf7"
+              roughness={0.45}
+              sheen={0.6}
+              sheenColor="#fff6e0"
+              envMapIntensity={1.1}
+            />
           </mesh>
           <mesh castShadow position={[0, 0.42 + crust * 0.1, -1.55]} scale={[1, crust, 1]}>
             <boxGeometry args={[13.6, 0.26, 0.5]} />
-            <meshStandardMaterial color="#fbfbf7" roughness={0.75} />
+            <meshPhysicalMaterial
+              color="#fbfbf7"
+              roughness={0.45}
+              sheen={0.6}
+              sheenColor="#fff6e0"
+              envMapIntensity={1.1}
+            />
           </mesh>
         </group>
       ))}
@@ -329,6 +406,10 @@ export function FlowPipe({
   const rotorRef = useRef()
   const lampRef = useRef()
   const flow = useRef(0)
+  const phase = useRef(0)
+  // Same reason as the tour clock: the frame loop must see the slider now.
+  const speedRef = useRef(speed)
+  speedRef.current = speed
 
   const dx = to[0] - from[0]
   const dz = to[1] - from[1]
@@ -349,12 +430,14 @@ export function FlowPipe({
       lampRef.current.material.emissiveIntensity = f * 3
       lampRef.current.material.color.set(f > 0.5 ? color : '#64748b')
     }
-    // Spinning rotor makes a running pump obvious even when zoomed out.
-    if (rotorRef.current) rotorRef.current.rotation.x += dt * f * 14
+    const speedNow = speedRef.current
+    // Default 0.33 used to spin at 14 rad/s. Keep that, and follow the slider.
+    if (rotorRef.current) rotorRef.current.rotation.x += dt * f * speedNow * (14 / 0.33)
+    phase.current = (phase.current + dt * speedNow) % 1
 
     dropsRef.current.forEach((drop, i) => {
       if (!drop) return
-      const t = ((performance.now() / 1000) * speed + i / DROPS) % 1
+      const t = (phase.current + i / DROPS) % 1
       drop.position.x = -half + t * length
       drop.material.opacity = f
       drop.visible = f > 0.03
@@ -365,10 +448,13 @@ export function FlowPipe({
     <group position={[midX, 0, midZ]} rotation-y={yaw}>
       <mesh ref={tubeRef} castShadow position={[0, y, 0]} rotation-z={Math.PI / 2}>
         <cylinderGeometry args={[0.28, 0.28, length, 16]} />
-        <meshStandardMaterial
+        <meshPhysicalMaterial
           color="#5d6b7d"
-          metalness={0.6}
-          roughness={0.35}
+          metalness={0.75}
+          roughness={0.28}
+          clearcoat={0.6}
+          clearcoatRoughness={0.25}
+          envMapIntensity={1.3}
           emissive={color}
           emissiveIntensity={0}
         />

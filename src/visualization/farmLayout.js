@@ -50,13 +50,16 @@ export const ZONES = [
     pumpKey: 'shrimpToSalt',
     label: 'Shrimp Basin',
     note: 'Brine aquaculture',
-    color: '#f59e0b',
+    color: '#e36b2c',
     factor: 1.6,
     halfWidth: 7
   },
   {
     id: 'salt',
-    pumpKey: 'flushSoil',
+    // No outbound pipe. The cascade ENDS here: salt is harvested and sold.
+    // This used to be 'flushSoil', which drew saturated brine flowing from the
+    // pans into the soil — the precise opposite of the project's claim.
+    pumpKey: null,
     label: 'Salt Pans',
     note: 'Solar evaporation',
     color: '#fbbf24',

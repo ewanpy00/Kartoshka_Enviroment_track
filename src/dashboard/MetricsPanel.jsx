@@ -1,9 +1,17 @@
-import { Mountain, Sprout, Shell, Sun, Coins, TrendingUp } from 'lucide-react'
+import { MountainsIcon, PlantIcon, ShrimpIcon, SolarPanelIcon, CoinsIcon, TrendUpIcon } from '@phosphor-icons/react'
 import { ControlEngine } from '../core/controlEngine'
-import { FARM_DATA } from '../core/constants'
+import { FARM_DATA, CONTROL_RULES } from '../core/constants'
 import './MetricsPanel.css'
 
-const ICON = { size: 28, strokeWidth: 1.75 }
+const ICON = { size: 28, weight: 'regular' }
+
+// Same hues as the stations: soil, salicornia, shrimp, salt.
+const SOIL = '#a16207'
+const SALICORNIA = '#4d7c0f'
+const SHRIMP = '#e36b2c'
+const SALT = '#b45309'
+const COINS = '#d97706'
+const YEAR = '#0f766e'
 
 export default function MetricsPanel({ wellSalinity, farmCount, sunHours, revenue, soilHealth, pumpStatus }) {
   const engine = new ControlEngine()
@@ -11,83 +19,94 @@ export default function MetricsPanel({ wellSalinity, farmCount, sunHours, revenu
   // Calculate metrics
   const dailyRevenue = engine.calculateRevenue(farmCount, wellSalinity, sunHours)
   const soil = engine.calculateSoilHealth(farmCount, 365, wellSalinity)
-  const saltRemoved = farmCount * FARM_DATA.soilSaltRemovalPerFarm
+  // Only counts what the controller actually flushes tonight.
+  const flushRan = !!pumpStatus?.flushSoil
+  const saltRemoved = engine.soilSaltRemoved(farmCount, flushRan)
 
   return (
     <div className="metrics-panel">
       <h2>Impact Metrics (Daily)</h2>
 
       <div className="metrics-grid">
-        <div className="metric">
-          <div className="metric-icon" style={{ color: 'var(--success)' }}>
-            <Mountain {...ICON} />
+        <div className="metric" style={{ '--metric': SOIL }}>
+          <div className="metric-icon" style={{ color: SOIL }}>
+            <MountainsIcon {...ICON} color={SOIL} />
           </div>
-          <div className="metric-value" style={{ color: 'var(--success)' }}>
+          <div
+            className="metric-value"
+            style={{ color: flushRan ? SOIL : 'var(--text-muted)' }}
+          >
             {saltRemoved} kg
           </div>
           <div className="metric-label">Soil Salt Removed</div>
-          <div className="metric-note">Prevents soil damage</div>
+          <div className="metric-note">
+            {flushRan
+              ? 'Night flush running — prevents soil damage'
+              : `No flush tonight (needs > ${CONTROL_RULES.flushSoilAt.toLocaleString()} ppm)`}
+          </div>
         </div>
 
-        <div className="metric">
-          <div className="metric-icon" style={{ color: 'var(--accent)' }}>
-            <Sprout {...ICON} />
+        <div className="metric" style={{ '--metric': SALICORNIA }}>
+          <div className="metric-icon" style={{ color: SALICORNIA }}>
+            <PlantIcon {...ICON} color={SALICORNIA} />
           </div>
-          <div className="metric-value" style={{ color: 'var(--accent)' }}>
+          <div className="metric-value" style={{ color: SALICORNIA }}>
             {dailyRevenue.salicornia.toFixed(0)} AED
           </div>
           <div className="metric-label">Salicornia</div>
           <div className="metric-note">
-            {(farmCount * FARM_DATA.dailySalicorniaYield).toFixed(1)} kg @ {FARM_DATA.salicorniaPrice} AED/kg
+            {dailyRevenue.salicorniaKg.toFixed(1)} kg @ {FARM_DATA.salicorniaPrice} AED/kg
           </div>
         </div>
 
-        <div className="metric">
-          <div className="metric-icon" style={{ color: 'var(--accent)' }}>
-            <Shell {...ICON} />
+        <div className="metric" style={{ '--metric': SHRIMP }}>
+          <div className="metric-icon" style={{ color: SHRIMP }}>
+            <ShrimpIcon {...ICON} color={SHRIMP} />
           </div>
-          <div className="metric-value" style={{ color: 'var(--accent)' }}>
+          <div className="metric-value" style={{ color: SHRIMP }}>
             {dailyRevenue.shrimp.toFixed(0)} AED
           </div>
           <div className="metric-label">Brine Shrimp</div>
           <div className="metric-note">
-            {(farmCount * FARM_DATA.dailyShrimpYield).toFixed(1)} kg @ {FARM_DATA.shrimpPrice} AED/kg
+            {dailyRevenue.shrimpKg.toFixed(1)} kg @ {FARM_DATA.shrimpPrice} AED/kg
           </div>
         </div>
 
-        <div className="metric">
-          <div className="metric-icon" style={{ color: 'var(--accent)' }}>
-            <Sun {...ICON} />
+        <div className="metric" style={{ '--metric': SALT }}>
+          <div className="metric-icon" style={{ color: SALT }}>
+            <SolarPanelIcon {...ICON} color={SALT} />
           </div>
-          <div className="metric-value" style={{ color: 'var(--accent)' }}>
+          <div className="metric-value" style={{ color: SALT }}>
             {dailyRevenue.salt.toFixed(0)} AED
           </div>
           <div className="metric-label">Solar Salt</div>
           <div className="metric-note">
-            {engine.calculateSaltYield(wellSalinity, sunHours, farmCount).toFixed(1)} kg
+            {dailyRevenue.saltKg.toFixed(1)} kg
           </div>
         </div>
 
-        <div className="metric highlight">
-          <div className="metric-icon" style={{ color: 'var(--warning)' }}>
-            <Coins {...ICON} />
+        <div className="metric highlight" style={{ '--metric': COINS }}>
+          <div className="metric-icon" style={{ color: COINS }}>
+            <CoinsIcon {...ICON} color={COINS} />
           </div>
-          <div className="metric-value" style={{ color: 'var(--warning)' }}>
+          <div className="metric-value" style={{ color: COINS }}>
             {dailyRevenue.total.toFixed(0)} AED
           </div>
           <div className="metric-label">Total Daily Revenue</div>
           <div className="metric-note">All products combined</div>
         </div>
 
-        <div className="metric highlight">
-          <div className="metric-icon" style={{ color: 'var(--terracotta)' }}>
-            <TrendingUp {...ICON} />
+        <div className="metric highlight" style={{ '--metric': YEAR }}>
+          <div className="metric-icon" style={{ color: YEAR }}>
+            <TrendUpIcon {...ICON} color={YEAR} />
           </div>
-          <div className="metric-value">
+          <div className="metric-value" style={{ color: YEAR }}>
             {(dailyRevenue.total * 365).toFixed(0)} AED
           </div>
-          <div className="metric-label">Annual Revenue (1 farm)</div>
-          <div className="metric-note">Scales with farm count</div>
+          <div className="metric-label">
+            Annual Revenue ({farmCount} farm{farmCount === 1 ? '' : 's'})
+          </div>
+          <div className="metric-note">Daily total × 365</div>
         </div>
       </div>
 
