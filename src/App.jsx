@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { LogIn, LogOut } from 'lucide-react'
 import SimulatorPhase from './phases/SimulatorPhase'
+import RealFarmPhase from './phases/RealFarmPhase'
+import HardwarePhase from './phases/HardwarePhase'
 import Select from './components/Select'
 import ThemeToggle from './components/ThemeToggle'
 import LoginDialog from './components/LoginDialog'
@@ -73,22 +75,8 @@ export default function App() {
       <LoginDialog open={loginOpen} onClose={() => setLoginOpen(false)} />
 
       {(view === 'dashboard' || view === 'settings') && currentPhase === 'simulator' && <SimulatorPhase onNavigate={setView} />}
-      {(view === 'dashboard' || view === 'settings') && currentPhase === 'hardware' && (
-        <main className="app-main">
-          <div className="placeholder">
-            <h2>Phase 2: Hardware Integration</h2>
-            <p>Web Serial connection to Arduino coming soon...</p>
-          </div>
-        </main>
-      )}
-      {(view === 'dashboard' || view === 'settings') && currentPhase === 'farm' && (
-        <main className="app-main">
-          <div className="placeholder">
-            <h2>Phase 3: Real Farm Deployment</h2>
-            <p>IoT cloud integration coming soon...</p>
-          </div>
-        </main>
-      )}
+      {(view === 'dashboard' || view === 'settings') && currentPhase === 'hardware' && <HardwarePhase />}
+      {(view === 'dashboard' || view === 'settings') && currentPhase === 'farm' && <RealFarmPhase />}
       {view === 'farms' && <FarmsPage />}
       {view === 'analytics' && <AnalyticsPage />}
       {view === 'notifications' && <NotificationsPage />}

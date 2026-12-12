@@ -1,0 +1,454 @@
+/* Phase 2 is one screen: a stage on the left showing the rig however it can be
+   shown today, and a readout on the right that is identical whether the data
+   is mocked or real. */
+.hardware {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 40px;
+}
+
+.hw-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.hw-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hardware h2 {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  line-height: 1.12;
+  margin: 6px 0 0 0;
+}
+
+/* ---------- mode switch ---------- */
+.hw-modes {
+  display: flex;
+  gap: 6px;
+}
+
+.hw-modes button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.hw-modes button span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hw-modes button em {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.hw-modes button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hw-modes button.is-active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.hw-modes button.is-active em {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- layout ---------- */
+.hw-body {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.hw-body > * {
+  min-width: 0;
+}
+
+.hw-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 440px;
+  padding: 24px;
+  border-radius: var(--radius);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.hw-video {
+  width: 100%;
+  max-height: 460px;
+  border-radius: 10px;
+  background: #000;
+  object-fit: contain;
+}
+
+/* ---------- connection diagram ---------- */
+.hw-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  max-width: 420px;
+}
+
+.hw-node {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background-color: var(--bg-primary);
+  border: 1.5px solid var(--border);
+  text-align: center;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hw-node strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hw-node em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.hw-node.is-live {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.hw-node.is-waiting {
+  border-style: dashed;
+  border-color: var(--border-strong);
+}
+
+.hw-link {
+  width: 2px;
+  height: 26px;
+  background-color: var(--border-strong);
+  transition: background-color 0.3s ease;
+}
+
+/* A dash that travels the wire only while data is actually moving. */
+.hw-link.is-live {
+  background: linear-gradient(
+    180deg,
+    var(--accent) 0 40%,
+    transparent 40% 100%
+  );
+  background-size: 100% 14px;
+  animation: hwFlow 0.7s linear infinite;
+}
+
+@keyframes hwFlow {
+  to {
+    background-position: 0 14px;
+  }
+}
+
+.hw-fanout {
+  display: flex;
+  gap: 18px;
+  margin-top: 2px;
+}
+
+.hw-fan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hw-fan-line {
+  width: 2px;
+  height: 22px;
+  background-color: var(--border-strong);
+  transition: background-color 0.25s ease;
+}
+
+.hw-fan-pump {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-primary);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: all 0.25s ease;
+}
+
+.hw-fan.is-on .hw-fan-line {
+  background-color: var(--accent);
+}
+
+.hw-fan.is-on .hw-fan-pump {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+/* ---------- camera ---------- */
+.hw-camera-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.hw-camera-prompt p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.hw-camera-prompt em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.hw-camera-prompt button {
+  margin-top: 4px;
+  padding: 9px 18px;
+  border-radius: 9px;
+  border: none;
+  background-color: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hw-camera-prompt.is-error {
+  color: var(--danger);
+}
+
+/* ---------- readout ---------- */
+.hw-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+}
+
+.hw-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.hw-status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--text-muted);
+}
+
+.hw-status.is-live i {
+  background-color: var(--success);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 22%, transparent);
+}
+
+.hw-status.is-wait i {
+  background-color: var(--warning);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--warning) 22%, transparent);
+}
+
+.hw-reading {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hw-reading-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hw-reading strong {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -1.4px;
+  color: var(--accent);
+}
+
+.hw-reading strong.is-empty {
+  color: var(--text-muted);
+}
+
+.hw-reading em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.hw-pumps h3 {
+  margin: 0 0 8px 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hw-pump {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  font-size: 12px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.hw-pump-ch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+  background-color: var(--bg-tertiary);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.hw-pump-name {
+  flex: 1;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.hw-pump-state {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.hw-pump.is-on {
+  background-color: color-mix(in srgb, var(--success) 10%, transparent);
+  border-color: color-mix(in srgb, var(--success) 35%, transparent);
+}
+
+.hw-pump.is-on .hw-pump-ch {
+  background-color: var(--success);
+  color: #fff;
+}
+
+.hw-pump.is-on .hw-pump-name {
+  color: var(--text-primary);
+}
+
+.hw-pump.is-on .hw-pump-state {
+  color: var(--success);
+}
+
+.hw-simulate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px;
+  border-radius: 9px;
+  border: 1px dashed var(--accent);
+  background-color: transparent;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hw-simulate:hover {
+  background-color: var(--accent-light);
+}
+
+.hw-note {
+  display: flex;
+  gap: 7px;
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.hw-note svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+@media (max-width: 1000px) {
+  .hw-body {
+    grid-template-columns: 1fr;
+  }
+
+  .hw-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

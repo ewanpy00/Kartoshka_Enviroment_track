@@ -1,0 +1,290 @@
+/* Phase 3 is a 60–90 second beat in a pitch: three blocks, one screen,
+   nothing to click except the scale. */
+.phase3 {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-bottom: 40px;
+}
+
+.phase3-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.phase3-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.phase3 h2 {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.6vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  line-height: 1.1;
+  margin: 0;
+}
+
+/* ---------- context + loss ---------- */
+.phase3-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.phase3-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+}
+
+.phase3-stat strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  color: var(--accent);
+}
+
+.phase3-stat span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.phase3-stat em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.phase3-stat.is-loss strong {
+  color: var(--terracotta);
+}
+
+.phase3-loss {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.phase3-quote {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px;
+  border-radius: var(--radius);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--terracotta) 10%, var(--bg-secondary)),
+    var(--bg-secondary)
+  );
+  border: 1px solid color-mix(in srgb, var(--terracotta) 35%, var(--border));
+  color: var(--terracotta);
+}
+
+.phase3-quote blockquote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(17px, 1.7vw, 22px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.phase3-quote cite {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.phase3-loss-figures {
+  display: grid;
+  gap: 14px;
+}
+
+/* ---------- scale ---------- */
+.phase3-scale {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 9%, var(--bg-secondary)),
+    var(--bg-secondary)
+  );
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+
+.phase3-scale-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.phase3-scale h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.phase3-scale-picker {
+  display: flex;
+  gap: 6px;
+}
+
+.phase3-scale-picker button {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-primary);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.phase3-scale-picker button em {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.phase3-scale-picker button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.phase3-scale-picker button.is-active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.phase3-scale-picker button.is-active em {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.phase3-outcome {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 16px;
+}
+
+.phase3-outcome-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.phase3-outcome-item strong {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -1.2px;
+  color: var(--text-primary);
+}
+
+.phase3-outcome-item.is-primary strong {
+  font-size: clamp(36px, 3.6vw, 52px);
+  color: var(--accent);
+}
+
+.phase3-outcome-item span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.phase3-outcome-item em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.phase3-caveat {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1000px) {
+  .phase3-row,
+  .phase3-loss,
+  .phase3-outcome {
+    grid-template-columns: 1fr;
+  }
+
+  .phase3-scale-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* The quote sits on the salt-crust photo: the claim and the evidence in one
+   block. A scrim keeps the text readable over a bright, high-contrast image. */
+.phase3-quote {
+  position: relative;
+  background-size: cover;
+  background-position: center 62%;
+  border-color: rgba(255, 255, 255, 0.18);
+  min-height: 190px;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.phase3-quote::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 20, 18, 0.25) 0%,
+    rgba(12, 20, 18, 0.72) 55%,
+    rgba(12, 20, 18, 0.88) 100%
+  );
+}
+
+.phase3-quote > * {
+  position: relative;
+  z-index: 1;
+}
+
+.phase3-quote blockquote,
+.phase3-quote cite {
+  color: #fff;
+}
+
+.phase3-quote cite {
+  color: rgba(255, 255, 255, 0.72);
+}
