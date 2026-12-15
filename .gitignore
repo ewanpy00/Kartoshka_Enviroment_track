@@ -32,3 +32,6 @@ Thumbs.db
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# A zipped duplicate of assets/vo/ — the loose mp3s are what the app uses.
+assets/vo.zip

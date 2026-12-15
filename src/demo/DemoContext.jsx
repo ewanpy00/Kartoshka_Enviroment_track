@@ -7,7 +7,7 @@ import {
   useRef,
   useState
 } from 'react'
-import { CUES, TOUR_FIRST, TOUR_LAST, DEMO_TOUR } from './demoScript'
+import { CUES, TOUR_FIRST, TOUR_LAST, DEMO_TOUR, VO, CUE_GAP_MS } from './demoScript'
 
 /**
  * Drives the guided pitch: holds the cue index, works out what the app should
@@ -28,8 +28,15 @@ const DemoContext = createContext(null)
 
 const IDLE = { view: null, hardwareMode: null, tourRun: false }
 
-/** If the tour never reports back (WebGL failed to start, say), the demo must
- *  not sit there forever. */
+/**
+ * How long to wait for the camera after a tour line has finished speaking
+ * before moving on regardless. The camera normally arrives about half a second
+ * after the audio ends, so this is slack, not a race.
+ */
+const TOUR_GRACE_MS = 2500
+
+/** Last resort: the canvas never rendered a frame at all, so no line of the
+ *  tour ever got its audio. Only reachable if playback is blocked too. */
 const TOUR_FALLBACK_MS = 70000
 
 /**
@@ -48,6 +55,7 @@ function scrollToSection(selector) {
 export function DemoProvider({ children }) {
   const [running, setRunning] = useState(false)
   const [paused, setPaused] = useState(false)
+  const [muted, setMuted] = useState(false)
   const [index, setIndex] = useState(0)
 
   const cue = running ? CUES[index] : null
@@ -125,6 +133,67 @@ export function DemoProvider({ children }) {
     if (at.view) window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [cue])
 
+  /* ---------- voice-over ---------- */
+  const audioRef = useRef(null)
+  if (audioRef.current === null && typeof Audio !== 'undefined') {
+    audioRef.current = new Audio()
+  }
+
+  const voUrl = cue ? VO[cue.id] : null
+
+  // Speaks the current line, and — outside the tour — the end of the audio is
+  // what moves the script on. That beats any estimate: the subtitle is on
+  // screen for exactly as long as the sentence takes.
+  useEffect(() => {
+    const el = audioRef.current
+    if (!el || !voUrl) return
+
+    let gap
+    const onEnded = () => {
+      const from = indexRef.current
+      // In the tour the camera normally moves the script on before this fires,
+      // and this timer is cancelled. It only wins if the canvas has stalled —
+      // a slow venue laptop must not leave the pitch sitting in silence.
+      gap = setTimeout(
+        () => {
+          if (indexRef.current === from) goTo(from + 1)
+        },
+        inTour ? TOUR_GRACE_MS : CUE_GAP_MS
+      )
+    }
+
+    el.src = voUrl
+    el.currentTime = 0
+    el.addEventListener('ended', onEnded)
+    // Blocked autoplay is not fatal — the ms clock below still runs the demo.
+    el.play().catch(() => {})
+
+    return () => {
+      clearTimeout(gap)
+      el.removeEventListener('ended', onEnded)
+      el.pause()
+    }
+  }, [voUrl, inTour, goTo])
+
+  useEffect(() => {
+    const el = audioRef.current
+    if (!el) return
+    el.muted = muted
+  }, [muted])
+
+  useEffect(() => {
+    const el = audioRef.current
+    if (!el || !running) return
+    if (paused) el.pause()
+    else el.play().catch(() => {})
+  }, [paused, running])
+
+  // Nothing should still be speaking once the demo is over.
+  useEffect(() => {
+    const el = audioRef.current
+    if (!running && el) el.pause()
+  }, [running])
+
   /* ---------- the clock ---------- */
   useEffect(() => {
     if (!running || paused || !cue) return
@@ -136,16 +205,28 @@ export function DemoProvider({ children }) {
       return () => clearTimeout(bail)
     }
 
-    const id = setTimeout(() => goTo(index + 1), cue.ms)
+    // With a recording, the audio's `ended` event is the real clock and this is
+    // only a safety net for a file that fails to load or play.
+    const wait = voUrl ? cue.ms * 2 + 4000 : cue.ms
+    const id = setTimeout(() => goTo(index + 1), wait)
     return () => clearTimeout(id)
-  }, [running, paused, cue, inTour, index, goTo])
+  }, [running, paused, cue, inTour, index, goTo, voUrl])
 
   /* ---------- the 3D tour reports in ---------- */
   const reportTourStop = useCallback(
     (stopIndex) => {
       if (!running) return
       const target = CUES.findIndex((c) => c.stop === stopIndex)
-      if (target !== -1) goTo(target)
+      if (target !== -1) {
+        goTo(target)
+        return
+      }
+      // The tour's closing overview has no line of its own. Rather than hold a
+      // finished subtitle over a silent wide shot, move the script on.
+      const i = indexRef.current
+      if (i >= TOUR_FIRST && i <= TOUR_LAST && stopIndex > CUES[TOUR_LAST].stop) {
+        goTo(TOUR_LAST + 1)
+      }
     },
     [running, goTo]
   )
@@ -173,25 +254,39 @@ export function DemoProvider({ children }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [running, stop, next, prev])
 
+  /**
+   * How long the camera rests on the stage it is looking at: exactly as long
+   * as the line being spoken, less the move that follows it. A short line no
+   * longer leaves the camera sitting in silence, and a long one is no longer
+   * cut off halfway.
+   */
+  const tourSpeed = useMemo(() => {
+    if (!inTour || !cue) return DEMO_TOUR
+    const hold = (cue.ms + CUE_GAP_MS) / 1000 - DEMO_TOUR.travel
+    return { travel: DEMO_TOUR.travel, hold: Math.max(1.2, hold) }
+  }, [inTour, cue])
+
   const value = useMemo(
     () => ({
       running,
       paused,
+      muted,
       cue,
       index,
       total: CUES.length,
       directives,
-      tourSpeed: DEMO_TOUR,
+      tourSpeed,
       start,
       stop,
       next,
       prev,
       togglePause: () => setPaused((p) => !p),
+      toggleMute: () => setMuted((m) => !m),
       reportTourStop,
       reportTourEnd
     }),
     [
-      running, paused, cue, index, directives,
+      running, paused, muted, cue, index, directives, tourSpeed,
       start, stop, next, prev, reportTourStop, reportTourEnd
     ]
   )

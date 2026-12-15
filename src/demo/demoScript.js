@@ -10,17 +10,34 @@
  * The simulation tour needs no directive: it runs for exactly the stretch of
  * cues that carry `stop`, which the player derives from the index.
  *
- * Scene 2 is special: those cues carry `stop`, and the player takes its timing
- * from the 3D tour's own stop index rather than a stopwatch, so the words can
- * never drift away from the camera. Everything else is timed.
+ * Scene 2 is special: those cues carry `stop`, and the subtitle changes when
+ * the 3D camera lands on that stage rather than on a stopwatch, so the words
+ * can never drift away from the picture.
  *
- * Voice-over is not recorded yet. When it is, each cue maps to
- * `assets/vo/<id>.mp3` — the ids are stable for exactly that reason.
+ * Each cue plays `assets/vo/<id>.mp3`, and the line ends when its audio does.
+ * The ids are the filenames — renumbering a cue means renaming its recording.
  */
 
-/** Rough reading time. Explicit `ms` on a cue wins over this. */
+/**
+ * Length of each recorded line, in seconds, measured from the files in
+ * `assets/vo/`. Playback itself is driven by the audio's `ended` event, so
+ * these only need to be close — they size the tour's holds and act as the
+ * fallback clock if a file is missing or muted autoplay is blocked.
+ *
+ * Re-measure after re-recording any line.
+ */
+const VO_SECONDS = {
+  1: 3.2, 2: 3.8, 3: 7.0, 4: 4.8, 5: 5.1, 6: 5.0, 7: 5.8, 8: 1.7,
+  9: 5.6, 10: 5.8, 11: 7.4, 12: 6.6, 13: 6.6, 14: 5.9, 15: 4.3, 16: 7.4,
+  17: 4.2, 18: 2.9, 19: 4.4, 20: 6.2, 21: 5.0, 22: 4.8, 23: 5.8
+}
+
+/** Used only for a line with no recording yet. */
 const readingTime = (text) =>
   Math.max(2800, text.split(/\s+/).length * 380 + 1100)
+
+/** A breath between lines, so they do not run into each other. */
+export const CUE_GAP_MS = 550
 
 const SCRIPT = [
   /* ---------- Scene 1 · At Scale ---------- */
@@ -111,8 +128,7 @@ const SCRIPT = [
   },
   {
     id: 19,
-    text: 'A small scale, but the same decisions, taken automatically.',
-    ms: 7000
+    text: 'A small scale, but the same decisions, taken automatically.'
   },
 
   /* ---------- Scene 4 · Data ---------- */
@@ -134,14 +150,15 @@ const SCRIPT = [
   },
   {
     id: 23,
-    text: 'Liwa Farms. Monitor. Control. Grow — sustainably.',
-    ms: 5200
+    text: 'Liwa Farms. Monitor. Control. Grow — sustainably.'
   }
 ]
 
 export const CUES = SCRIPT.map((cue) => ({
   ...cue,
-  ms: cue.ms ?? readingTime(cue.text)
+  ms: cue.ms ?? (VO_SECONDS[cue.id] != null
+    ? Math.round(VO_SECONDS[cue.id] * 1000)
+    : readingTime(cue.text))
 }))
 
 /** Index of the first and last tour-synced cue, so the player can hand the
@@ -149,8 +166,29 @@ export const CUES = SCRIPT.map((cue) => ({
 export const TOUR_FIRST = CUES.findIndex((c) => c.stop != null)
 export const TOUR_LAST = CUES.map((c) => c.stop != null).lastIndexOf(true)
 
-/** Faster than the presenter defaults — the tour on its own reads as slow in a
- *  pitch. 8 stops × (travel + hold) ≈ 42 s, which matches the narration. */
+/**
+ * Camera moves are quicker than the presenter defaults — the tour on its own
+ * reads as slow in a pitch. The *hold* is not fixed: FarmSimulator sizes it to
+ * the line being spoken, so the camera can never cut the narration off, and
+ * never lingers in silence once a short line is done.
+ */
 export const DEMO_TOUR = { travel: 1.9, hold: 3.5 }
+
+/**
+ * The recordings, bundled by Vite so they are hashed and served like any other
+ * asset. A missing file simply falls back to the `ms` clock.
+ */
+const VO_FILES = import.meta.glob('../../assets/vo/*.mp3', {
+  eager: true,
+  query: '?url',
+  import: 'default'
+})
+
+export const VO = Object.fromEntries(
+  Object.entries(VO_FILES).map(([path, url]) => [
+    Number(path.match(/(\d+)\.mp3$/)[1]),
+    url
+  ])
+)
 
 export const TOTAL_MS = CUES.reduce((a, c) => a + c.ms, 0)

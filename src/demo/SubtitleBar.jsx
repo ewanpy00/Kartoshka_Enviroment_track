@@ -1,4 +1,4 @@
-import { Pause, Play, SkipBack, SkipForward, X } from 'lucide-react'
+import { Pause, Play, SkipBack, SkipForward, Volume2, VolumeX, X } from 'lucide-react'
 import { useDemo } from './DemoContext'
 import './demo.css'
 
@@ -7,8 +7,10 @@ import './demo.css'
  * Controls are deliberately faint — they are for the presenter, not the room.
  */
 export default function SubtitleBar() {
-  const { running, paused, cue, index, total, togglePause, next, prev, stop } =
-    useDemo()
+  const {
+    running, paused, muted, cue, index, total,
+    togglePause, toggleMute, next, prev, stop
+  } = useDemo()
 
   if (!running || !cue) return null
 
@@ -42,6 +44,17 @@ export default function SubtitleBar() {
         </button>
         <button type="button" onClick={next} title="Next line (→)">
           <SkipForward size={14} strokeWidth={2.5} />
+        </button>
+        <button
+          type="button"
+          onClick={toggleMute}
+          title={muted ? 'Unmute the voice-over' : 'Mute the voice-over'}
+        >
+          {muted ? (
+            <VolumeX size={14} strokeWidth={2.5} />
+          ) : (
+            <Volume2 size={14} strokeWidth={2.5} />
+          )}
         </button>
         <button type="button" onClick={stop} title="End demo (esc)">
           <X size={14} strokeWidth={2.5} />
