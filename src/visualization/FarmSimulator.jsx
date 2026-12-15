@@ -246,6 +246,8 @@ function TourRig({
   hold,
   arcHeight,
   drift,
+  paused = false,
+  transitionKey,
 }) {
   const camera = useThree((s) => s.camera)
   const controls = useThree((s) => s.controls)
@@ -268,6 +270,7 @@ function TourRig({
     hold,
     arcHeight,
     drift,
+    paused,
   }
 
   // Snapshot where we are departing from whenever the stop changes.
@@ -282,11 +285,11 @@ function TourRig({
       arrived: false,
       handedOff: false,
     }
-  }, [stopIndex, active, camera, controls])
+  }, [stopIndex, active, camera, controls, transitionKey])
 
   useFrame((_, delta) => {
     const pace = live.current
-    if (!pace.active || !controls) return
+    if (!pace.active || pace.paused || !controls) return
     const r = run.current
     if (!r.from) return
 
@@ -469,12 +472,31 @@ export default function FarmSimulator({
 }) {
   const [viewRevision, setViewRevision] = useState(0)
   const [tour, setTour] = useState({ active: false, stop: 0 })
+  const [demoTour, setDemoTour] = useState(null)
   const [focusZone, setFocusZone] = useState(null)
   // A stage the user clicked. The tour overrides it while running.
   const [pinnedZone, setPinnedZone] = useState(null)
   // Read outside the Canvas and pass down as props — R3F v8 does not bridge
   // React context across the reconciler boundary.
   const { settings } = useSettings()
+
+  useEffect(() => {
+    const command = ({ detail }) => {
+      if (detail.action === 'go') {
+        setDemoTour(detail)
+        setFocusZone(null)
+        setTour({ active: true, stop: detail.stop })
+      } else if (detail.action === 'pause') {
+        setDemoTour((value) => value ? { ...value, paused: detail.paused } : value)
+      } else if (detail.action === 'stop') {
+        setDemoTour(null)
+        setFocusZone(null)
+        setTour({ active: false, stop: 0 })
+      }
+    }
+    window.addEventListener('demo-tour-command', command)
+    return () => window.removeEventListener('demo-tour-command', command)
+  }, [])
 
   const stop = TOUR_STOPS[tour.stop]
   const shownIndex = tour.active ? focusZone : pinnedZone
@@ -486,12 +508,16 @@ export default function FarmSimulator({
   }
 
   const stopTour = () => {
+    setDemoTour(null)
     setFocusZone(null)
     setTour({ active: false, stop: 0 })
   }
 
   const handleArrive = (index) => {
     setFocusZone(TOUR_STOPS[index].index ?? null)
+    if (demoTour) window.dispatchEvent(new CustomEvent('demo-tour-arrive', {
+      detail: { requestId: demoTour.requestId, stop: index, stage: TOUR_STOPS[index].id },
+    }))
   }
 
   const handleAdvance = () => {
@@ -506,7 +532,7 @@ export default function FarmSimulator({
   }
 
   return (
-    <div className="farm-simulator is-stage">
+    <div className="farm-simulator is-stage" data-demo-tour-speed={demoTour?.speed} data-tour-stop={tour.active ? TOUR_STOPS[tour.stop].id : undefined}>
       <header className="farm-toolbar">
         <div className="tour-bar">
           <button
@@ -527,8 +553,7 @@ export default function FarmSimulator({
                 <strong>{stop.label}</strong>
                 <em>{stop.note}</em>
                 <em>
-                  {Number(settings.tourTravel).toFixed(1)}s move ·{' '}
-                  {Number(settings.tourHold).toFixed(1)}s hold
+                  {demoTour ? `${demoTour.speed}× · narration follows the camera` : `${Number(settings.tourTravel).toFixed(1)}s move · ${Number(settings.tourHold).toFixed(1)}s hold`}
                 </em>
               </span>
               <span className="tour-dots" aria-hidden="true">
@@ -607,8 +632,10 @@ export default function FarmSimulator({
             stopIndex={tour.stop}
             onArrive={handleArrive}
             onAdvance={handleAdvance}
-            travel={settings.tourTravel}
-            hold={settings.tourHold}
+            travel={settings.tourTravel / (demoTour?.speed || 1)}
+            hold={demoTour ? Infinity : settings.tourHold}
+            paused={demoTour?.paused}
+            transitionKey={demoTour?.requestId}
             arcHeight={settings.cameraArc}
             drift={settings.idleDrift}
           />
