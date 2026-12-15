@@ -7,6 +7,7 @@ import App from './App.jsx'
 import { AuthProvider } from './auth/AuthContext'
 import { SettingsProvider } from './settings/SettingsContext'
 import { ScenarioProvider } from './core/ScenarioContext'
+import { DemoProvider } from './demo/DemoContext'
 import './index.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
@@ -14,7 +15,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <AuthProvider>
       <SettingsProvider>
         <ScenarioProvider>
-          <App />
+          <DemoProvider>
+            <App />
+          </DemoProvider>
         </ScenarioProvider>
       </SettingsProvider>
     </AuthProvider>

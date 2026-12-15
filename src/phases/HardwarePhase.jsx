@@ -8,6 +8,7 @@ import {
   encodeCommand,
   isStale
 } from '../hardware/serialContract'
+import { useDemo } from '../demo/DemoContext'
 import demoVideo from '../../assets/hardware-demo.mp4'
 import './HardwarePhase.css'
 
@@ -30,6 +31,24 @@ export default function HardwarePhase() {
   const [reading, setReading] = useState(null)
   const [engine] = useState(() => new ControlEngine())
   const deviceRef = useRef(null)
+  const videoRef = useRef(null)
+  const demo = useDemo()
+
+  // The guided pitch picks the mode, and starts the recording as soon as it
+  // lands on it. Muted so autoplay is never blocked — in the pitch the
+  // voice-over is carrying the room anyway.
+  const scriptedMode = demo.running ? demo.directives.hardwareMode : null
+  useEffect(() => {
+    if (scriptedMode) setMode(scriptedMode)
+  }, [scriptedMode])
+
+  useEffect(() => {
+    if (!demo.running || scriptedMode !== 'video') return
+    const el = videoRef.current
+    if (!el) return
+    el.currentTime = 0
+    el.play().catch(() => {})
+  }, [demo.running, scriptedMode, mode])
 
   /**
    * The board is mocked until the probe lands, but it speaks the real wire
@@ -97,7 +116,15 @@ export default function HardwarePhase() {
           {mode === 'diagram' && <ConnectionDiagram reading={reading} connected={connected} />}
           {mode === 'camera' && <CameraView />}
           {mode === 'video' && (
-            <video className="hw-video" src={demoVideo} controls playsInline preload="metadata" />
+            <video
+              ref={videoRef}
+              className="hw-video"
+              src={demoVideo}
+              controls
+              playsInline
+              muted={demo.running}
+              preload="metadata"
+            />
           )}
         </section>
 

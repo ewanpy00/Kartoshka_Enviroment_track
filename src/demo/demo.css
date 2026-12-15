@@ -1,0 +1,133 @@
+/* The caption strip reads as a film subtitle, not as another app panel: it sits
+   over the page on its own dark plate so it stays legible on the 3D canvas, the
+   salt-crust photo and the white data charts alike. */
+.demo-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: min(1040px, calc(100vw - 48px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 24px 14px;
+  border-radius: 16px;
+  background: rgba(10, 18, 17, 0.9);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+}
+
+.demo-progress {
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.demo-progress i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.demo-caption {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(19px, 2vw, 27px);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.3px;
+  text-align: center;
+  text-wrap: balance;
+  color: #fff;
+  animation: demo-cue-in 0.32s ease both;
+}
+
+@keyframes demo-cue-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-caption {
+    animation: none;
+  }
+}
+
+/* Presenter-only, so it sits back until hovered. */
+.demo-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  opacity: 0.38;
+  transition: opacity 0.2s ease;
+}
+
+.demo-bar:hover .demo-controls,
+.demo-controls:focus-within {
+  opacity: 1;
+}
+
+.demo-count {
+  margin-right: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.demo-controls button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.demo-controls button:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+/* ---------- the header trigger ---------- */
+.demo-trigger.is-running {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* While the demo drives, the chrome should not invite clicks that fight it. */
+.app.is-demo .sidebar-nav button,
+.app.is-demo .hw-modes button,
+.app.is-demo .tour-bar {
+  pointer-events: none;
+}
+
+.app.is-demo .sidebar-nav button,
+.app.is-demo .hw-modes button {
+  opacity: 0.55;
+}
+
+/* Keep the last caption clear of page content. */
+.app.is-demo .app-main {
+  padding-bottom: 150px;
+}
+
+@media (max-width: 700px) {
+  .demo-bar {
+    bottom: 14px;
+    width: calc(100vw - 24px);
+    padding: 14px 16px 10px;
+  }
+}

@@ -6,6 +6,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { Move3d, Play, Square, X } from 'lucide-react'
 import { ZONES, NODES, TOUR_STOPS, OVERVIEW, sunPosition, seeded } from './farmLayout'
 import { useSettings } from '../settings/SettingsContext'
+import { useDemo } from '../demo/DemoContext'
 import { STAGE_STORY } from './stageStory'
 import {
   WellHead,
@@ -418,6 +419,13 @@ export default function FarmSimulator({
   // Read outside the Canvas and pass down as props — R3F v8 does not bridge
   // React context across the reconciler boundary.
   const { settings } = useSettings()
+  const demo = useDemo()
+
+  // In the guided pitch the camera is the clock: it runs faster than the
+  // presenter defaults, and each arrival advances the subtitle.
+  const inDemo = demo.running
+  const travel = inDemo ? demo.tourSpeed.travel : settings.tourTravel
+  const hold = inDemo ? demo.tourSpeed.hold : settings.tourHold
 
   const stop = TOUR_STOPS[tour.stop]
   const shownIndex = tour.active ? focusZone : pinnedZone
@@ -435,6 +443,7 @@ export default function FarmSimulator({
 
   const handleArrive = (index) => {
     setFocusZone(TOUR_STOPS[index].index ?? null)
+    if (inDemo) demo.reportTourStop(index)
   }
 
   const handleAdvance = () => {
@@ -442,11 +451,21 @@ export default function FarmSimulator({
     setTour((t) => {
       if (!t.active) return t
       const next = t.stop + 1
-      return next >= TOUR_STOPS.length
-        ? { active: false, stop: 0 }
-        : { active: true, stop: next }
+      if (next >= TOUR_STOPS.length) {
+        if (inDemo) demo.reportTourEnd()
+        return { active: false, stop: 0 }
+      }
+      return { active: true, stop: next }
     })
   }
+
+  // The script asks for the tour; start it once, on the rising edge.
+  useEffect(() => {
+    if (inDemo && demo.directives.tourRun) {
+      setFocusZone(null)
+      setTour({ active: true, stop: 0 })
+    }
+  }, [inDemo, demo.directives.tourRun])
 
   return (
     <div className="farm-simulator is-stage">
@@ -497,8 +516,8 @@ export default function FarmSimulator({
           stopIndex={tour.stop}
           onArrive={handleArrive}
           onAdvance={handleAdvance}
-          travel={settings.tourTravel}
-          hold={settings.tourHold}
+          travel={travel}
+          hold={hold}
           arcHeight={settings.cameraArc}
           drift={settings.idleDrift}
         />
@@ -521,7 +540,7 @@ export default function FarmSimulator({
               <strong>{stop.label}</strong>
               <em>{stop.note}</em>
               <em>
-                {Number(settings.tourTravel).toFixed(1)}s move · {Number(settings.tourHold).toFixed(1)}s hold
+                {Number(travel).toFixed(1)}s move · {Number(hold).toFixed(1)}s hold
               </em>
             </span>
             <span className="tour-dots">
