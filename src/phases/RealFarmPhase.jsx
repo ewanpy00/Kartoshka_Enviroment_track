@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { MapPin, TrendingDown, Quote } from 'lucide-react'
 import saltSoilImg from '../../assets/salt-crusted_soil.png'
-import plantImg from '../../assets/plant-integration.jpeg'
+import plantImg from '../../assets/flow.webp'
 import ControlEngine from '../core/controlEngine'
 import { SCENARIOS } from '../core/constants'
 import './RealFarmPhase.css'
