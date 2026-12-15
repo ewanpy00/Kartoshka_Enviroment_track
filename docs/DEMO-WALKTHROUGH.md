@@ -24,4 +24,4 @@ The browser automation is in `src/demo/runPlatformDemo.js`, shared by the button
 
 ## Actual recording
 
-The Recording tab stays a placeholder. Put your footage in `public/demo/prototype.mp4` and set `DEMO_VIDEO_SRC` in `src/demo/config.js` to `/demo/prototype.mp4`.
+The Hardware page's Recording tab plays the narrated prototype walkthrough from `assets/hardware-demo.mp4`. The video is imported by `src/demo/config.js` so Vite includes it in the production build. Replace that asset to update the recording.
