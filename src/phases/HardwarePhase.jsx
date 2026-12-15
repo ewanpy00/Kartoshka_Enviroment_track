@@ -8,7 +8,7 @@ import {
   encodeCommand,
   isStale
 } from '../hardware/serialContract'
-import demoVideo from '../../assets/hardware-demo.mp4'
+import { DEMO_VIDEO_SRC } from '../demo/config'
 import './HardwarePhase.css'
 
 const MODES = [
@@ -97,7 +97,14 @@ export default function HardwarePhase() {
           {mode === 'diagram' && <ConnectionDiagram reading={reading} connected={connected} />}
           {mode === 'camera' && <CameraView />}
           {mode === 'video' && (
-            <video className="hw-video" src={demoVideo} controls playsInline preload="metadata" />
+            DEMO_VIDEO_SRC ? <video className="hw-video" src={DEMO_VIDEO_SRC} controls playsInline preload="metadata" /> :
+            <div className="hw-video-placeholder">
+              <Video size={38} strokeWidth={1.3} />
+              <span>Physical prototype</span>
+              <h3>See the loop in action</h3>
+              <p>Our actual Arduino and pump demonstration will appear here.</p>
+              <span>Recording coming soon</span>
+            </div>
           )}
         </section>
 

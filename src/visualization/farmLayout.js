@@ -87,8 +87,8 @@ export const OVERVIEW = {
   id: 'overview',
   label: 'Whole site',
   note: 'Brine cascades left to right',
-  camera: [-46, 32, 86],
-  target: [0, 3, 0]
+  camera: [-24, 56, 90],
+  target: [0, 2.6, 0]
 }
 
 /**

@@ -1,0 +1,51 @@
+1
+00:00:00,300 --> 00:00:03,170
+Meet Liwa Farms: a tabletop prototype
+
+2
+00:00:03,200 --> 00:00:06,430
+exploring a smarter route for farm water.
+
+3
+00:00:07,160 --> 00:00:10,070
+An Arduino Uno coordinates the sequence.
+
+4
+00:00:10,480 --> 00:00:12,970
+A two-channel relay switches the pumps.
+
+5
+00:00:14,260 --> 00:00:17,730
+Small pumps and clear tubing connect the containers,
+
+6
+00:00:18,260 --> 00:00:20,050
+modelling the water-routing stages.
+
+7
+00:00:20,900 --> 00:00:24,710
+On the display, follow each channel switching on,
+
+8
+00:00:24,900 --> 00:00:27,890
+with both pumps pausing between cycles.
+
+9
+00:00:28,880 --> 00:00:33,650
+The wider concept links palms, Salicornia,
+
+10
+00:00:34,040 --> 00:00:36,250
+brine shrimp and salt recovery,
+
+11
+00:00:36,560 --> 00:00:39,570
+with salinity sensing guiding water routing.
+
+12
+00:00:39,900 --> 00:00:42,210
+From a tabletop controller,
+
+13
+00:00:42,240 --> 00:00:44,730
+toward a closed-loop farm.

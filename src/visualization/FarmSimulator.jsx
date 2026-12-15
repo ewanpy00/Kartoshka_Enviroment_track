@@ -1,10 +1,17 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Html, OrbitControls, Sky, AdaptiveDpr } from '@react-three/drei'
+import { OrbitControls, Sky, AdaptiveDpr } from '@react-three/drei'
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import { Move3d, Play, Square, X } from 'lucide-react'
-import { ZONES, NODES, TOUR_STOPS, OVERVIEW, sunPosition, seeded } from './farmLayout'
+import { Move3d, Play, Square, X, RotateCcw } from 'lucide-react'
+import {
+  ZONES,
+  NODES,
+  TOUR_STOPS,
+  OVERVIEW,
+  sunPosition,
+  seeded,
+} from './farmLayout'
 import { useSettings } from '../settings/SettingsContext'
 import { STAGE_STORY } from './stageStory'
 import {
@@ -15,15 +22,9 @@ import {
   SaltPans,
   SoilPlots,
   FlowPipe,
-  Person
+  Person,
 } from './farmPieces'
 import './FarmSimulator.css'
-
-// Ground the camera fit in the real layout rather than magic numbers.
-const SITE_SPAN =
-  NODES[NODES.length - 1].x + ZONES[ZONES.length - 1].halfWidth -
-  (NODES[0].x - ZONES[0].halfWidth)
-const SITE_DEPTH_VIEW = 46
 
 const lerp = (a, b, t) => a + (b - a) * t
 /** Smootherstep: zero velocity AND zero acceleration at both ends. */
@@ -53,7 +54,7 @@ function Terrain() {
 
   return (
     <mesh geometry={geometry} rotation-x={-Math.PI / 2} receiveShadow>
-      <meshStandardMaterial color="#cbb492" roughness={1} />
+      <meshStandardMaterial color="#d3c09b" roughness={1} />
     </mesh>
   )
 }
@@ -62,7 +63,7 @@ function AccessTrack() {
   return (
     <mesh rotation-x={-Math.PI / 2} position={[0, 0.02, 22]} receiveShadow>
       <planeGeometry args={[150, 5.5]} />
-      <meshStandardMaterial color="#b3a184" roughness={1} />
+      <meshStandardMaterial color="#c0ae88" roughness={1} />
     </mesh>
   )
 }
@@ -127,8 +128,13 @@ function SunRig({ sunHours }) {
 
   return (
     <>
-      <Sky sunPosition={sun} turbidity={6} rayleigh={1.4} mieCoefficient={0.006} />
-      <hemisphereLight args={['#cfe6ff', '#c2a883', 0.55]} />
+      <Sky
+        sunPosition={sun}
+        turbidity={7}
+        rayleigh={0.6}
+        mieCoefficient={0.004}
+      />
+      <hemisphereLight args={['#f1eedf', '#bba780', 0.65]} />
       <ambientLight intensity={0.28} />
       <directionalLight
         position={[sun[0] * 0.5, sun[1] * 0.5, sun[2] * 0.5]}
@@ -149,31 +155,26 @@ function SunRig({ sunHours }) {
 }
 
 /* ---------------- zone label ---------------- */
-function ZoneLabel({ position, zone, caption, active, dimmed, delay, onSelect }) {
+function StageButton({ zone, index, caption, active, dimmed, onSelect }) {
   return (
-    <Html position={position} center zIndexRange={[20, 0]} wrapperClass="farm-label-wrap">
-      <div
-        className={`farm-label ${active ? 'is-active' : ''} ${dimmed ? 'is-dimmed' : ''}`}
-        style={{ '--zone': zone.color, animationDelay: `${delay}s` }}
-        onPointerDown={(e) => { e.stopPropagation(); onSelect?.() }}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault()
-            onSelect?.()
-          }
-        }}
-        role="button"
-        tabIndex={0}
-        aria-pressed={active}
-        aria-label={`${zone.label}, ${caption}`}
-      >
-        <span className="farm-label-dot" style={{ backgroundColor: zone.color }} />
-        <span className="farm-label-text">
-          <strong>{zone.label}</strong>
-          <em>{caption}</em>
-        </span>
-      </div>
-    </Html>
+    <button
+      type="button"
+      className={`farm-label ${active ? 'is-active' : ''} ${
+        dimmed ? 'is-dimmed' : ''
+      }`}
+      style={{ '--zone': zone.color }}
+      onClick={onSelect}
+      aria-pressed={active}
+      aria-label={`${zone.label}, ${caption}`}
+    >
+      <span className="farm-label-dot">
+        {String(index + 1).padStart(2, '0')}
+      </span>
+      <span className="farm-label-text">
+        <strong>{zone.label}</strong>
+        <em>{caption}</em>
+      </span>
+    </button>
   )
 }
 
@@ -183,10 +184,9 @@ function ZoneLabel({ position, zone, caption, active, dimmed, delay, onSelect })
  * The overview camera used to be a fixed position, which assumed a wider panel
  * than it gets inside the dashboard column — the end zones and their labels
  * fell outside the canvas. This solves for the distance that fits the site
- * span, and leaves room at the sides for the labels, which are fixed-size DOM
- * and so do not shrink with distance.
+ * bounds, including perspective at the near end of the row.
  */
-function FitCamera({ enabled }) {
+function FitCamera({ enabled, resetKey }) {
   const camera = useThree((s) => s.camera)
   const controls = useThree((s) => s.controls)
   const size = useThree((s) => s.size)
@@ -197,49 +197,90 @@ function FitCamera({ enabled }) {
     const target = new THREE.Vector3(...OVERVIEW.target)
     const dir = new THREE.Vector3(...OVERVIEW.camera).sub(target).normalize()
 
-    // Reserve roughly half a label at each edge so the end zones stay readable.
-    const sideMarginPx = 86
-    const usable = Math.max(0.35, 1 - (2 * sideMarginPx) / size.width)
-    const targetWidth = SITE_SPAN / usable
-
+    // Keep a small margin around the actual station footprints.
+    const sideMarginPx = Math.min(36, size.width * 0.08)
+    const usable = Math.max(0.6, 1 - (2 * sideMarginPx) / size.width)
     const vFov = THREE.MathUtils.degToRad(camera.fov)
     camera.aspect = size.width / size.height
     const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect)
-
-    const distForWidth = targetWidth / 2 / Math.tan(hFov / 2)
-    const distForHeight = SITE_DEPTH_VIEW / 2 / Math.tan(vFov / 2)
-
-    const dist = Math.max(distForWidth, distForHeight)
+    const right = new THREE.Vector3().crossVectors(camera.up, dir).normalize()
+    const up = new THREE.Vector3().crossVectors(dir, right).normalize()
+    // Fit all corners in camera space, including the closer end of the row.
+    // A width-only fit clips the well when the overview is viewed obliquely.
+    let dist = 0
+    const fitPoint = (x, y, z) => {
+      const offset = new THREE.Vector3(x, y, z).sub(target)
+      const depth = offset.dot(dir)
+      dist = Math.max(
+        dist,
+        depth + Math.abs(offset.dot(right)) / (Math.tan(hFov / 2) * usable),
+        depth + Math.abs(offset.dot(up)) / (Math.tan(vFov / 2) * 0.85)
+      )
+    }
+    ZONES.forEach((zone, i) => {
+      for (const x of [-zone.halfWidth - 0.8, zone.halfWidth + 0.8]) {
+        for (const y of [0, zone.id === 'palms' ? 13 : 3.5]) {
+          for (const z of [-11, 11]) fitPoint(NODES[i].x + x, y, z)
+        }
+      }
+    })
+    // Include the separate fresh-water flush line behind the first two stations.
+    fitPoint(NODES[0].x, 2, -16)
+    fitPoint(NODES[1].x, 2, -16)
     camera.position.copy(target).addScaledVector(dir, dist)
     camera.updateProjectionMatrix()
     controls.target.copy(target)
     controls.update()
-  }, [enabled, camera, controls, size.width, size.height])
+  }, [enabled, camera, controls, size.width, size.height, resetKey])
 
   return null
 }
 
 /* ---------------- guided tour camera ---------------- */
-function TourRig({ active, stopIndex, onArrive, onAdvance, travel, hold, arcHeight, drift }) {
+function TourRig({
+  active,
+  stopIndex,
+  onArrive,
+  onAdvance,
+  travel,
+  hold,
+  arcHeight,
+  drift,
+}) {
   const camera = useThree((s) => s.camera)
   const controls = useThree((s) => s.controls)
-  const run = useRef({ from: null, progress: 0, holdTime: 0, arrived: false, handedOff: false })
+  const run = useRef({
+    from: null,
+    progress: 0,
+    holdTime: 0,
+    arrived: false,
+    handedOff: false,
+  })
   // Written during render, not in an effect, so a slider move reaches the
   // frame loop immediately. useFrame's callback can lag one commit behind.
   const live = useRef({})
-  live.current = { active, stopIndex, onArrive, onAdvance, travel, hold, arcHeight, drift }
+  live.current = {
+    active,
+    stopIndex,
+    onArrive,
+    onAdvance,
+    travel,
+    hold,
+    arcHeight,
+    drift,
+  }
 
   // Snapshot where we are departing from whenever the stop changes.
   useEffect(() => {
     run.current = {
       from: {
         camera: camera.position.toArray(),
-        target: controls ? controls.target.toArray() : [0, 3, 0]
+        target: controls ? controls.target.toArray() : [0, 3, 0],
       },
       progress: 0,
       holdTime: 0,
       arrived: false,
-      handedOff: false
+      handedOff: false,
     }
   }, [stopIndex, active, camera, controls])
 
@@ -298,7 +339,16 @@ function TourRig({ active, stopIndex, onArrive, onAdvance, travel, hold, arcHeig
 }
 
 /* ---------------- the site ---------------- */
-function FarmSite({ wellSalinity, pumpStatus, focusZone, flowSpeed, stageSalinity, response, pinnedZone, onPickZone }) {
+function FarmSite({
+  wellSalinity,
+  pumpStatus,
+  focusZone,
+  flowSpeed,
+  stageSalinity,
+  response,
+  pinnedZone,
+  onPickZone,
+}) {
   // Each stage's appearance now tracks its dose-response factor, so the scene
   // shows the same biology the revenue figures are built on: starve the
   // Salicornia of salt and the beds visibly thin out.
@@ -314,7 +364,7 @@ function FarmSite({ wellSalinity, pumpStatus, focusZone, flowSpeed, stageSalinit
     <SalicorniaBeds vigour={vigour} />,
     <ShrimpBasin level={shrimpLevel} density={r.shrimp ?? 0.5} />,
     <SaltPans crust={saltCrust} />,
-    <SoilPlots health={soilHealth} />
+    <SoilPlots health={soilHealth} />,
   ]
 
   const touring = focusZone !== null && focusZone !== undefined
@@ -326,7 +376,29 @@ function FarmSite({ wellSalinity, pumpStatus, focusZone, flowSpeed, stageSalinit
       <Scrub />
 
       {ZONES.map((zone, i) => (
-        <group key={zone.id} position={[NODES[i].x, 0, NODES[i].z]}>
+        <group
+          key={zone.id}
+          position={[NODES[i].x, 0, NODES[i].z]}
+          onClick={(event) => {
+            event.stopPropagation()
+            onPickZone?.(i)
+          }}
+        >
+          <mesh receiveShadow position={[0, -0.08, 0]}>
+            <boxGeometry args={[zone.halfWidth * 2 + 1.6, 0.16, 22]} />
+            <meshStandardMaterial color="#c9bfa3" roughness={0.95} />
+          </mesh>
+          <mesh position={[0, 0.035, 10.8]}>
+            <boxGeometry args={[zone.halfWidth * 2 + 1.6, 0.08, 0.22]} />
+            <meshStandardMaterial
+              color={zone.color}
+              roughness={0.7}
+              emissive={zone.color}
+              emissiveIntensity={
+                (touring ? focusZone === i : pinnedZone === i) ? 0.35 : 0
+              }
+            />
+          </mesh>
           {bodies[i]}
         </group>
       ))}
@@ -348,7 +420,10 @@ function FarmSite({ wellSalinity, pumpStatus, focusZone, flowSpeed, stageSalinit
           <FlowPipe
             key={zone.id}
             from={[a.x + ux * zone.halfWidth, a.z + uz * zone.halfWidth]}
-            to={[b.x - ux * ZONES[i + 1].halfWidth, b.z - uz * ZONES[i + 1].halfWidth]}
+            to={[
+              b.x - ux * ZONES[i + 1].halfWidth,
+              b.z - uz * ZONES[i + 1].halfWidth,
+            ]}
             active={forced || !!pumpStatus?.[zone.pumpKey]}
             color={zone.color}
             speed={flowSpeed}
@@ -367,25 +442,6 @@ function FarmSite({ wellSalinity, pumpStatus, focusZone, flowSpeed, stageSalinit
         color="#38bdf8"
         speed={flowSpeed}
       />
-
-      {/* Screen-sized, so the words stay readable when the camera pulls back.
-          Anchored on the sand in front of each station, not on the pads. */}
-      {ZONES.map((zone, i) => (
-        <ZoneLabel
-          key={zone.id}
-          position={[NODES[i].x, 1.2, 18.4]}
-          zone={zone}
-          caption={
-            STAGE_STORY[zone.id]?.terminal
-              ? 'no brine in'
-              : `${Math.round(stageSalinity?.[zone.id] ?? wellSalinity).toLocaleString()} ppm`
-          }
-          active={touring ? i === focusZone : i === pinnedZone}
-          dimmed={touring && i !== focusZone}
-          onSelect={() => onPickZone?.(i)}
-          delay={i * 0.35}
-        />
-      ))}
 
       {[0, 2, 4].map((i, n) => (
         <Person
@@ -409,8 +465,9 @@ export default function FarmSimulator({
   response = null,
   revenue = null,
   controls = null,
-  links = []
+  links = [],
 }) {
+  const [viewRevision, setViewRevision] = useState(0)
   const [tour, setTour] = useState({ active: false, stop: 0 })
   const [focusZone, setFocusZone] = useState(null)
   // A stage the user clicked. The tour overrides it while running.
@@ -450,124 +507,159 @@ export default function FarmSimulator({
 
   return (
     <div className="farm-simulator is-stage">
-      <Canvas
-        shadows="soft"
-        dpr={[1, 2]}
-        gl={{
-          antialias: true,
-          powerPreference: 'high-performance',
-          // Filmic response curve instead of a linear clamp: highlights roll
-          // off instead of blowing out, which is most of what separates
-          // "rendered" from "flat" on bright desert surfaces.
-          toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.05,
-          outputColorSpace: THREE.SRGBColorSpace
-        }}
-        camera={{ position: OVERVIEW.camera, fov: 40, near: 0.5, far: 600 }}
-      >
-        <Suspense fallback={null}>
-          <ProceduralEnvironment />
-          <SunRig sunHours={sunHours} />
-          <FarmSite
-            wellSalinity={wellSalinity}
-            pumpStatus={pumpStatus}
-            focusZone={focusZone}
-            flowSpeed={settings.flowSpeed}
-            stageSalinity={stageSalinity}
-            response={response}
-            pinnedZone={pinnedZone}
-            onPickZone={(i) => setPinnedZone((p) => (p === i ? null : i))}
-          />
-        </Suspense>
-
-        <OrbitControls
-          makeDefault
-          target={OVERVIEW.target}
-          enabled={!tour.active}
-          enableDamping
-          dampingFactor={0.06}
-          minDistance={18}
-          maxDistance={190}
-          maxPolarAngle={Math.PI / 2.12}
-          minPolarAngle={0.18}
-        />
-        <FitCamera enabled={!tour.active} />
-        <TourRig
-          active={tour.active}
-          stopIndex={tour.stop}
-          onArrive={handleArrive}
-          onAdvance={handleAdvance}
-          travel={settings.tourTravel}
-          hold={settings.tourHold}
-          arcHeight={settings.cameraArc}
-          drift={settings.idleDrift}
-        />
-        <AdaptiveDpr pixelated />
-      </Canvas>
-
-      <div className="tour-bar">
-        <button
-          type="button"
-          className={`tour-btn ${tour.active ? 'is-running' : ''}`}
-          onClick={tour.active ? stopTour : startTour}
-        >
-          {tour.active ? <Square size={13} strokeWidth={2.5} /> : <Play size={13} strokeWidth={2.5} />}
-          {tour.active ? 'Stop tour' : 'Play tour'}
-        </button>
-
-        {tour.active && (
-          <>
-            <span className="tour-step">
-              <strong>{stop.label}</strong>
-              <em>{stop.note}</em>
-              <em>
-                {Number(settings.tourTravel).toFixed(1)}s move · {Number(settings.tourHold).toFixed(1)}s hold
-              </em>
-            </span>
-            <span className="tour-dots">
-              {TOUR_STOPS.map((s, i) => (
-                <i key={i} className={i === tour.stop ? 'is-on' : ''} />
-              ))}
-            </span>
-          </>
-        )}
-      </div>
-
-      {/* Scenario controls live on the stage, not in a sibling panel. */}
-      {controls && <div className="stage-controls">{controls}</div>}
-
-      {/* Section links, so the simulator is the place you navigate from. */}
-      {links.length > 0 && (
+      <header className="farm-toolbar">
+        <div className="tour-bar">
+          <button
+            type="button"
+            className={`tour-btn ${tour.active ? 'is-running' : ''}`}
+            onClick={tour.active ? stopTour : startTour}
+          >
+            {tour.active ? (
+              <Square size={13} strokeWidth={2.5} />
+            ) : (
+              <Play size={13} strokeWidth={2.5} />
+            )}
+            {tour.active ? 'Stop tour' : 'Play tour'}
+          </button>
+          {tour.active && (
+            <>
+              <span className="tour-step">
+                <strong>{stop.label}</strong>
+                <em>{stop.note}</em>
+                <em>
+                  {Number(settings.tourTravel).toFixed(1)}s move ·{' '}
+                  {Number(settings.tourHold).toFixed(1)}s hold
+                </em>
+              </span>
+              <span className="tour-dots" aria-hidden="true">
+                {TOUR_STOPS.map((s, i) => (
+                  <i key={i} className={i === tour.stop ? 'is-on' : ''} />
+                ))}
+              </span>
+            </>
+          )}
+        </div>
         <nav className="stage-links" aria-label="Sections">
-          {links.map((l) => (
-            <button key={l.id} type="button" onClick={l.onSelect}>
-              {l.icon}
-              <span>{l.label}</span>
+          <button
+            type="button"
+            onClick={() => {
+              stopTour()
+              setPinnedZone(null)
+              setViewRevision((value) => value + 1)
+            }}
+          >
+            <RotateCcw size={14} />
+            <span>Reset view</span>
+          </button>
+          {links.map((link) => (
+            <button key={link.id} type="button" onClick={link.onSelect}>
+              {link.icon}
+              <span>{link.label}</span>
             </button>
           ))}
         </nav>
-      )}
+      </header>
+      <div className="farm-viewport" aria-label="Interactive 3D farm">
+        <Canvas
+          shadows="soft"
+          dpr={[1, 2]}
+          gl={{
+            antialias: true,
+            powerPreference: 'high-performance',
+            // Filmic response curve instead of a linear clamp: highlights roll
+            // off instead of blowing out, which is most of what separates
+            // "rendered" from "flat" on bright desert surfaces.
+            toneMapping: THREE.ACESFilmicToneMapping,
+            toneMappingExposure: 1.05,
+            outputColorSpace: THREE.SRGBColorSpace,
+          }}
+          camera={{ position: OVERVIEW.camera, fov: 40, near: 0.5, far: 600 }}
+        >
+          <Suspense fallback={null}>
+            <ProceduralEnvironment />
+            <SunRig sunHours={sunHours} />
+            <FarmSite
+              wellSalinity={wellSalinity}
+              pumpStatus={pumpStatus}
+              focusZone={focusZone}
+              flowSpeed={settings.flowSpeed}
+              stageSalinity={stageSalinity}
+              response={response}
+              pinnedZone={pinnedZone}
+              onPickZone={(i) => setPinnedZone((p) => (p === i ? null : i))}
+            />
+          </Suspense>
 
+          <OrbitControls
+            makeDefault
+            target={OVERVIEW.target}
+            enabled={!tour.active}
+            enableDamping
+            dampingFactor={0.06}
+            minDistance={18}
+            maxDistance={400}
+            maxPolarAngle={Math.PI / 2.12}
+            minPolarAngle={0.18}
+          />
+          <FitCamera enabled={!tour.active} resetKey={viewRevision} />
+          <TourRig
+            active={tour.active}
+            stopIndex={tour.stop}
+            onArrive={handleArrive}
+            onAdvance={handleAdvance}
+            travel={settings.tourTravel}
+            hold={settings.tourHold}
+            arcHeight={settings.cameraArc}
+            drift={settings.idleDrift}
+          />
+          <AdaptiveDpr pixelated />
+        </Canvas>
+      </div>
+      <div className="farm-view-caption">
+        <span className="simulator-hint">
+          <Move3d size={14} strokeWidth={2} />
+          Drag to orbit · click a stage
+        </span>
+        <span className="simulator-scalebar">
+          <span className="simulator-scalebar-line" />
+          ~120 m across · figures are 1.75 m
+        </span>
+      </div>
+      <nav className="farm-stage-selector" aria-label="Farm stages">
+        {ZONES.map((zone, i) => (
+          <StageButton
+            key={zone.id}
+            zone={zone}
+            index={i}
+            caption={
+              STAGE_STORY[zone.id]?.terminal
+                ? 'no brine in'
+                : `${Math.round(
+                    stageSalinity?.[zone.id] ?? wellSalinity
+                  ).toLocaleString()} ppm`
+            }
+            active={tour.active ? i === focusZone : i === pinnedZone}
+            dimmed={tour.active && focusZone != null && i !== focusZone}
+            onSelect={() => {
+              if (tour.active) stopTour()
+              setPinnedZone((value) => (value === i ? null : i))
+            }}
+          />
+        ))}
+      </nav>
       <StageCard
         zone={activeZone}
         revenue={revenue}
         response={response}
-        ppm={activeZone && !STAGE_STORY[activeZone.id]?.terminal ? stageSalinity?.[activeZone.id] : null}
+        ppm={
+          activeZone && !STAGE_STORY[activeZone.id]?.terminal
+            ? stageSalinity?.[activeZone.id]
+            : null
+        }
         onDismiss={() => setPinnedZone(null)}
         pinned={pinnedZone !== null}
       />
-
-      {!tour.active && !activeZone && (
-        <div className="simulator-hint">
-          <Move3d size={14} strokeWidth={2} />
-          Drag to orbit · click a stage
-        </div>
-      )}
-
-      <div className="simulator-scalebar">
-        <span className="simulator-scalebar-line" />
-        <span>~120 m across · figures are 1.75 m</span>
-      </div>
+      {controls && <div className="stage-controls">{controls}</div>}
     </div>
   )
 }
@@ -598,7 +690,9 @@ function StageCard({ zone, revenue, response, ppm, onDismiss, pinned }) {
       <div className="stage-card-body">
         <span className="stage-card-step">
           Step {story.step} · {zone.label}
-          {Number.isFinite(ppm) && <em>{Math.round(ppm).toLocaleString()} ppm</em>}
+          {Number.isFinite(ppm) && (
+            <em>{Math.round(ppm).toLocaleString()} ppm</em>
+          )}
         </span>
         <strong className="stage-card-product">{story.product}</strong>
         <p className="stage-card-benefit">{story.benefit}</p>
@@ -623,7 +717,12 @@ function StageCard({ zone, revenue, response, ppm, onDismiss, pinned }) {
         )}
       </div>
       {pinned && (
-        <button type="button" className="stage-card-close" onClick={onDismiss} aria-label="Close">
+        <button
+          type="button"
+          className="stage-card-close"
+          onClick={onDismiss}
+          aria-label="Close"
+        >
           <X size={14} strokeWidth={2.5} />
         </button>
       )}

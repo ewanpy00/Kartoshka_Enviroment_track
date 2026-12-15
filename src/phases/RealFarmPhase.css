@@ -312,3 +312,17 @@
   color: var(--text-secondary);
   border-top: 1px solid var(--border);
 }
+
+/* Illustrated system concept, with the original technical diagram available. */
+.phase3-system-key { display: flex; flex-wrap: wrap; gap: 12px 26px; padding: 16px 20px; background: var(--accent-light); border-top: 1px solid var(--border); }
+.phase3-system-key span { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-primary); }
+.phase3-system-key span::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.phase3-concept-label { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .09em; font-weight: 650; color: var(--accent); margin-bottom: 5px; }
+.phase3-technical { border-top: 1px solid var(--border); }
+.phase3-technical summary { padding: 12px 18px; color: var(--accent); font-size: 12px; cursor: pointer; }
+.phase3-technical summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.phase3-technical img { border-top: 1px solid var(--border); }
+@media (max-width: 680px) {
+  .phase3-system-key { gap: 10px 18px; padding: 12px; }
+  .phase3-system-key span { font-size: 10px; }
+}

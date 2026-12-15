@@ -1,0 +1,605 @@
+{
+  "text": "Meet Lewa Farms, a tabletop prototype exploring a smarter route for farm water. An Arduino Uno coordinates the sequence. A two-channel relay switches the pumps. Small pumps and clear tubing connect the containers, modeling the water routing stages. On the display, follow each channel switching on, with both pumps pausing between cycles. The wider concept links palms, salicornia, brine shrimp, and salt recovery, with salinity sensing guiding water routing. From a tabletop controller toward a closed-loop farm.",
+  "usage": {
+    "seconds": 46,
+    "cost": 0.0046
+  },
+  "task": "transcribe",
+  "language": "english",
+  "duration": 45.22999954223633,
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0,
+      "end": 6.300000190734863,
+      "text": " Meet Lewa Farms, a tabletop prototype exploring a smarter route for farm water.",
+      "tokens": [
+        50380,
+        22963,
+        1456,
+        4151,
+        9067,
+        2592,
+        11,
+        257,
+        14136,
+        404,
+        19475,
+        12736,
+        257,
+        20294,
+        7955,
+        337,
+        5421,
+        1281,
+        13,
+        50668
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.23116986453533173,
+      "compression_ratio": 1.5363636016845703,
+      "no_speech_prob": 0.0030254931189119816
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 7.199999809265137,
+      "end": 12.84000015258789,
+      "text": " An Arduino Uno coordinates the sequence. A two-channel relay switches the pumps.",
+      "tokens": [
+        50716,
+        1107,
+        39539,
+        37468,
+        21056,
+        264,
+        8310,
+        13,
+        316,
+        732,
+        12,
+        339,
+        11444,
+        24214,
+        19458,
+        264,
+        27648,
+        13,
+        51004
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.23116986453533173,
+      "compression_ratio": 1.5363636016845703,
+      "no_speech_prob": 0.0030254931189119816
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 14.300000190734863,
+      "end": 19.920000076293945,
+      "text": " Small pumps and clear tubing connect the containers, modeling the water routing stages.",
+      "tokens": [
+        51056,
+        15287,
+        27648,
+        293,
+        1850,
+        43349,
+        1745,
+        264,
+        17089,
+        11,
+        15983,
+        264,
+        1281,
+        32722,
+        10232,
+        13,
+        51356
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.23116986453533173,
+      "compression_ratio": 1.5363636016845703,
+      "no_speech_prob": 0.0030254931189119816
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 20.940000534057617,
+      "end": 27.760000228881836,
+      "text": " On the display, follow each channel switching on, with both pumps pausing between cycles.",
+      "tokens": [
+        51408,
+        1282,
+        264,
+        4674,
+        11,
+        1524,
+        1184,
+        2269,
+        16493,
+        322,
+        11,
+        365,
+        1293,
+        27648,
+        2502,
+        7981,
+        1296,
+        17796,
+        13,
+        51748
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.23116986453533173,
+      "compression_ratio": 1.5363636016845703,
+      "no_speech_prob": 0.0030254931189119816
+    },
+    {
+      "id": 4,
+      "seek": 2776,
+      "start": 28.920000076293945,
+      "end": 36.119998931884766,
+      "text": " The wider concept links palms, salicornia, brine shrimp, and salt recovery,",
+      "tokens": [
+        50364,
+        440,
+        11842,
+        3410,
+        6123,
+        30819,
+        11,
+        1845,
+        23115,
+        654,
+        11,
+        738,
+        533,
+        15600,
+        11,
+        293,
+        5139,
+        8597,
+        11,
+        50796
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.3582613468170166,
+      "compression_ratio": 1.3082706928253174,
+      "no_speech_prob": 0.0002452774497214705
+    },
+    {
+      "id": 5,
+      "seek": 2776,
+      "start": 36.599998474121094,
+      "end": 44.599998474121094,
+      "text": " with salinity sensing guiding water routing. From a tabletop controller toward a closed-loop farm.",
+      "tokens": [
+        50796,
+        365,
+        1845,
+        11540,
+        30654,
+        25061,
+        1281,
+        32722,
+        13,
+        3358,
+        257,
+        14136,
+        404,
+        10561,
+        7361,
+        257,
+        5395,
+        12,
+        46623,
+        5421,
+        13,
+        51196
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.3582613468170166,
+      "compression_ratio": 1.3082706928253174,
+      "no_speech_prob": 0.0002452774497214705
+    }
+  ],
+  "words": [
+    {
+      "word": "Meet",
+      "start": 0,
+      "end": 0.699999988079071
+    },
+    {
+      "word": "Lewa",
+      "start": 0.699999988079071,
+      "end": 1.1399999856948853
+    },
+    {
+      "word": "Farms",
+      "start": 1.1399999856948853,
+      "end": 1.6200000047683716
+    },
+    {
+      "word": "a",
+      "start": 2.0199999809265137,
+      "end": 2.2200000286102295
+    },
+    {
+      "word": "tabletop",
+      "start": 2.2200000286102295,
+      "end": 2.680000066757202
+    },
+    {
+      "word": "prototype",
+      "start": 2.680000066757202,
+      "end": 3.240000009536743
+    },
+    {
+      "word": "exploring",
+      "start": 3.240000009536743,
+      "end": 4
+    },
+    {
+      "word": "a",
+      "start": 4,
+      "end": 4.460000038146973
+    },
+    {
+      "word": "smarter",
+      "start": 4.460000038146973,
+      "end": 4.71999979019165
+    },
+    {
+      "word": "route",
+      "start": 4.71999979019165,
+      "end": 5.079999923706055
+    },
+    {
+      "word": "for",
+      "start": 5.079999923706055,
+      "end": 5.480000019073486
+    },
+    {
+      "word": "farm",
+      "start": 5.480000019073486,
+      "end": 5.78000020980835
+    },
+    {
+      "word": "water",
+      "start": 5.78000020980835,
+      "end": 6.300000190734863
+    },
+    {
+      "word": "An",
+      "start": 7.199999809265137,
+      "end": 7.360000133514404
+    },
+    {
+      "word": "Arduino",
+      "start": 7.360000133514404,
+      "end": 7.940000057220459
+    },
+    {
+      "word": "Uno",
+      "start": 7.940000057220459,
+      "end": 8.399999618530273
+    },
+    {
+      "word": "coordinates",
+      "start": 8.399999618530273,
+      "end": 9.140000343322754
+    },
+    {
+      "word": "the",
+      "start": 9.140000343322754,
+      "end": 9.4399995803833
+    },
+    {
+      "word": "sequence",
+      "start": 9.4399995803833,
+      "end": 9.9399995803833
+    },
+    {
+      "word": "A",
+      "start": 10.520000457763672,
+      "end": 10.600000381469727
+    },
+    {
+      "word": "two",
+      "start": 10.600000381469727,
+      "end": 10.960000038146973
+    },
+    {
+      "word": "channel",
+      "start": 10.960000038146973,
+      "end": 11.199999809265137
+    },
+    {
+      "word": "relay",
+      "start": 11.199999809265137,
+      "end": 11.680000305175781
+    },
+    {
+      "word": "switches",
+      "start": 11.680000305175781,
+      "end": 12.180000305175781
+    },
+    {
+      "word": "the",
+      "start": 12.180000305175781,
+      "end": 12.84000015258789
+    },
+    {
+      "word": "pumps",
+      "start": 12.84000015258789,
+      "end": 12.84000015258789
+    },
+    {
+      "word": "Small",
+      "start": 14.300000190734863,
+      "end": 14.319999694824219
+    },
+    {
+      "word": "pumps",
+      "start": 14.319999694824219,
+      "end": 14.699999809265137
+    },
+    {
+      "word": "and",
+      "start": 14.699999809265137,
+      "end": 15.199999809265137
+    },
+    {
+      "word": "clear",
+      "start": 15.199999809265137,
+      "end": 15.680000305175781
+    },
+    {
+      "word": "tubing",
+      "start": 15.680000305175781,
+      "end": 16.079999923706055
+    },
+    {
+      "word": "connect",
+      "start": 16.079999923706055,
+      "end": 16.719999313354492
+    },
+    {
+      "word": "the",
+      "start": 16.719999313354492,
+      "end": 17.600000381469727
+    },
+    {
+      "word": "containers",
+      "start": 17.600000381469727,
+      "end": 17.600000381469727
+    },
+    {
+      "word": "modeling",
+      "start": 18.299999237060547,
+      "end": 18.299999237060547
+    },
+    {
+      "word": "the",
+      "start": 18.299999237060547,
+      "end": 18.700000762939453
+    },
+    {
+      "word": "water",
+      "start": 18.700000762939453,
+      "end": 19
+    },
+    {
+      "word": "routing",
+      "start": 19,
+      "end": 19.299999237060547
+    },
+    {
+      "word": "stages",
+      "start": 19.299999237060547,
+      "end": 19.920000076293945
+    },
+    {
+      "word": "On",
+      "start": 20.940000534057617,
+      "end": 21.15999984741211
+    },
+    {
+      "word": "the",
+      "start": 21.15999984741211,
+      "end": 21.479999542236328
+    },
+    {
+      "word": "display",
+      "start": 21.479999542236328,
+      "end": 21.860000610351562
+    },
+    {
+      "word": "follow",
+      "start": 22.65999984741211,
+      "end": 22.65999984741211
+    },
+    {
+      "word": "each",
+      "start": 22.65999984741211,
+      "end": 23.239999771118164
+    },
+    {
+      "word": "channel",
+      "start": 23.239999771118164,
+      "end": 23.68000030517578
+    },
+    {
+      "word": "switching",
+      "start": 23.68000030517578,
+      "end": 24.079999923706055
+    },
+    {
+      "word": "on",
+      "start": 24.079999923706055,
+      "end": 24.579999923706055
+    },
+    {
+      "word": "with",
+      "start": 24.940000534057617,
+      "end": 25.139999389648438
+    },
+    {
+      "word": "both",
+      "start": 25.139999389648438,
+      "end": 25.579999923706055
+    },
+    {
+      "word": "pumps",
+      "start": 25.579999923706055,
+      "end": 26
+    },
+    {
+      "word": "pausing",
+      "start": 26,
+      "end": 26.639999389648438
+    },
+    {
+      "word": "between",
+      "start": 26.639999389648438,
+      "end": 27.280000686645508
+    },
+    {
+      "word": "cycles",
+      "start": 27.280000686645508,
+      "end": 27.760000228881836
+    },
+    {
+      "word": "The",
+      "start": 28.920000076293945,
+      "end": 29.920000076293945
+    },
+    {
+      "word": "wider",
+      "start": 29.920000076293945,
+      "end": 30.399999618530273
+    },
+    {
+      "word": "concept",
+      "start": 30.399999618530273,
+      "end": 31.079999923706055
+    },
+    {
+      "word": "links",
+      "start": 31.079999923706055,
+      "end": 31.540000915527344
+    },
+    {
+      "word": "palms",
+      "start": 31.540000915527344,
+      "end": 32.18000030517578
+    },
+    {
+      "word": "salicornia",
+      "start": 32.91999816894531,
+      "end": 33.52000045776367
+    },
+    {
+      "word": "brine",
+      "start": 34.08000183105469,
+      "end": 34.36000061035156
+    },
+    {
+      "word": "shrimp",
+      "start": 34.36000061035156,
+      "end": 34.68000030517578
+    },
+    {
+      "word": "and",
+      "start": 35,
+      "end": 35.34000015258789
+    },
+    {
+      "word": "salt",
+      "start": 35.34000015258789,
+      "end": 35.540000915527344
+    },
+    {
+      "word": "recovery",
+      "start": 35.540000915527344,
+      "end": 36.119998931884766
+    },
+    {
+      "word": "with",
+      "start": 36.599998474121094,
+      "end": 36.900001525878906
+    },
+    {
+      "word": "salinity",
+      "start": 36.900001525878906,
+      "end": 37.400001525878906
+    },
+    {
+      "word": "sensing",
+      "start": 37.400001525878906,
+      "end": 38.060001373291016
+    },
+    {
+      "word": "guiding",
+      "start": 38.060001373291016,
+      "end": 38.63999938964844
+    },
+    {
+      "word": "water",
+      "start": 38.63999938964844,
+      "end": 39.119998931884766
+    },
+    {
+      "word": "routing",
+      "start": 39.119998931884766,
+      "end": 39.439998626708984
+    },
+    {
+      "word": "From",
+      "start": 39.939998626708984,
+      "end": 40.779998779296875
+    },
+    {
+      "word": "a",
+      "start": 40.779998779296875,
+      "end": 41.279998779296875
+    },
+    {
+      "word": "tabletop",
+      "start": 41.279998779296875,
+      "end": 41.779998779296875
+    },
+    {
+      "word": "controller",
+      "start": 41.779998779296875,
+      "end": 42.279998779296875
+    },
+    {
+      "word": "toward",
+      "start": 42.279998779296875,
+      "end": 43.060001373291016
+    },
+    {
+      "word": "a",
+      "start": 43.060001373291016,
+      "end": 43.84000015258789
+    },
+    {
+      "word": "closed",
+      "start": 43.84000015258789,
+      "end": 43.84000015258789
+    },
+    {
+      "word": "loop",
+      "start": 43.84000015258789,
+      "end": 44.15999984741211
+    },
+    {
+      "word": "farm",
+      "start": 44.15999984741211,
+      "end": 44.599998474121094
+    }
+  ]
+}

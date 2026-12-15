@@ -1,0 +1,186 @@
+{
+  "title": "Liwa Farms \u2014 Prototype Walkthrough",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "music": false,
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "THE PROTOTYPE",
+      "headline": [
+        "A smarter route",
+        "for farm water."
+      ],
+      "description": "Liwa Farms / Hardware walkthrough",
+      "narration": "Meet Liwa Farms: a tabletop prototype exploring a smarter route for farm water.",
+      "source_start": 5.8,
+      "source_end": 9.8,
+      "minimum_duration": 5.6,
+      "voice_duration": 5.784,
+      "duration": 6.766666666666667,
+      "start": 0,
+      "frames": 203,
+      "voice_path": "/Users/maha/Desktop/Kartoshka_Enviroment_track/video-demo/assets/intro-trim.wav"
+    },
+    {
+      "id": "controller",
+      "chapter": "01 / CONTROL",
+      "headline": [
+        "Small board.",
+        "Central role."
+      ],
+      "description": "The Arduino Uno coordinates the sequence. A two-channel relay switches the pumps.",
+      "narration": "An Arduino Uno coordinates the sequence. A two-channel relay switches the pumps.",
+      "source_start": 1.3,
+      "source_end": 5.0,
+      "minimum_duration": 6.4,
+      "voice_duration": 5.704333,
+      "duration": 6.666666666666667,
+      "start": 6.766666666666667,
+      "frames": 200,
+      "voice_path": "/Users/maha/Desktop/Kartoshka_Enviroment_track/video-demo/assets/controller-trim.wav"
+    },
+    {
+      "id": "pumps",
+      "chapter": "02 / WATER ROUTING",
+      "headline": [
+        "Connected by",
+        "a common flow."
+      ],
+      "description": "Pumps, tubing and containers model the physical connections between stages.",
+      "narration": "Small pumps and clear tubing connect the containers, modelling the water-routing stages.",
+      "source_start": 7.0,
+      "source_end": 14.1,
+      "minimum_duration": 6.5,
+      "voice_duration": 6.150333,
+      "duration": 7.133333333333334,
+      "start": 13.433333333333334,
+      "frames": 214,
+      "voice_path": "/Users/maha/Desktop/Kartoshka_Enviroment_track/video-demo/assets/pumps-trim.wav"
+    },
+    {
+      "id": "lcd",
+      "chapter": "03 / VISIBLE FEEDBACK",
+      "headline": [
+        "Every switch.",
+        "On display."
+      ],
+      "description": "The LCD shows the active route and the pauses between pump cycles.",
+      "narration": "On the display, follow each channel switching on, with both pumps pausing between cycles.",
+      "source_start": 15.3,
+      "source_end": 22.7,
+      "minimum_duration": 8.8,
+      "voice_duration": 6.85725,
+      "duration": 8.8,
+      "start": 20.566666666666666,
+      "frames": 264,
+      "voice_path": "/Users/maha/Desktop/Kartoshka_Enviroment_track/video-demo/assets/lcd-trim.wav"
+    },
+    {
+      "id": "concept",
+      "chapter": "04 / THE WIDER VISION",
+      "headline": [
+        "One connected",
+        "farm system."
+      ],
+      "description": "Full system concept / beyond the pump test shown here",
+      "narration": "The wider concept links palms, Salicornia, brine shrimp and salt recovery, with salinity sensing guiding water routing.",
+      "source_start": 6.0,
+      "source_end": 10.0,
+      "minimum_duration": 8.5,
+      "voice_duration": 9.760625,
+      "duration": 10.733333333333333,
+      "start": 29.366666666666667,
+      "frames": 322,
+      "voice_path": "/Users/maha/Desktop/Kartoshka_Enviroment_track/video-demo/assets/concept-trim.wav"
+    },
+    {
+      "id": "outro",
+      "chapter": "LIWA FARMS",
+      "headline": [
+        "Control the flow.",
+        "Close the loop."
+      ],
+      "description": "Tabletop prototype / Pump-control demonstration",
+      "narration": "From a tabletop controller, toward a closed-loop farm.",
+      "source_start": 22.7,
+      "source_end": 24.8,
+      "minimum_duration": 4.8,
+      "voice_duration": 4.174167,
+      "duration": 5.133333333333334,
+      "start": 40.1,
+      "frames": 154,
+      "voice_path": "/Users/maha/Desktop/Kartoshka_Enviroment_track/video-demo/assets/outro-trim.wav"
+    }
+  ],
+  "duration": 45.233333333333334,
+  "caption_timing": "Aligned to transcribed narration word timestamps",
+  "captions": [
+    {
+      "start": 0.3,
+      "end": 3.1700000095367433,
+      "text": "Meet Liwa Farms: a tabletop prototype"
+    },
+    {
+      "start": 3.200000009536743,
+      "end": 6.430000190734863,
+      "text": "exploring a smarter route for farm water."
+    },
+    {
+      "start": 7.159999809265137,
+      "end": 10.069999580383302,
+      "text": "An Arduino Uno coordinates the sequence."
+    },
+    {
+      "start": 10.480000457763673,
+      "end": 12.970000152587891,
+      "text": "A two-channel relay switches the pumps."
+    },
+    {
+      "start": 14.260000190734864,
+      "end": 17.730000381469726,
+      "text": "Small pumps and clear tubing connect the containers,"
+    },
+    {
+      "start": 18.259999237060548,
+      "end": 20.050000076293944,
+      "text": "modelling the water-routing stages."
+    },
+    {
+      "start": 20.900000534057618,
+      "end": 24.709999923706054,
+      "text": "On the display, follow each channel switching on,"
+    },
+    {
+      "start": 24.900000534057618,
+      "end": 27.890000228881835,
+      "text": "with both pumps pausing between cycles."
+    },
+    {
+      "start": 28.880000076293946,
+      "end": 33.650000457763674,
+      "text": "The wider concept links palms, Salicornia,"
+    },
+    {
+      "start": 34.04000183105469,
+      "end": 36.24999893188477,
+      "text": "brine shrimp and salt recovery,"
+    },
+    {
+      "start": 36.559998474121095,
+      "end": 39.56999862670899,
+      "text": "with salinity sensing guiding water routing."
+    },
+    {
+      "start": 39.899998626708985,
+      "end": 42.209998779296875,
+      "text": "From a tabletop controller,"
+    },
+    {
+      "start": 42.239998779296876,
+      "end": 44.729998474121096,
+      "text": "toward a closed-loop farm."
+    }
+  ]
+}

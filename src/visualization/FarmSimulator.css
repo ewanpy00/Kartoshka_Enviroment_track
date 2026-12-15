@@ -1,580 +1,454 @@
-.farm-simulator {
+.farm-simulator,
+.farm-simulator.is-stage {
   position: relative;
-  width: 100%;
-  /* A definite height, not height:100% + min-height. R3F's wrapper uses
-     height:100%, which resolves to auto against a parent whose height comes
-     from min-height — the canvas then falls back to its 300x150 default. */
-  height: 620px;
-  background-color: var(--accent-light);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
-  border: 1px solid var(--border);
-}
-
-.farm-simulator canvas {
-  display: block;
-  touch-action: none;
-}
-
-/* ---------- zone labels ---------- */
-.farm-label-wrap {
-  pointer-events: none;
-}
-
-.farm-label {
-  --zone: #0f766e;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  border-radius: 10px;
-  white-space: nowrap;
-  background: color-mix(in srgb, var(--zone) 18%, white);
-  border: 1.5px solid var(--zone);
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
-  animation: labelFloat 2.8s ease-in-out infinite;
-}
-
-.farm-label.is-active {
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--zone) 45%, transparent);
-}
-
-.farm-label.is-dimmed {
-  opacity: 0.4;
-}
-
-.farm-label-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.farm-label-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.15;
-}
-
-.farm-label-text strong {
-  font-size: 12px;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.farm-label-text em {
-  font-size: 11px;
-  font-style: normal;
-  font-weight: 700;
-  color: var(--zone);
-}
-
-@keyframes labelFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-/* ---------- overlays ---------- */
-.farm-simulator .simulator-info {
-  position: absolute;
-  z-index: 2;
-  bottom: 16px;
-  left: 16px;
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border-radius: 8px;
-  padding: 12px 16px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-primary);
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  background: var(--bg-secondary);
+  border-radius: 22px;
+  overflow: hidden;
   border: 1px solid var(--border);
-  box-shadow: var(--shadow-md);
 }
-
-.farm-simulator .simulator-info p {
-  margin: 4px 0;
+.farm-toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  color: var(--text-primary);
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-secondary);
 }
-
-.simulator-hint {
-  position: absolute;
-  z-index: 2;
-  top: 14px;
-  right: 14px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 11px;
-  border-radius: 8px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  background-color: rgba(255, 255, 255, 0.88);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(8px);
-}
-
-.simulator-scalebar {
-  position: absolute;
-  z-index: 2;
-  bottom: 16px;
-  right: 16px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 7px 12px;
-  border-radius: 8px;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  color: var(--text-secondary);
-  background-color: rgba(255, 255, 255, 0.88);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(8px);
-}
-
-.simulator-scalebar-line {
-  width: 42px;
-  height: 3px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--terracotta));
-}
-
-/* ---------- guided tour bar ---------- */
 .tour-bar {
-  position: absolute;
-  z-index: 3;
-  top: 14px;
-  left: 14px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 8px 12px;
-  border-radius: 10px;
-  background-color: rgba(255, 255, 255, 0.92);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(8px);
-  box-shadow: var(--shadow-md);
+  flex-wrap: wrap;
+  gap: 14px;
+  min-width: 0;
 }
-
 .tour-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
-  padding: 7px 13px;
-  border-radius: 8px;
-  border: none;
-  background-color: var(--accent);
-  color: #ffffff;
-  font-family: inherit;
+  padding: 10px 15px;
+  min-height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #315e43;
+  color: white;
   font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
 }
-
 .tour-btn:hover {
-  background-color: var(--accent-dark);
-  transform: translateY(-1px);
+  background: #244e38;
 }
-
 .tour-btn.is-running {
-  background-color: var(--terracotta);
+  background: #905431;
 }
-
 .tour-step {
   display: flex;
   flex-direction: column;
-  line-height: 1.2;
-  min-width: 128px;
+  line-height: 1.35;
 }
-
 .tour-step strong {
   font-size: 12px;
-  font-weight: 700;
   color: var(--text-primary);
 }
-
 .tour-step em {
   font-size: 10px;
   font-style: normal;
-  color: var(--text-muted);
-}
-
-.tour-dots {
-  display: flex;
-  gap: 4px;
-}
-
-.tour-dots i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--border-strong);
-  transition: background-color 0.3s ease, transform 0.3s ease;
-}
-
-.tour-dots i.is-on {
-  background-color: var(--accent);
-  transform: scale(1.45);
-}
-
-@media (prefers-color-scheme: dark) {
-  .tour-bar {
-    background-color: rgba(15, 23, 42, 0.92);
-  }
-}
-
-:root[data-theme='dark'] .tour-bar {
-  background-color: rgba(15, 23, 42, 0.92);
-}
-
-:root[data-theme='light'] .tour-bar {
-  background-color: rgba(255, 255, 255, 0.94);
-}
-
-@media (prefers-color-scheme: dark) {
-  .farm-simulator .simulator-info,
-  .simulator-hint,
-  .simulator-scalebar {
-    background-color: rgba(15, 23, 42, 0.9);
-  }
-}
-
-:root[data-theme='dark'] .farm-simulator .simulator-info,
-:root[data-theme='dark'] .simulator-hint,
-:root[data-theme='dark'] .simulator-scalebar {
-  background-color: rgba(15, 23, 42, 0.9);
-}
-
-:root[data-theme='light'] .farm-simulator .simulator-info,
-:root[data-theme='light'] .simulator-hint,
-:root[data-theme='light'] .simulator-scalebar {
-  background-color: rgba(255, 255, 255, 0.92);
-}
-
-@media (max-width: 768px) {
-  .simulator-scalebar {
-    display: none;
-  }
-
-  .farm-simulator {
-    height: 420px;
-  }
-}
-
-/* ============================================================
-   Stage mode: the simulator is the page, not a panel on it.
-   Overlays float on the 3D so nothing competes with the scene.
-   ============================================================ */
-.farm-simulator.is-stage {
-  height: calc(100vh - 150px);
-  min-height: 560px;
-  border-radius: 16px;
-}
-
-.stage-overlay-surface {
-  background-color: color-mix(in srgb, var(--bg-primary) 78%, transparent);
-  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
-  backdrop-filter: blur(14px) saturate(1.2);
-  box-shadow: 0 10px 34px rgba(8, 20, 30, 0.22);
-}
-
-/* ---------- scenario controls, docked on the stage ---------- */
-.stage-controls {
-  position: absolute;
-  z-index: 4;
-  left: 16px;
-  bottom: 16px;
-  width: 380px;
-  max-height: calc(100% - 150px);
-  overflow-y: auto;
-  padding: 16px 18px;
-  border-radius: 14px;
-  background-color: color-mix(in srgb, var(--bg-primary) 80%, transparent);
-  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
-  backdrop-filter: blur(14px) saturate(1.2);
-  box-shadow: 0 10px 34px rgba(8, 20, 30, 0.22);
-}
-
-.stage-controls .control-panel,
-.stage-controls .card {
-  background: none;
-  border: none;
-  box-shadow: none;
-  padding: 0;
-}
-
-.stage-controls h2 {
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
   color: var(--text-secondary);
 }
-
-.stage-controls .subtitle {
-  display: none;
+.tour-dots {
+  display: flex;
+  gap: 5px;
 }
-
-/* ---------- section links ---------- */
+.tour-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+.tour-dots i.is-on {
+  background: var(--accent);
+  transform: scale(1.4);
+}
 .stage-links {
-  position: absolute;
-  z-index: 4;
-  top: 16px;
-  right: 16px;
   display: flex;
-  gap: 8px;
-}
-
-.stage-links button {
-  display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   gap: 7px;
-  padding: 9px 13px;
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-primary);
-  cursor: pointer;
-  background-color: color-mix(in srgb, var(--bg-primary) 80%, transparent);
-  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
-  backdrop-filter: blur(14px) saturate(1.2);
-  transition: background-color 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
 }
-
+.stage-links button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  font-size: 12px;
+}
 .stage-links button:hover {
-  transform: translateY(-1px);
   border-color: var(--accent);
   color: var(--accent);
 }
-
-/* ---------- per-stage benefit card ---------- */
-@keyframes stageCardIn {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
+.farm-viewport {
+  position: relative;
+  height: clamp(380px, 43vw, 560px);
+  width: 100%;
+  background: #e6e4d8;
 }
-
-.stage-card {
-  position: absolute;
-  z-index: 5;
-  /* Sits in the band left free by the docked controls, not centred on the
-     whole stage — centring ran it underneath them. */
-  left: calc(var(--controls-w, 380px) + 32px);
-  right: 16px;
-  bottom: 18px;
+.farm-viewport canvas {
+  display: block;
+  touch-action: none;
+}
+.farm-view-caption {
   display: flex;
-  gap: 0;
-  width: auto;
-  max-width: 540px;
-  margin-inline: auto;
-  border-radius: 14px;
-  overflow: hidden;
-  background-color: color-mix(in srgb, var(--bg-primary) 86%, transparent);
-  border: 1px solid color-mix(in srgb, var(--stage) 45%, var(--border));
-  backdrop-filter: blur(16px) saturate(1.25);
-  box-shadow: 0 14px 40px rgba(8, 20, 30, 0.3);
-  animation: stageCardIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
 }
-
+.simulator-hint,
+.simulator-scalebar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+.simulator-scalebar {
+  color: var(--text-muted);
+}
+.simulator-scalebar-line {
+  display: block;
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.farm-stage-selector {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.farm-label {
+  --zone: #315e43;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  padding: 12px 8px;
+  min-width: 0;
+  min-height: 60px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  transition: background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+}
+.farm-label:hover {
+  background: var(--bg-tertiary);
+}
+.farm-label.is-active {
+  background: color-mix(in srgb, var(--zone) 10%, var(--bg-secondary));
+  border-color: color-mix(in srgb, var(--zone) 50%, var(--border));
+}
+.farm-label.is-dimmed {
+  opacity: 0.5;
+}
+.farm-label-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--zone) 13%, var(--bg-secondary));
+  color: var(--text-primary);
+  font-size: 10px;
+  font-weight: 650;
+  border-bottom: 2px solid var(--zone);
+}
+.farm-label-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.4;
+}
+.farm-label-text strong {
+  font-size: 11px;
+  font-weight: 600;
+}
+.farm-label-text em {
+  font-size: 10px;
+  font-style: normal;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+.stage-controls {
+  position: static;
+  width: auto;
+  max-height: none;
+  padding: 20px;
+  background: var(--bg-secondary);
+}
+.app .stage-controls .control-panel.card {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 28px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.stage-controls h2 {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  margin: 0;
+  letter-spacing: 0;
+  color: var(--text-primary);
+}
+.stage-controls .subtitle {
+  grid-column: 1 / -1;
+  margin-top: -14px;
+  font-size: 11px;
+}
+.stage-controls .control-group {
+  gap: 10px;
+  min-width: 0;
+}
+.stage-controls .control-group label {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+.stage-controls .slider-container {
+  gap: 12px;
+}
+.stage-controls .slider {
+  height: 5px;
+}
+.stage-controls .slider:hover {
+  height: 5px;
+}
+.stage-controls .slider::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  box-shadow: none;
+}
+.stage-controls .slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  box-shadow: none;
+}
+.stage-controls .value {
+  font-size: 12px;
+  min-width: 78px;
+  letter-spacing: 0;
+}
+.stage-controls .range-labels {
+  font-size: 10px;
+  padding-right: 90px;
+}
+.stage-controls .scenario-info {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 11px 14px;
+  background: var(--accent-light);
+  border: none;
+  border-radius: 10px;
+  font-size: 11px;
+}
+.stage-card {
+  position: relative;
+  display: flex;
+  margin: 16px 20px 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+}
 .stage-card-image {
-  flex: 0 0 118px;
+  flex: 0 0 170px;
   background-size: cover;
   background-position: center;
 }
-
 .stage-card-body {
   flex: 1;
   min-width: 0;
-  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
+  padding: 18px 40px 18px 20px;
 }
-
 .stage-card-step {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--stage);
-}
-
-.stage-card-step em {
-  font-style: normal;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  color: var(--text-muted);
-  text-transform: none;
-}
-
-.stage-card-product {
-  font-size: 15px;
-  font-weight: 700;
   color: var(--text-primary);
 }
-
+.stage-card-step em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.stage-card-product {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
 .stage-card-benefit {
   margin: 0;
   font-size: 12px;
-  line-height: 1.45;
+  line-height: 1.6;
   color: var(--text-secondary);
 }
-
 .stage-card-figures {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 4px;
   flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 6px;
 }
-
 .stage-card-money {
-  font-size: 21px;
-  font-weight: 700;
+  font-size: 23px;
+  font-weight: 650;
   line-height: 1;
-  color: var(--stage);
+  color: var(--accent);
 }
-
 .stage-card-money i {
   font-style: normal;
   font-size: 10px;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.stage-card-kg {
-  font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-secondary);
 }
-
+.stage-card-kg {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
 .stage-card-perf {
   position: relative;
   flex: 1;
-  min-width: 90px;
-  font-size: 10px;
-  font-weight: 600;
-  color: var(--text-muted);
+  min-width: 100px;
+  color: var(--text-secondary);
   padding-top: 9px;
+  font-size: 10px;
 }
-
 .stage-card-perf i {
   position: absolute;
   top: 0;
   left: 0;
   height: 3px;
   border-radius: 2px;
-  background-color: var(--stage);
+  background: var(--accent);
   transition: width 0.4s ease;
 }
-
 .stage-card-close {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 24px;
-  height: 24px;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
-  border: none;
-  border-radius: 7px;
-  background: transparent;
-  color: var(--text-muted);
-  cursor: pointer;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border-radius: 8px;
 }
-
 .stage-card-close:hover {
-  background-color: var(--bg-tertiary);
-  color: var(--text-primary);
+  background: var(--bg-tertiary);
 }
-
-.farm-label {
-  cursor: pointer;
-  pointer-events: auto;
+.stage-card.has-wide-image {
+  flex-direction: column;
 }
-
-/* ---------- collapsible data drawer ---------- */
+.stage-card.has-wide-image .stage-card-image {
+  flex: 0 0 auto;
+  width: 100%;
+  height: 190px;
+}
 .stage {
   display: flex;
   flex-direction: column;
   gap: 18px;
 }
-
-.stage-drawer {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.stage-drawer-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 16px;
-}
-
-.stage-drawer-grid > * {
-  min-width: 0;
-}
-
-.stage-drawer-close {
-  align-self: flex-start;
-  padding: 8px 14px;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background-color: var(--bg-secondary);
-  color: var(--text-secondary);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-@media (max-width: 1100px) {
-  .stage-controls {
-    position: static;
-    width: auto;
-    max-height: none;
-    margin-top: 14px;
+@media (max-width: 1150px) {
+  .farm-stage-selector {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-
-  .stage-card {
-    left: 16px;
-    right: 16px;
-    max-width: none;
-  }
-
-  .stage-drawer-grid {
+  .app .stage-controls .control-panel.card {
     grid-template-columns: 1fr;
   }
 }
-
-/* A wide comparison photo (the soil before/after) stacks above the text at
-   full width. Cropped into the narrow side slot it would show one sliver and
-   lose the whole point of the comparison. */
-.stage-card.has-wide-image {
-  flex-direction: column;
-  max-width: 560px;
+@media (max-width: 680px) {
+  .farm-toolbar {
+    padding: 12px;
+    gap: 12px;
+  }
+  .stage-links {
+    width: 100%;
+  }
+  .stage-links button {
+    flex: 1;
+    min-width: 0;
+    font-size: 10px;
+    padding: 8px 6px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .farm-viewport {
+    height: 340px;
+  }
+  .farm-view-caption {
+    padding: 10px 12px;
+  }
+  .farm-stage-selector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 8px;
+    gap: 4px;
+  }
+  .farm-label {
+    padding: 9px 6px;
+  }
+  .farm-label-text strong {
+    font-size: 10px;
+  }
+  .stage-controls {
+    padding: 16px 14px;
+  }
+  .stage-card {
+    margin: 12px 12px 0;
+    flex-direction: column;
+  }
+  .stage-card-image {
+    flex: 0 0 auto;
+    height: 140px;
+  }
+  .stage-card-body {
+    padding: 16px;
+    padding-right: 32px;
+  }
 }
 
-.stage-card.has-wide-image .stage-card-image {
-  flex: 0 0 auto;
-  width: 100%;
-  height: 132px;
-  background-size: cover;
-  background-position: center;
-}
+.app .farm-simulator .stage-controls { box-shadow: none; border-radius: 0; }
+.stage-links button svg { flex-shrink: 0; }

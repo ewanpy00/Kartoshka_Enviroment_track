@@ -27,9 +27,8 @@ export default function Dashboard({
     onScenarioChange(scenario)
   }, [scenario])
 
-  // The simulator is the page. Everything that used to sit beside it in its
-  // own card is now either an overlay on the stage or behind a section link,
-  // so a judge sees the idea rather than a wall of panels.
+  // The model, stage selectors and scenario controls share one workspace,
+  // with dedicated rows so controls never cover the scene.
   return (
     <div className="stage">
       <FarmSimulator
