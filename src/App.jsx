@@ -13,7 +13,7 @@ import './App.css'
 
 const PHASES = [
   { value: 'simulator', label: 'Phase 1: Simulator' },
-  { value: 'hardware', label: 'Phase 2: Hardware', hint: 'Coming soon' },
+  { value: 'hardware', label: 'Phase 2: Hardware' },
   { value: 'farm', label: 'Phase 3: Real Farm', hint: 'Coming soon' }
 ]
 
@@ -75,7 +75,9 @@ export default function App() {
       <LoginDialog open={loginOpen} onClose={() => setLoginOpen(false)} />
 
       {(view === 'dashboard' || view === 'settings') && currentPhase === 'simulator' && <SimulatorPhase onNavigate={setView} />}
-      {(view === 'dashboard' || view === 'settings') && currentPhase === 'hardware' && <HardwarePhase />}
+      {((view === 'dashboard' && currentPhase === 'hardware') || view === 'hardware') && (
+        <HardwarePhase />
+      )}
       {(view === 'dashboard' || view === 'settings') && currentPhase === 'farm' && <RealFarmPhase />}
       {view === 'farms' && <FarmsPage />}
       {view === 'analytics' && <AnalyticsPage />}

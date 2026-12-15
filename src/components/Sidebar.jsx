@@ -1,9 +1,10 @@
-import { LayoutDashboard, Sprout, LineChart, Settings, Bell } from 'lucide-react'
+import { LayoutDashboard, Cpu, Sprout, LineChart, Settings, Bell } from 'lucide-react'
 import logo from '../../assets/logo_l.png'
 import './Sidebar.css'
 
 export const NAV = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { id: 'hardware', label: 'Hardware', icon: Cpu },
   { id: 'farms', label: 'Farms', icon: Sprout },
   { id: 'analytics', label: 'Analytics', icon: LineChart },
   { id: 'settings', label: 'Settings', icon: Settings },
