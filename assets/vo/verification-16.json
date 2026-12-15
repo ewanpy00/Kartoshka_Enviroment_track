@@ -1,0 +1,49 @@
+{
+  "text": "This is the wiring. Sensors read the salinity. The controller decides. The pumps move the water.",
+  "usage": {
+    "seconds": 7,
+    "cost": 0.0007
+  },
+  "task": "transcribe",
+  "language": "english",
+  "duration": 6.070000171661377,
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0,
+      "end": 6,
+      "text": " This is the wiring. Sensors read the salinity. The controller decides. The pumps move the water.",
+      "tokens": [
+        50364,
+        639,
+        307,
+        264,
+        27520,
+        13,
+        40926,
+        830,
+        1401,
+        264,
+        1845,
+        11540,
+        13,
+        440,
+        10561,
+        14898,
+        13,
+        440,
+        27648,
+        1286,
+        264,
+        1281,
+        13,
+        50664
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.35303086042404175,
+      "compression_ratio": 1.1428571939468384,
+      "no_speech_prob": 0.0017896174686029553
+    }
+  ]
+}

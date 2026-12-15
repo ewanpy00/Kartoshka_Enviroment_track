@@ -10,12 +10,14 @@ import { NotificationsPage, SettingsPage } from './pages/SectionPage'
 import DataPage from './pages/DataPage'
 import { useAuth } from './auth/AuthContext'
 import { runPlatformDemo } from './demo/runPlatformDemo'
+import DemoSubtitles from './demo/DemoSubtitles'
 import './App.css'
 import './demo/PlatformTheme.css'
 
 export default function App() {
   const [view, setView] = useState('dashboard')
   const [demoOpen, setDemoOpen] = useState(false)
+  const [demoError, setDemoError] = useState(null)
   const demoAbort = useRef(null)
   useEffect(() => {
     const stop = (event) => {
@@ -28,13 +30,18 @@ export default function App() {
     }
   }, [])
   const startDemo = async () => {
+    if (demoAbort.current) return
+    setDemoError(null)
     const controller = new AbortController()
     demoAbort.current = controller
     setDemoOpen(true)
     try {
       await runPlatformDemo({ signal: controller.signal })
     } catch (error) {
-      if (error.name !== 'AbortError') console.error('Demo failed:', error)
+      if (error.name !== 'AbortError') {
+        console.error('Demo failed:', error)
+        setDemoError(error.message || 'The demo could not continue.')
+      }
     } finally {
       demoAbort.current = null
       setDemoOpen(false)
@@ -48,6 +55,8 @@ export default function App() {
   return (
     <div className="app">
       <Sidebar view={view} onChange={setView} />
+      <DemoSubtitles onStop={() => demoAbort.current?.abort()} />
+      {demoError && <div className="demo-error" role="alert">{demoError}<button type="button" onClick={() => setDemoError(null)}>Dismiss</button></div>}
       <div className="app-body">
         <header className="app-header">
           <div className="header-content">
