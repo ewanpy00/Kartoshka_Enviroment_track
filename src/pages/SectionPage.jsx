@@ -3,36 +3,6 @@ import { SETTINGS_SCHEMA, useSettings } from '../settings/SettingsContext'
 import '../components/Dialog.css'
 import './SectionPage.css'
 
-export function FarmsPage() {
-  return (
-    <main className="app-main">
-      <section className="section-page">
-        <h2>Farms</h2>
-        <p>One closed loop is running in the simulator. Another site will be listed here when it is connected.</p>
-        <article className="section-card">
-          <h3>Liwa closed loop</h3>
-          <p>Palms, salicornia, shrimp, salt pans, and soil, sharing one water circuit.</p>
-          <span className="section-status">Simulated</span>
-        </article>
-      </section>
-    </main>
-  )
-}
-
-export function AnalyticsPage() {
-  return (
-    <main className="app-main">
-      <section className="section-page">
-        <h2>Analytics</h2>
-        <p>
-          Salt removed, daily revenue, and the salinity chart stay on the Dashboard.
-          This page will compare those series once more than one farm is recording.
-        </p>
-      </section>
-    </main>
-  )
-}
-
 export function NotificationsPage() {
   return (
     <main className="app-main">

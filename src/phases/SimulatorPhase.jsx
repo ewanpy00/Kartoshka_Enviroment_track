@@ -1,7 +1,6 @@
-import { useState, useEffect, useMemo } from 'react'
-import ControlEngine from '../core/controlEngine'
+import { useMemo } from 'react'
 import Dashboard from '../dashboard/Dashboard'
-import { SCENARIOS } from '../core/constants'
+import { useScenario } from '../core/ScenarioContext'
 import './SimulatorPhase.css'
 
 const fmt = (n) => Math.round(n).toLocaleString('en-US')
@@ -12,63 +11,16 @@ const fmt = (n) => Math.round(n).toLocaleString('en-US')
  * No real hardware, everything runs in JavaScript
  */
 export default function SimulatorPhase({ onNavigate = null }) {
-  const [engine] = useState(() => new ControlEngine())
-  const [scenario, setScenario] = useState({
-    wellSalinity: SCENARIOS.wellSalinity.default,
-    sunHours: 10,
-    farmCount: 1
-  })
-
-  const [controlState, setControlState] = useState({
-    pumps: {},
-    reasoning: []
-  })
-
-  const [revenue, setRevenue] = useState({})
-  const [soilHealth, setSoilHealth] = useState({})
-
-  // Run control logic whenever scenario changes
-  useEffect(() => {
-    // A scenario is one day. The flush is a nightly job, so we evaluate
-    // whether tonight's flush will run rather than pinning this to false,
-    // which made that rule unreachable and the salt-removed figure fictional.
-    const isNight = true
-    const result = engine.decide(
-      scenario.wellSalinity,
-      scenario.sunHours,
-      scenario.farmCount,
-      isNight
-    )
-
-    setControlState({
-      pumps: result.pumps,
-      reasoning: result.reasoning
-    })
-
-    // Calculate business metrics
-    const rev = engine.calculateRevenue(
-      scenario.farmCount,
-      scenario.wellSalinity,
-      scenario.sunHours
-    )
-    setRevenue(rev)
-
-    // Calculate soil health
-    const soil = engine.calculateSoilHealth(
-      scenario.farmCount,
-      365,
-      scenario.wellSalinity
-    )
-    setSoilHealth(soil)
-  }, [scenario, engine])
+  const {
+    engine, scenario, setScenario, pumps, reasoning,
+    revenue, soilHealth, stageSalinity, saltRemovedKg
+  } = useScenario()
+  const controlState = { pumps, reasoning }
 
   // Headline figures track the live scenario — they used to be hardcoded and
   // would contradict the dashboard as soon as the farm-count slider moved.
   const hero = useMemo(() => {
-    const saltKg = engine.soilSaltRemoved(
-      scenario.farmCount,
-      !!controlState.pumps.flushSoil
-    )
+    const saltKg = saltRemovedKg
     const daily = revenue.total || 0
     return [
       {
@@ -80,7 +32,7 @@ export default function SimulatorPhase({ onNavigate = null }) {
       { value: `${fmt(daily)} AED`, label: 'Daily Revenue' },
       { value: `${fmt(daily * 365)} AED`, label: 'Annual Revenue' }
     ]
-  }, [engine, scenario.farmCount, controlState.pumps.flushSoil, revenue.total])
+  }, [saltRemovedKg, revenue.total])
 
   const farmNote =
     scenario.farmCount === 1
@@ -124,7 +76,7 @@ export default function SimulatorPhase({ onNavigate = null }) {
             pumpStatus={controlState.pumps}
             revenue={revenue}
             soilHealth={soilHealth}
-            stageSalinity={engine.stageSalinity(scenario.wellSalinity, scenario.sunHours)}
+            stageSalinity={stageSalinity}
             onNavigate={onNavigate}
           />
 

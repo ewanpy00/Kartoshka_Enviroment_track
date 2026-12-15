@@ -3,22 +3,15 @@ import { LogIn, LogOut } from 'lucide-react'
 import SimulatorPhase from './phases/SimulatorPhase'
 import RealFarmPhase from './phases/RealFarmPhase'
 import HardwarePhase from './phases/HardwarePhase'
-import Select from './components/Select'
 import ThemeToggle from './components/ThemeToggle'
 import LoginDialog from './components/LoginDialog'
 import Sidebar, { NAV } from './components/Sidebar'
-import { FarmsPage, AnalyticsPage, NotificationsPage, SettingsPage } from './pages/SectionPage'
+import { NotificationsPage, SettingsPage } from './pages/SectionPage'
+import DataPage from './pages/DataPage'
 import { useAuth } from './auth/AuthContext'
 import './App.css'
 
-const PHASES = [
-  { value: 'simulator', label: 'Phase 1: Simulator' },
-  { value: 'hardware', label: 'Phase 2: Hardware' },
-  { value: 'farm', label: 'Phase 3: Real Farm', hint: 'Coming soon' }
-]
-
 export default function App() {
-  const [currentPhase, setCurrentPhase] = useState('simulator')
   const [view, setView] = useState('dashboard')
   const [loginOpen, setLoginOpen] = useState(false)
   const { user, signOut } = useAuth()
@@ -57,30 +50,16 @@ export default function App() {
             )}
 
             <ThemeToggle />
-            {(view === 'dashboard' || view === 'settings') && (
-              <div className="phase-selector">
-                <Select
-                  id="phase-dropdown"
-                  label="Simulation phase"
-                  value={currentPhase}
-                  onChange={setCurrentPhase}
-                  options={PHASES}
-                />
-              </div>
-            )}
           </div>
         </div>
       </header>
 
       <LoginDialog open={loginOpen} onClose={() => setLoginOpen(false)} />
 
-      {(view === 'dashboard' || view === 'settings') && currentPhase === 'simulator' && <SimulatorPhase onNavigate={setView} />}
-      {((view === 'dashboard' && currentPhase === 'hardware') || view === 'hardware') && (
-        <HardwarePhase />
-      )}
-      {(view === 'dashboard' || view === 'settings') && currentPhase === 'farm' && <RealFarmPhase />}
-      {view === 'farms' && <FarmsPage />}
-      {view === 'analytics' && <AnalyticsPage />}
+      {(view === 'dashboard' || view === 'settings') && <SimulatorPhase onNavigate={setView} />}
+      {view === 'hardware' && <HardwarePhase />}
+      {view === 'scale' && <RealFarmPhase />}
+      {view === 'data' && <DataPage />}
       {view === 'notifications' && <NotificationsPage />}
       {view === 'settings' && <SettingsPage />}
       </div>

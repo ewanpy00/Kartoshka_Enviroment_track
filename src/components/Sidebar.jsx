@@ -1,14 +1,15 @@
-import { LayoutDashboard, Cpu, Sprout, LineChart, Settings, Bell } from 'lucide-react'
+import { Boxes, Cpu, Globe2, LineChart, Settings, Bell } from 'lucide-react'
 import logo from '../../assets/logo_l.png'
 import './Sidebar.css'
 
 export const NAV = [
-  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  // In pitch order: the product, the proof, the scale.
+  { id: 'dashboard', label: 'Simulation', icon: Boxes },
   { id: 'hardware', label: 'Hardware', icon: Cpu },
-  { id: 'farms', label: 'Farms', icon: Sprout },
-  { id: 'analytics', label: 'Analytics', icon: LineChart },
-  { id: 'settings', label: 'Settings', icon: Settings },
-  { id: 'notifications', label: 'Notifications', icon: Bell }
+  { id: 'scale', label: 'At Scale', icon: Globe2 },
+  { id: 'data', label: 'Data', icon: LineChart },
+  { id: 'notifications', label: 'Alerts', icon: Bell },
+  { id: 'settings', label: 'Settings', icon: Settings }
 ]
 
 export default function Sidebar({ view, onChange }) {

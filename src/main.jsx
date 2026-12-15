@@ -6,13 +6,16 @@ import '@fontsource-variable/outfit'
 import App from './App.jsx'
 import { AuthProvider } from './auth/AuthContext'
 import { SettingsProvider } from './settings/SettingsContext'
+import { ScenarioProvider } from './core/ScenarioContext'
 import './index.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <AuthProvider>
       <SettingsProvider>
-        <App />
+        <ScenarioProvider>
+          <App />
+        </ScenarioProvider>
       </SettingsProvider>
     </AuthProvider>
   </React.StrictMode>,
