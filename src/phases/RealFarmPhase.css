@@ -288,3 +288,27 @@
 .phase3-quote cite {
   color: rgba(255, 255, 255, 0.72);
 }
+
+/* The integration diagram leads the page: the handoff reads before the
+   numbers do. */
+.phase3-diagram {
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+}
+
+.phase3-diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.phase3-diagram figcaption {
+  padding: 12px 18px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { MapPin, TrendingDown, Quote } from 'lucide-react'
 import saltSoilImg from '../../assets/salt-crusted_soil.png'
+import plantImg from '../../assets/plant-integration.jpeg'
 import ControlEngine from '../core/controlEngine'
 import { SCENARIOS } from '../core/constants'
 import './RealFarmPhase.css'
@@ -53,6 +54,17 @@ export default function RealFarmPhase() {
         </span>
         <h2>The same loop, on farms that already exist</h2>
       </header>
+
+      {/* The handoff, before the scale of it: the plant keeps doing its job,
+          we start at the reject pipe nobody uses. */}
+      <figure className="phase3-diagram">
+        <img src={plantImg} alt="Desalination plant stages, with the closed loop taking over at the reject brine outlet" />
+        <figcaption>
+          The plant stays exactly as it is. We start at the one output it has no
+          use for — the reject brine — and read salinity and flow over Modbus or
+          OPC&nbsp;UA.
+        </figcaption>
+      </figure>
 
       <section className="phase3-row" aria-label="Regional context">
         {CONTEXT.map((c) => (
