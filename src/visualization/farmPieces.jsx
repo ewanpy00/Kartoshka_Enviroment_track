@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { seeded } from './farmLayout'
@@ -7,7 +7,11 @@ import { seeded } from './farmLayout'
  * Scale reference. A 1.75 m person is the fastest way to read the
  * size of everything else in the scene.
  * ------------------------------------------------------------------ */
-export function Person({ position = [0, 0, 0], rotation = 0, color = '#1e293b' }) {
+export function Person({
+  position = [0, 0, 0],
+  rotation = 0,
+  color = '#1e293b',
+}) {
   return (
     <group position={position} rotation-y={rotation}>
       <mesh castShadow position={[0, 0.42, 0]}>
@@ -29,40 +33,86 @@ export function Person({ position = [0, 0, 0], rotation = 0, color = '#1e293b' }
 /* ------------------------------------------------------------------ *
  * Date palm, ~9 m to the crown.
  * ------------------------------------------------------------------ */
+function PalmFrond({ length, shade }) {
+  const geometry = useMemo(() => {
+    const segments = 20
+    const positions = [],
+      indices = []
+    for (let i = 0; i <= segments; i++) {
+      const t = i / segments
+      const width =
+        Math.sin(Math.PI * t) * (i % 2 ? 0.42 : 0.6) * (1 - t * 0.35)
+      const y = Math.sin(Math.PI * t) * 0.75 - t * t * 0.9
+      positions.push(
+        t * length,
+        y - width * 0.16,
+        -width,
+        t * length,
+        y + width * 0.06,
+        width
+      )
+      if (i < segments) {
+        const n = i * 2
+        indices.push(n, n + 1, n + 2, n + 1, n + 3, n + 2)
+      }
+    }
+    const g = new THREE.BufferGeometry()
+    g.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+    g.setIndex(indices)
+    g.computeVertexNormals()
+    return g
+  }, [length])
+  useEffect(() => () => geometry.dispose(), [geometry])
+  return (
+    <mesh geometry={geometry} castShadow receiveShadow>
+      <meshStandardMaterial
+        color={new THREE.Color('#527c42').multiplyScalar(shade)}
+        side={THREE.DoubleSide}
+        roughness={0.85}
+      />
+    </mesh>
+  )
+}
+
 export function Palm({ position = [0, 0, 0], height = 9, seed = 1 }) {
   const fronds = useMemo(() => {
     const rand = seeded(seed)
-    return Array.from({ length: 9 }, (_, i) => ({
-      angle: (i / 9) * Math.PI * 2 + rand() * 0.3,
-      droop: 0.5 + rand() * 0.45,
-      length: 2.5 + rand() * 1.1,
-      shade: 0.75 + rand() * 0.35
+    return Array.from({ length: 11 }, (_, i) => ({
+      angle: (i / 11) * Math.PI * 2 + rand() * 0.25,
+      lift: -0.12 + rand() * 0.32,
+      length: 3 + rand() * 1.1,
+      shade: 0.8 + rand() * 0.3,
     }))
   }, [seed])
-
   return (
     <group position={position}>
       <mesh castShadow position={[0, height / 2, 0]}>
-        <cylinderGeometry args={[0.21, 0.34, height, 9]} />
-        <meshStandardMaterial color="#8a6b4f" roughness={0.95} />
+        <cylinderGeometry args={[0.2, 0.34, height, 12]} />
+        <meshStandardMaterial color="#987957" roughness={0.95} />
       </mesh>
-
+      {[0.2, 0.4, 0.6, 0.8].map((t) => (
+        <mesh key={t} position={[0, height * t, 0]} rotation-x={Math.PI / 2}>
+          <torusGeometry args={[0.34 - t * 0.13, 0.045, 4, 12]} />
+          <meshStandardMaterial color="#7c6248" roughness={1} />
+        </mesh>
+      ))}
       <group position={[0, height, 0]}>
         {fronds.map((f, i) => (
-          <group key={i} rotation-y={f.angle} rotation-z={f.droop}>
-            <mesh castShadow position={[f.length / 2, 0, 0]}>
-              <boxGeometry args={[f.length, 0.07, 0.52]} />
-              <meshStandardMaterial
-                color={new THREE.Color('#2f7d4f').multiplyScalar(f.shade)}
-                roughness={0.85}
-              />
-            </mesh>
+          <group key={i} rotation-y={f.angle} rotation-z={f.lift}>
+            <PalmFrond length={f.length} shade={f.shade} />
           </group>
         ))}
-        <mesh castShadow position={[0, -0.35, 0]}>
-          <sphereGeometry args={[0.52, 10, 10]} />
-          <meshStandardMaterial color="#b58a3c" roughness={0.9} />
-        </mesh>
+        {[0, 2.1, 4.2].map((angle) => (
+          <mesh
+            key={angle}
+            castShadow
+            position={[Math.cos(angle) * 0.45, -0.6, Math.sin(angle) * 0.45]}
+            scale={[0.65, 1, 0.65]}
+          >
+            <sphereGeometry args={[0.37, 8, 8]} />
+            <meshStandardMaterial color="#b48b42" roughness={0.9} />
+          </mesh>
+        ))}
       </group>
     </group>
   )
@@ -89,11 +139,19 @@ export function WellHead({ position = [0, 0, 0] }) {
       {/* riser from the borehole */}
       <mesh castShadow position={[2.1, 1.0, 0]}>
         <cylinderGeometry args={[0.17, 0.17, 2.0, 12]} />
-        <meshStandardMaterial color="#94a3b8" metalness={0.55} roughness={0.4} />
+        <meshStandardMaterial
+          color="#94a3b8"
+          metalness={0.55}
+          roughness={0.4}
+        />
       </mesh>
       <mesh castShadow position={[2.6, 2.0, 0]} rotation-z={Math.PI / 2}>
         <cylinderGeometry args={[0.17, 0.17, 1.2, 12]} />
-        <meshStandardMaterial color="#94a3b8" metalness={0.55} roughness={0.4} />
+        <meshStandardMaterial
+          color="#94a3b8"
+          metalness={0.55}
+          roughness={0.4}
+        />
       </mesh>
     </group>
   )
@@ -112,7 +170,7 @@ export function PalmGrove({ position = [0, 0, 0] }) {
           x: (col - 1) * 4.2 + (rand() - 0.5) * 0.7,
           z: (row - 1) * 5.2 + (rand() - 0.5) * 0.7,
           height: 7.6 + rand() * 2.6,
-          seed: 11 + col * 3 + row
+          seed: 11 + col * 3 + row,
         })
       }
     }
@@ -148,8 +206,8 @@ export function SalicorniaBeds({ position = [0, 0, 0], vigour = 1 }) {
       z: (r - 1.5) * 4.1,
       plants: Array.from({ length: 16 }, (__, p) => ({
         x: (p - 7.5) * 0.78,
-        scale: 0.7 + rand() * 0.6
-      }))
+        scale: 0.7 + rand() * 0.6,
+      })),
     }))
   }, [])
 
@@ -201,7 +259,7 @@ export function ShrimpBasin({ position = [0, 0, 0], level = 1, density = 1 }) {
         { args: [14, 1.1, 1.5], pos: [0, 0.55, 5.8] },
         { args: [14, 1.1, 1.5], pos: [0, 0.55, -5.8] },
         { args: [1.5, 1.1, 13], pos: [6.25, 0.55, 0] },
-        { args: [1.5, 1.1, 13], pos: [-6.25, 0.55, 0] }
+        { args: [1.5, 1.1, 13], pos: [-6.25, 0.55, 0] },
       ].map((b, i) => (
         <mesh key={i} castShadow receiveShadow position={b.pos}>
           <boxGeometry args={b.args} />
@@ -219,7 +277,10 @@ export function ShrimpBasin({ position = [0, 0, 0], level = 1, density = 1 }) {
       <mesh ref={water} position={[0, 0.52, 0]} receiveShadow>
         <boxGeometry args={[12.5, Math.max(0.2, level * 0.85), 11.2]} />
         <meshPhysicalMaterial
-          color={new THREE.Color('#1f7a6b').lerp(new THREE.Color('#c4683a'), density)}
+          color={new THREE.Color('#1f7a6b').lerp(
+            new THREE.Color('#c4683a'),
+            density
+          )}
           transparent
           opacity={0.9}
           roughness={0.08}
@@ -293,15 +354,64 @@ function ArtemiaSwarm({ density = 1, level = 1 }) {
 /* ------------------------------------------------------------------ *
  * Zone 5 — terraced solar salt pans with a growing crust.
  * ------------------------------------------------------------------ */
+function SolarRack() {
+  const grid = useMemo(() => {
+    const p = []
+    for (let x = -5; x <= 5; x += 1.25) p.push(x, 0.09, -1.8, x, 0.09, 1.8)
+    for (let z = -1.8; z <= 1.8; z += 0.9) p.push(-5.5, 0.09, z, 5.5, 0.09, z)
+    const g = new THREE.BufferGeometry()
+    g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3))
+    return g
+  }, [])
+  useEffect(() => () => grid.dispose(), [grid])
+  return (
+    <group position={[0, 2, -8.8]}>
+      {[-4.5, 4.5].map((x) => (
+        <mesh key={x} castShadow position={[x, -1.1, 0]}>
+          <boxGeometry args={[0.15, 2.2, 0.15]} />
+          <meshStandardMaterial
+            color="#8f9a93"
+            metalness={0.4}
+            roughness={0.5}
+          />
+        </mesh>
+      ))}
+      <group rotation-x={0.35}>
+        <mesh castShadow receiveShadow>
+          <boxGeometry args={[11.3, 0.13, 3.9]} />
+          <meshStandardMaterial
+            color="#72867c"
+            metalness={0.5}
+            roughness={0.4}
+          />
+        </mesh>
+        <mesh position={[0, 0.075, 0]}>
+          <boxGeometry args={[11, 0.025, 3.6]} />
+          <meshPhysicalMaterial
+            color="#294844"
+            roughness={0.3}
+            metalness={0.25}
+            clearcoat={0.5}
+          />
+        </mesh>
+        <lineSegments geometry={grid}>
+          <lineBasicMaterial color="#a8b9ac" transparent opacity={0.65} />
+        </lineSegments>
+      </group>
+    </group>
+  )
+}
+
 export function SaltPans({ position = [0, 0, 0], crust = 0.5 }) {
   const pans = [
     { z: 4.6, brine: '#d8c766' },
     { z: 0, brine: '#e3d891' },
-    { z: -4.6, brine: '#efe9c2' }
+    { z: -4.6, brine: '#efe9c2' },
   ]
 
   return (
     <group position={position}>
+      <SolarRack />
       {pans.map((pan, i) => (
         <group key={i} position={[0, 0, pan.z]}>
           <mesh castShadow receiveShadow position={[0, 0.16, 0]}>
@@ -323,7 +433,11 @@ export function SaltPans({ position = [0, 0, 0], crust = 0.5 }) {
             />
           </mesh>
           {/* harvested crust ridges along the pan edge */}
-          <mesh castShadow position={[0, 0.42 + crust * 0.1, 1.55]} scale={[1, crust, 1]}>
+          <mesh
+            castShadow
+            position={[0, 0.42 + crust * 0.1, 1.55]}
+            scale={[1, crust, 1]}
+          >
             <boxGeometry args={[13.6, 0.26, 0.5]} />
             <meshPhysicalMaterial
               color="#fbfbf7"
@@ -333,7 +447,11 @@ export function SaltPans({ position = [0, 0, 0], crust = 0.5 }) {
               envMapIntensity={1.1}
             />
           </mesh>
-          <mesh castShadow position={[0, 0.42 + crust * 0.1, -1.55]} scale={[1, crust, 1]}>
+          <mesh
+            castShadow
+            position={[0, 0.42 + crust * 0.1, -1.55]}
+            scale={[1, crust, 1]}
+          >
             <boxGeometry args={[13.6, 0.26, 0.5]} />
             <meshPhysicalMaterial
               color="#fbfbf7"
@@ -353,7 +471,10 @@ export function SaltPans({ position = [0, 0, 0], crust = 0.5 }) {
  * Zone 6 — flushed soil plots, furrowed and planted back.
  * ------------------------------------------------------------------ */
 export function SoilPlots({ position = [0, 0, 0], health = 0.6 }) {
-  const furrows = useMemo(() => Array.from({ length: 9 }, (_, i) => (i - 4) * 1.55), [])
+  const furrows = useMemo(
+    () => Array.from({ length: 9 }, (_, i) => (i - 4) * 1.55),
+    []
+  )
 
   return (
     <group position={position}>
@@ -399,7 +520,7 @@ export function FlowPipe({
   y = 2.1,
   active = false,
   color = '#14b8a6',
-  speed = 0.33
+  speed = 0.33,
 }) {
   const dropsRef = useRef([])
   const tubeRef = useRef()
@@ -425,14 +546,15 @@ export function FlowPipe({
     flow.current += ((active ? 1 : 0) - flow.current) * Math.min(dt * 5, 1)
     const f = flow.current
 
-    if (tubeRef.current) tubeRef.current.material.emissiveIntensity = f * 1.5
+    if (tubeRef.current) tubeRef.current.material.emissiveIntensity = f * 0.45
     if (lampRef.current) {
       lampRef.current.material.emissiveIntensity = f * 3
       lampRef.current.material.color.set(f > 0.5 ? color : '#64748b')
     }
     const speedNow = speedRef.current
     // Default 0.33 used to spin at 14 rad/s. Keep that, and follow the slider.
-    if (rotorRef.current) rotorRef.current.rotation.x += dt * f * speedNow * (14 / 0.33)
+    if (rotorRef.current)
+      rotorRef.current.rotation.x += dt * f * speedNow * (14 / 0.33)
     phase.current = (phase.current + dt * speedNow) % 1
 
     dropsRef.current.forEach((drop, i) => {
@@ -446,10 +568,15 @@ export function FlowPipe({
 
   return (
     <group position={[midX, 0, midZ]} rotation-y={yaw}>
-      <mesh ref={tubeRef} castShadow position={[0, y, 0]} rotation-z={Math.PI / 2}>
+      <mesh
+        ref={tubeRef}
+        castShadow
+        position={[0, y, 0]}
+        rotation-z={Math.PI / 2}
+      >
         <cylinderGeometry args={[0.28, 0.28, length, 16]} />
         <meshPhysicalMaterial
-          color="#5d6b7d"
+          color="#496556"
           metalness={0.75}
           roughness={0.28}
           clearcoat={0.6}
@@ -465,11 +592,19 @@ export function FlowPipe({
         <group key={`riser-${i}`}>
           <mesh castShadow position={[x, y / 2, 0]}>
             <cylinderGeometry args={[0.26, 0.26, y, 14]} />
-            <meshStandardMaterial color="#5d6b7d" metalness={0.6} roughness={0.35} />
+            <meshStandardMaterial
+              color="#496556"
+              metalness={0.6}
+              roughness={0.35}
+            />
           </mesh>
           <mesh castShadow position={[x, y, 0]}>
             <sphereGeometry args={[0.34, 12, 12]} />
-            <meshStandardMaterial color="#4a5663" metalness={0.65} roughness={0.3} />
+            <meshStandardMaterial
+              color="#4a5663"
+              metalness={0.65}
+              roughness={0.3}
+            />
           </mesh>
         </group>
       ))}
@@ -477,7 +612,11 @@ export function FlowPipe({
       {[-0.22, 0.22].map((f, i) => (
         <mesh key={i} castShadow position={[length * f, y / 2, 0]}>
           <boxGeometry args={[0.16, y, 0.16]} />
-          <meshStandardMaterial color="#6b7280" roughness={0.8} metalness={0.25} />
+          <meshStandardMaterial
+            color="#6b7280"
+            roughness={0.8}
+            metalness={0.25}
+          />
         </mesh>
       ))}
 
@@ -485,20 +624,41 @@ export function FlowPipe({
       <group position={[-half + 1.5, 0, 0]}>
         <mesh castShadow receiveShadow position={[0, 0.55, 0]}>
           <boxGeometry args={[1.9, 1.1, 1.3]} />
-          <meshStandardMaterial color="#cbd5e1" roughness={0.6} metalness={0.2} />
+          <meshStandardMaterial
+            color="#cbd5e1"
+            roughness={0.6}
+            metalness={0.2}
+          />
         </mesh>
-        <mesh ref={rotorRef} castShadow position={[1.0, 0.75, 0]} rotation-z={Math.PI / 2}>
+        <mesh
+          ref={rotorRef}
+          castShadow
+          position={[1.0, 0.75, 0]}
+          rotation-z={Math.PI / 2}
+        >
           <cylinderGeometry args={[0.42, 0.42, 0.34, 10]} />
-          <meshStandardMaterial color="#475569" metalness={0.7} roughness={0.3} />
+          <meshStandardMaterial
+            color="#475569"
+            metalness={0.7}
+            roughness={0.3}
+          />
         </mesh>
         <mesh ref={lampRef} position={[0, 1.26, 0]}>
           <sphereGeometry args={[0.2, 12, 12]} />
-          <meshStandardMaterial color="#64748b" emissive={color} emissiveIntensity={0} />
+          <meshStandardMaterial
+            color="#64748b"
+            emissive={color}
+            emissiveIntensity={0}
+          />
         </mesh>
       </group>
 
       {Array.from({ length: DROPS }, (_, i) => (
-        <mesh key={i} ref={(el) => (dropsRef.current[i] = el)} position={[-half, y, 0]}>
+        <mesh
+          key={i}
+          ref={(el) => (dropsRef.current[i] = el)}
+          position={[-half, y, 0]}
+        >
           <sphereGeometry args={[0.36, 12, 12]} />
           <meshStandardMaterial
             color={color}

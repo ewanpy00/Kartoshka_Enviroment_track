@@ -1,0 +1,4 @@
+__pycache__/
+frames/
+output/picture.mp4
+assets/speech-models.json

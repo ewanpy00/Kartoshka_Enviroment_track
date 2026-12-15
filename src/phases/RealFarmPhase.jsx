@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { MapPin, TrendingDown, Quote } from 'lucide-react'
 import saltSoilImg from '../../assets/salt-crusted_soil.png'
-import plantImg from '../../assets/flow.webp'
+import plantImg from '../../assets/at-scale-system-v3.webp'
+import technicalProcessImg from '../../assets/flow.webp'
 import ControlEngine from '../core/controlEngine'
 import { SCENARIOS } from '../core/constants'
 import './RealFarmPhase.css'
@@ -58,12 +59,23 @@ export default function RealFarmPhase() {
       {/* The handoff, before the scale of it: the plant keeps doing its job,
           we start at the reject pipe nobody uses. */}
       <figure className="phase3-diagram">
-        <img src={plantImg} alt="Desalination plant stages, with the closed loop taking over at the reject brine outlet" />
+        <div className="phase3-system-visual">
+          <img src={plantImg} alt="Semi-realistic 3D process diagram highlighting our smart controller, date palms, Salicornia, Artemia ponds and solar salt recovery, connected to an existing desalination unit" />
+        </div>
+        <div className="phase3-system-key" aria-label="System stages">
+          <span>Salicornia beds</span><span>Artemia ponds</span>
+          <span>Solar salt recovery</span><span>Smart monitoring</span>
+        </div>
         <figcaption>
+          <span className="phase3-concept-label">Concept visualization</span>
           The plant stays exactly as it is. We start at the one output it has no
           use for — the reject brine — and read salinity and flow over Modbus or
           OPC&nbsp;UA.
         </figcaption>
+        <details className="phase3-technical">
+          <summary>View the technical process diagram</summary>
+          <img src={technicalProcessImg} alt="Original technical diagram of desalination stages, treated-water output and the proposed reject-brine recovery loop" loading="lazy" />
+        </details>
       </figure>
 
       <section className="phase3-row" aria-label="Regional context">

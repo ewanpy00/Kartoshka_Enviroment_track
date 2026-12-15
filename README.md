@@ -458,3 +458,8 @@ This timeline covers the **Simulator + Hardware modes** for the hackathon demo. 
 | **8** | Test with salty water | Integrate dashboard + animation, fix bugs | Record backup video |
 | **9** | Full rehearsal | Full rehearsal (simulator + hardware running together) | Full rehearsal |
 | **10** | Buffer | Buffer | Buffer |
+
+
+## Automatic platform demo
+
+Click **Demo** for an automatic pass through the platform's existing navigation and content, with each visible section highlighted. There are no tip cards or click-through steps. Click **Stop demo** or press Escape to stop. For a regular Playwright browser run, use `npm run demo` while the development server is running. See [the demo guide](docs/DEMO-WALKTHROUGH.md).

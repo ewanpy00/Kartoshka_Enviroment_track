@@ -31,6 +31,8 @@ export default function Sidebar({ view, onChange }) {
               type="button"
               className={`nav-item${active ? ' active' : ''}`}
               aria-current={active ? 'page' : undefined}
+              aria-label={item.label}
+              title={item.label}
               onClick={() => onChange(item.id)}
             >
               <Icon size={18} strokeWidth={2} />

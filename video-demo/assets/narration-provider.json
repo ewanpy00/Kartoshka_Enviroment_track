@@ -1,0 +1,6 @@
+{
+  "provider": "OpenRouter",
+  "model": "google/gemini-2.5-flash-tts",
+  "voice": "Kore",
+  "music": false
+}

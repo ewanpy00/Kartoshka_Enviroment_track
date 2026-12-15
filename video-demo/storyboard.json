@@ -1,0 +1,69 @@
+{
+  "title": "Liwa Farms — Prototype Walkthrough",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "music": false,
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "THE PROTOTYPE",
+      "headline": ["A smarter route", "for farm water."],
+      "description": "Liwa Farms / Hardware walkthrough",
+      "narration": "Meet Liwa Farms: a tabletop prototype exploring a smarter route for farm water.",
+      "source_start": 5.8,
+      "source_end": 9.8,
+      "minimum_duration": 5.6
+    },
+    {
+      "id": "controller",
+      "chapter": "01 / CONTROL",
+      "headline": ["Small board.", "Central role."],
+      "description": "The Arduino Uno coordinates the sequence. A two-channel relay switches the pumps.",
+      "narration": "An Arduino Uno coordinates the sequence. A two-channel relay switches the pumps.",
+      "source_start": 1.3,
+      "source_end": 5.0,
+      "minimum_duration": 6.4
+    },
+    {
+      "id": "pumps",
+      "chapter": "02 / WATER ROUTING",
+      "headline": ["Connected by", "a common flow."],
+      "description": "Pumps, tubing and containers model the physical connections between stages.",
+      "narration": "Small pumps and clear tubing connect the containers, modelling the water-routing stages.",
+      "source_start": 7.0,
+      "source_end": 14.1,
+      "minimum_duration": 6.5
+    },
+    {
+      "id": "lcd",
+      "chapter": "03 / VISIBLE FEEDBACK",
+      "headline": ["Every switch.", "On display."],
+      "description": "The LCD shows the active route and the pauses between pump cycles.",
+      "narration": "On the display, follow each channel switching on, with both pumps pausing between cycles.",
+      "source_start": 15.3,
+      "source_end": 22.7,
+      "minimum_duration": 8.8
+    },
+    {
+      "id": "concept",
+      "chapter": "04 / THE WIDER VISION",
+      "headline": ["One connected", "farm system."],
+      "description": "Full system concept / beyond the pump test shown here",
+      "narration": "The wider concept links palms, Salicornia, brine shrimp and salt recovery, with salinity sensing guiding water routing.",
+      "source_start": 6.0,
+      "source_end": 10.0,
+      "minimum_duration": 8.5
+    },
+    {
+      "id": "outro",
+      "chapter": "LIWA FARMS",
+      "headline": ["Control the flow.", "Close the loop."],
+      "description": "Tabletop prototype / Pump-control demonstration",
+      "narration": "From a tabletop controller, toward a closed-loop farm.",
+      "source_start": 22.7,
+      "source_end": 24.8,
+      "minimum_duration": 4.8
+    }
+  ]
+}
