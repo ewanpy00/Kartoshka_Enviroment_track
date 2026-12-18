@@ -65,14 +65,19 @@ export default function App() {
 
         <LoginDialog open={loginOpen} onClose={() => setLoginOpen(false)} />
 
-        {(view === 'dashboard' || view === 'settings') && (
-          <SimulatorPhase onNavigate={setView} />
+        {/* Not rendered under the film: it runs its own copies, and two 3D scenes would compete. */}
+        {!film && (
+          <>
+            {(view === 'dashboard' || view === 'settings') && (
+              <SimulatorPhase onNavigate={setView} />
+            )}
+            {view === 'hardware' && <HardwarePhase />}
+            {view === 'scale' && <RealFarmPhase />}
+            {view === 'data' && <DataPage />}
+            {view === 'notifications' && <NotificationsPage />}
+            {view === 'settings' && <SettingsPage />}
+          </>
         )}
-        {view === 'hardware' && <HardwarePhase />}
-        {view === 'scale' && <RealFarmPhase />}
-        {view === 'data' && <DataPage />}
-        {view === 'notifications' && <NotificationsPage />}
-        {view === 'settings' && <SettingsPage />}
       </div>
     </div>
   )

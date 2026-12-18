@@ -2,14 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Maximize, Pause, Play, SkipBack, SkipForward, Volume2, VolumeX, X } from 'lucide-react'
 import { DEMO_VIDEO_SRC } from '../demo/config'
 import logo from '../../assets/logo_l.png'
-import wellImg from '../../assets/Al_Dhafra_farm.jpg'
-import palmImg from '../../assets/BARHEE-DATE-PALM-UAE.webp'
-import salicorniaImg from '../../assets/salicornia.png'
-import shrimpImg from '../../assets/brine-shrimp.png'
-import saltImg from '../../assets/salt-trays.png'
-import simShot from '../../assets/film/sim.jpg'
-import dataShot from '../../assets/film/data.jpg'
-import builtShot from '../../assets/film/built.jpg'
+import FarmSimulator from '../visualization/FarmSimulator'
+import HardwarePhase from '../phases/HardwarePhase'
+import DataPage from '../pages/DataPage'
+import { useScenario } from '../core/ScenarioContext'
 import './DemoFilm.css'
 
 /*
@@ -50,7 +46,7 @@ const SCENES = [
     [12.5, 'Ninety-nine percent of the region faces this choice.'],
     [16, 'So what if that brine wasn’t wasted?'],
   ] },
-  { title: 'The loop', seconds: 38, View: Loop, lines: [
+  { title: 'The loop', seconds: 34, View: Loop, lines: [
     [0, 'Here’s the loop. The same water, run a different way.'],
     [4, 'The cleanest goes first — to date palms that need it.'],
     [9, 'What they don’t use? Saltier, but perfect for Salicornia, a crop that thrives in salt.'],
@@ -58,7 +54,6 @@ const SCENES = [
     [21, 'What’s left is almost pure salt. The sun finishes the job, and we harvest it.'],
     [27, 'Nothing damages the soil. Nothing goes to waste.'],
     [31, 'And each stage produces something you can sell.'],
-    [34.5, ''],
   ] },
   { title: 'The numbers', seconds: 20, View: Numbers, lines: [
     [0, 'One farm in the loop: twenty-five thousand dollars a year from brine.'],
@@ -66,12 +61,11 @@ const SCENES = [
     [11.5, 'Scale it to Al Dhafra. What was waste becomes the region’s next crop.'],
     [16.5, 'Do you see why this matters?'],
   ] },
-  { title: 'The proof', seconds: 14, View: Proof, lines: [
+  { title: 'The proof', seconds: 24, View: Proof, lines: [
     [0, 'We built it. We logged it. Every reading, every decision.'],
-    [4.5, 'The simulation shows the loop running.'],
     [7, 'The data proves it works.'],
-    [9.5, 'The rig is real.'],
-    [11.5, 'This isn’t theory. It’s proof.'],
+    [11, 'The rig is real.'],
+    [21, 'This isn’t theory. It’s proof.'],
   ] },
   { title: 'Closing', seconds: 6, View: Closing, lines: [
     [0, 'Brine is not waste. It is a crop we have not harvested yet.'],
@@ -228,8 +222,6 @@ function Stamp({ x, y, text, tone = 'plain', size = 30, anchor = 'middle' }) {
   )
 }
 
-// The recording is edited as slides; the rig footage sits in a 16:9 window on the
-// right (1135×637 at 662,204 of 1920×1080). CSS crops to that window.
 function Clip({ start = 0, playing }) {
   const ref = useRef(null)
   useEffect(() => {
@@ -237,18 +229,25 @@ function Clip({ start = 0, playing }) {
     if (v) playing ? v.play().catch(() => {}) : v.pause()
   }, [playing])
   return (
-    <div className="rig">
-      <video
-        ref={ref}
-        src={DEMO_VIDEO_SRC}
-        muted
-        playsInline
-        preload="auto"
-        onLoadedMetadata={(e) => { e.currentTarget.currentTime = start }}
-      />
-    </div>
+    <video
+      ref={ref}
+      className="film-video"
+      src={DEMO_VIDEO_SRC}
+      muted
+      playsInline
+      preload="auto"
+      onLoadedMetadata={(e) => { e.currentTarget.currentTime = start }}
+    />
   )
 }
+
+/** The real site, framed as a browser window inside the film. */
+const Window = ({ title, children }) => (
+  <div className="film-window fade-in">
+    <div className="film-window-bar"><i /><i /><i /><span>Liwa Farms · {title}</span></div>
+    <div className="film-window-body">{children}</div>
+  </div>
+)
 
 const Flow = ({ d, color, width, className = '' }) => (
   <g className={className}>
@@ -443,59 +442,42 @@ function Impact({ t }) {
   )
 }
 
-/* ---------- Part 3: the loop ---------- */
+/* ---------- Part 3: the loop, on the live simulator ---------- */
 
-const NODES = [
-  { name: 'Well', note: 'salty groundwater', img: wellImg, tint: '#1f5f99', at: 0.4 },
-  { name: 'Date palms', note: 'cleanest water', img: palmImg, tint: '#3f86c4', at: 4 },
-  { name: 'Salicornia', note: 'saltier', img: salicorniaImg, tint: '#7fb3d9', at: 9 },
-  { name: 'Artemia', note: 'saltier still', img: shrimpImg, tint: '#c6deef', at: 15 },
-  { name: 'Salt', note: 'the sun finishes it', img: saltImg, tint: '#f4f1e8', at: 21 },
-]
+// [film second, TOUR_STOPS index]: overview, well, palms, salicornia, shrimp, salt, soil, overview.
+// The camera takes ~3 s to travel, so each move starts just before its line.
+const LOOP_STOPS = [[0, 0], [1, 1], [3, 2], [8, 3], [14, 4], [20, 5], [26, 6], [30.5, 7]]
+// Which FIG.stages figure belongs to each stop.
+const STOP_FIGURE = { 2: 0, 3: 1, 4: 2, 5: 3 }
 
-function Loop({ t, playing }) {
-  const x = (i) => 170 + i * 315
+function LiveFarm({ tourStop }) {
+  const { scenario, pumps, revenue, stageSalinity } = useScenario()
+  return (
+    <FarmSimulator
+      wellSalinity={scenario.wellSalinity}
+      pumpStatus={pumps}
+      sunHours={scenario.sunHours}
+      farmCount={scenario.farmCount}
+      stageSalinity={stageSalinity}
+      response={revenue?.response}
+      revenue={revenue}
+      tourStop={tourStop}
+    />
+  )
+}
+
+function Loop({ t }) {
+  const [since, stop] = [...LOOP_STOPS].reverse().find(([at]) => t >= at)
+  const figure = STOP_FIGURE[stop]
   return (
     <>
-      <svg viewBox="0 0 1600 900" className={`film-svg loop${t >= 31 ? ' is-selling' : ''}`}>
-        <defs>
-          <linearGradient id="salinity" x1="0" x2="1">
-            {NODES.map((n, i) => <stop key={n.name} offset={i / 4} stopColor={n.tint} />)}
-          </linearGradient>
-          <clipPath id="node-clip"><circle r="74" /></clipPath>
-        </defs>
-        <line x1="170" y1="120" x2="1430" y2="120" stroke="url(#salinity)" strokeWidth="6" strokeLinecap="round" />
-        <text x="170" y="95" className="svg-muted">fresher</text>
-        <text x="1430" y="95" className="svg-muted" textAnchor="end">saltier →</text>
-
-        {NODES.slice(1).map((n, i) => t >= n.at - 0.8 && (
-          <Flow key={n.name} d={`M${x(i) + 80} 380 H ${x(i + 1) - 80}`} color={n.tint} width={26} className="draw" />
-        ))}
-        {NODES.map((n, i) => t >= n.at && (
-          <g key={n.name}>
-            <g transform={`translate(${x(i)} 380)`}>
-              <g className="pop">
-                <image href={n.img} x="-74" y="-74" width="148" height="148" preserveAspectRatio="xMidYMid slice" clipPath="url(#node-clip)" />
-                <circle r="78" fill="none" stroke={n.tint} strokeWidth="8" />
-              </g>
-            </g>
-            <text x={x(i)} y="500" className="svg-strong fade-in" textAnchor="middle">{n.name}</text>
-            <text x={x(i)} y="535" className="svg-muted fade-in" textAnchor="middle">{n.note}</text>
-            {i > 0 && t >= n.at + 2 && <Stamp x={x(i)} y={245} text={FIG.stages[i - 1]} tone="good" size={22} />}
-          </g>
-        ))}
-
-        {t >= 27 && (
-          <g className="fade-up">
-            <rect x="120" y="600" width="1360" height="80" rx="16" fill="#5e4329" />
-            <text x="800" y="652" className="svg-strong" textAnchor="middle">✓ Soil stays clean — no salt goes back into the ground</text>
-          </g>
-        )}
-      </svg>
-      {t >= 34 && (
-        <div className="film-clip fade-in">
-          <Clip start={12.3} playing={playing} />
-          <span className="film-chip">Real hardware. Real automation.</span>
+      <Window title="Simulation"><LiveFarm tourStop={stop} /></Window>
+      {figure != null && t >= since + 2.5 && (
+        <span key={stop} className="film-chip film-chip-stage">{FIG.stages[figure]}</span>
+      )}
+      {t >= 31 && (
+        <div className="film-chip-row">
+          {FIG.stages.map((text) => <span key={text} className="film-chip">{text}</span>)}
         </div>
       )}
     </>
@@ -544,26 +526,15 @@ function Numbers({ t }) {
   )
 }
 
-/* ---------- Part 5: the proof ---------- */
-
-const TILES = [
-  { id: 'built', label: 'Built · sensor, controller, pumps', img: builtShot },
-  { id: 'sim', label: 'Simulation · the loop running', img: simShot },
-  { id: 'data', label: 'Data · every reading and decision, logged', img: dataShot },
-  { id: 'rig', label: 'The rig, running' },
-]
+/* ---------- Part 5: the proof, on the live platform ---------- */
 
 function Proof({ t, playing }) {
-  const focus = t >= 11.5 ? null : t >= 9.5 ? 'rig' : t >= 7 ? 'data' : t >= 4.5 ? 'sim' : 'built'
-  const shown = focus ? TILES.filter((tile) => tile.id === focus) : TILES
+  if (t < 7) return <Window title="Hardware"><HardwarePhase mode="diagram" probe /></Window>
+  if (t < 11) return <Window title="Data"><DataPage /></Window>
   return (
-    <div className={`film-proof${focus ? '' : ' is-grid'}`}>
-      {shown.map((tile) => (
-        <figure key={tile.id} className="fade-in">
-          {tile.img ? <img src={tile.img} alt="" /> : <Clip start={20} playing={playing} />}
-          <figcaption>{tile.label}</figcaption>
-        </figure>
-      ))}
+    <div className="film-recording fade-in">
+      <Clip start={10} playing={playing} />
+      <span className="film-chip">Real hardware. Real automation.</span>
     </div>
   )
 }
