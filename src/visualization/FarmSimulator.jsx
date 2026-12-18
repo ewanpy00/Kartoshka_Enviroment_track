@@ -466,15 +466,21 @@ export default function FarmSimulator({
   revenue = null,
   controls = null,
   links = [],
+  // Set by the demo film to drive the camera: a TOUR_STOPS index, or null for no tour.
+  tourStop,
 }) {
   const [viewRevision, setViewRevision] = useState(0)
-  const [tour, setTour] = useState({ active: false, stop: 0 })
+  const [ownTour, setTour] = useState({ active: false, stop: 0 })
+  const driven = tourStop !== undefined
+  const tour = driven ? { active: tourStop != null, stop: tourStop ?? 0 } : ownTour
   const [focusZone, setFocusZone] = useState(null)
   // A stage the user clicked. The tour overrides it while running.
   const [pinnedZone, setPinnedZone] = useState(null)
   // Read outside the Canvas and pass down as props — R3F v8 does not bridge
   // React context across the reconciler boundary.
   const { settings } = useSettings()
+
+  useEffect(() => { if (driven) setFocusZone(null) }, [driven, tourStop])
 
   const stop = TOUR_STOPS[tour.stop]
   const shownIndex = tour.active ? focusZone : pinnedZone
@@ -607,7 +613,7 @@ export default function FarmSimulator({
             onArrive={handleArrive}
             onAdvance={handleAdvance}
             travel={settings.tourTravel}
-            hold={settings.tourHold}
+            hold={driven ? Infinity : settings.tourHold}
             arcHeight={settings.cameraArc}
             drift={settings.idleDrift}
           />

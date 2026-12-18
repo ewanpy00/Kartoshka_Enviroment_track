@@ -25,8 +25,10 @@ const PUMP_LABELS = {
   flushSoil: 'Soil flush'
 }
 
-export default function HardwarePhase() {
-  const [mode, setMode] = useState('diagram')
+// The demo film passes `mode` to pick the view and `probe` to show live readings.
+export default function HardwarePhase({ mode: shownMode, probe: withProbe = false }) {
+  const [ownMode, setMode] = useState('diagram')
+  const mode = shownMode ?? ownMode
   const [reading, setReading] = useState(null)
   const [engine] = useState(() => new ControlEngine())
   const deviceRef = useRef(null)
@@ -37,7 +39,7 @@ export default function HardwarePhase() {
    * the one the Arduino will run: read, decide, command, read back.
    */
   useEffect(() => {
-    const device = createMockDevice({ probe: false })
+    const device = createMockDevice({ probe: withProbe, tds: 5000 })
     deviceRef.current = device
     device.start((line) => {
       const parsed = parseReading(line)
@@ -50,7 +52,7 @@ export default function HardwarePhase() {
       }
     }, 1000)
     return () => device.stop()
-  }, [engine])
+  }, [engine, withProbe])
 
   const connected = reading && !isStale(reading)
   const probe = reading?.probeAttached
