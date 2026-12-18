@@ -17,9 +17,9 @@ try {
     colorScheme: 'light',
   })
   await page.goto(url)
-  await page.getByRole('button', { name: 'Demo', exact: true }).click()
+  await page.getByRole('button', { name: 'Play the demo · 2:00', exact: true }).click()
   await page.waitForSelector('html[data-demo-running="true"]')
-  await page.waitForFunction(() => !document.documentElement.dataset.demoRunning, null, { timeout: 0 })
+  await page.waitForFunction(() => document.documentElement.dataset.demoRunning === 'false', null, { timeout: 0 })
   await page.waitForTimeout(1000)
 } finally {
   await browser.close()

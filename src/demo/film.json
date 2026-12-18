@@ -1,0 +1,176 @@
+[
+  {
+    "id": "waste",
+    "title": "Water & waste",
+    "start": 0,
+    "end": 20,
+    "text": "Desalination gives us fresh water. It also leaves concentrated brine. This example splits one hundred litres into forty litres of fresh water and sixty of brine. Managing that reject matters: poorly managed discharge can put coastal ecosystems at risk.",
+    "cues": [
+      {
+        "start": 0.5,
+        "end": 2.872,
+        "text": "Desalination gives us fresh water."
+      },
+      {
+        "start": 2.872,
+        "end": 5.244,
+        "text": "It also leaves concentrated brine."
+      },
+      {
+        "start": 5.244,
+        "end": 12.833,
+        "text": "This example splits one hundred litres into forty litres of fresh water and sixty of brine."
+      },
+      {
+        "start": 12.833,
+        "end": 19.0,
+        "text": "Managing that reject matters: poorly managed discharge can put coastal ecosystems at risk."
+      }
+    ]
+  },
+  {
+    "id": "farms",
+    "title": "A local challenge",
+    "start": 20,
+    "end": 36,
+    "text": "Inland, saline irrigation can leave farms struggling with salt. Across Abu Dhabi, more than eighty percent of irrigated land is affected to some degree. What could a better-managed water system make possible here in Al Dhafra?",
+    "cues": [
+      {
+        "start": 20.5,
+        "end": 24.125,
+        "text": "Inland, saline irrigation can leave farms struggling with salt."
+      },
+      {
+        "start": 24.125,
+        "end": 30.167,
+        "text": "Across Abu Dhabi, more than eighty percent of irrigated land is affected to some degree."
+      },
+      {
+        "start": 30.167,
+        "end": 35.0,
+        "text": "What could a better-managed water system make possible here in Al Dhafra?"
+      }
+    ]
+  },
+  {
+    "id": "loop",
+    "title": "The proposed loop",
+    "start": 36,
+    "end": 72,
+    "text": "The proposed loop starts with the freshest suitable water for palms. A controlled saline stream supports Salicornia. Managed ponds then grow Artemia, a feed for aquaculture, with a separate algae supply. Evaporation concentrates the remaining water for salt recovery. Sensors guide pumps between stages. Lined containment and managed residues are part of the design. Our bench rig demonstrates the control idea. Field trials must establish the harvests.",
+    "cues": [
+      {
+        "start": 36.5,
+        "end": 42.164,
+        "text": "The proposed loop starts with the freshest suitable water for palms."
+      },
+      {
+        "start": 42.164,
+        "end": 45.254,
+        "text": "A controlled saline stream supports Salicornia."
+      },
+      {
+        "start": 45.254,
+        "end": 52.463,
+        "text": "Managed ponds then grow Artemia, a feed for aquaculture, with a separate algae supply."
+      },
+      {
+        "start": 52.463,
+        "end": 56.582,
+        "text": "Evaporation concentrates the remaining water for salt recovery."
+      },
+      {
+        "start": 56.582,
+        "end": 59.157,
+        "text": "Sensors guide pumps between stages."
+      },
+      {
+        "start": 59.157,
+        "end": 64.306,
+        "text": "Lined containment and managed residues are part of the design."
+      },
+      {
+        "start": 64.306,
+        "end": 67.91,
+        "text": "Our bench rig demonstrates the control idea."
+      },
+      {
+        "start": 67.91,
+        "end": 71.0,
+        "text": "Field trials must establish the harvests."
+      }
+    ]
+  },
+  {
+    "id": "economics",
+    "title": "Economic potential",
+    "start": 72,
+    "end": 94,
+    "text": "Our illustrative model gives about two point three million dirhams in annual gross sales per farm. Fifty farms would mean roughly thirty-one million dollars. At five hundred comparable farms, the potential exceeds two hundred million dollars a year, if yields, buyers and prices hold. Costs still need to be assessed.",
+    "cues": [
+      {
+        "start": 72.5,
+        "end": 79.06,
+        "text": "Our illustrative model gives about two point three million dirhams in annual gross sales per farm."
+      },
+      {
+        "start": 79.06,
+        "end": 82.34,
+        "text": "Fifty farms would mean roughly thirty-one million dollars."
+      },
+      {
+        "start": 82.34,
+        "end": 90.54,
+        "text": "At five hundred comparable farms, the potential exceeds two hundred million dollars a year, if yields, buyers and prices hold."
+      },
+      {
+        "start": 90.54,
+        "end": 93.0,
+        "text": "Costs still need to be assessed."
+      }
+    ]
+  },
+  {
+    "id": "evidence",
+    "title": "Prototype & model",
+    "start": 94,
+    "end": 110,
+    "text": "Here is the bench hardware, and here is the simulation dashboard. It shows modeled salinity, pump decisions and revenue assumptions. The next step is measured farm performance: water balances, harvests, costs and buyer commitments.",
+    "cues": [
+      {
+        "start": 94.5,
+        "end": 99.191,
+        "text": "Here is the bench hardware, and here is the simulation dashboard."
+      },
+      {
+        "start": 99.191,
+        "end": 103.029,
+        "text": "It shows modeled salinity, pump decisions and revenue assumptions."
+      },
+      {
+        "start": 103.029,
+        "end": 109.0,
+        "text": "The next step is measured farm performance: water balances, harvests, costs and buyer commitments."
+      }
+    ]
+  },
+  {
+    "id": "closing",
+    "title": "A new possibility",
+    "start": 110,
+    "end": 120,
+    "text": "Brine can become a resource. Explore the loop, inspect the assumptions, and see what we are building.",
+    "cues": [
+      {
+        "start": 110.5,
+        "end": 113.0,
+        "text": "Brine can become a resource."
+      },
+      {
+        "start": 113.0,
+        "end": 119.0,
+        "text": "Explore the loop, inspect the assumptions, and see what we are building."
+      }
+    ]
+  }
+]
