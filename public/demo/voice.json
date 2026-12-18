@@ -1,0 +1,31 @@
+{
+  "voice": "Kore",
+  "provider": "OpenRouter",
+  "model": "google/gemini-2.5-flash-tts",
+  "clips": {
+    "waste": {
+      "sha256": "d29c4143d8f06f9d7784e15dea4ccf1bfa95485c6741079d48d18d8cf45fbf1c",
+      "seconds": 20
+    },
+    "farms": {
+      "sha256": "4e82dfd268840a08db9a0d0826eca3553d8f4a70698a80001093f04ca10868d5",
+      "seconds": 16
+    },
+    "loop": {
+      "sha256": "e1c3c48c002740a0ea72a7071455798cea203bb9bc1818bf56f0a12dc8566b8b",
+      "seconds": 36
+    },
+    "economics": {
+      "sha256": "9527fc6bd01f04ccbbe5d1fa09a4ffdfaa5780ce4fff2e82f8b9bc69000d5647",
+      "seconds": 22
+    },
+    "evidence": {
+      "sha256": "2383b965cff02cdb8503cc7c5287409d6080e9892e21852b80b492bfc1e023fd",
+      "seconds": 16
+    },
+    "closing": {
+      "sha256": "08d997e5fd05f00975fa1e09bc524b5121b3a5eab1f2412d5f9689a76cb8dfec",
+      "seconds": 10
+    }
+  }
+}
