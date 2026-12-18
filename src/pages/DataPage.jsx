@@ -1,21 +1,58 @@
 import { Activity } from 'lucide-react'
-import SalinityGraph from '../dashboard/SalinityGraph'
-import LogPanel from '../dashboard/LogPanel'
-import MetricsPanel from '../dashboard/MetricsPanel'
 import { useScenario } from '../core/ScenarioContext'
 import './DataPage.css'
 
 const fmt = (n) => Math.round(n).toLocaleString('en-US')
+const ppm = (n) => `${fmt(n)} ppm`
+const why = (line) => (line || '').replace(/^[✓✗]\s*/, '')
 
 /**
- * The numbers behind the simulation, in one place.
- *
- * These panels used to be hidden in a drawer on the dashboard, competing with
- * the 3D view. Here they have room, and they read from the same scenario the
- * simulator is set to, so the two can never disagree.
+ * The same numbers as the simulation, read as the loop itself:
+ * each stage shows the water it receives, whether that water is moving on,
+ * and what it returns. A row of equal cards made this look like a spreadsheet.
  */
 export default function DataPage() {
-  const { scenario, pumps, reasoning, revenue, soilHealth, history } = useScenario()
+  const { scenario, pumps, reasoning, revenue, stageSalinity, saltRemovedKg } = useScenario()
+
+  const stages = [
+    {
+      name: 'Well',
+      water: ppm(stageSalinity.well),
+      detail: 'Water coming in',
+      moving: pumps.wellToPalms,
+      why: why(reasoning[0])
+    },
+    {
+      name: 'Date palms',
+      water: ppm(stageSalinity.palms),
+      detail: `Passes on ${ppm(stageSalinity.salicornia)}`,
+      moving: pumps.palmsToSalicornia,
+      why: why(reasoning[1])
+    },
+    {
+      name: 'Salicornia',
+      water: ppm(stageSalinity.salicornia),
+      detail: `${revenue.salicorniaKg.toFixed(1)} kg · ${fmt(revenue.salicornia)} AED`,
+      moving: pumps.salicorniaToShrimp,
+      why: why(reasoning[2])
+    },
+    {
+      name: 'Brine shrimp',
+      water: ppm(stageSalinity.shrimp),
+      detail: `${revenue.shrimpKg.toFixed(1)} kg · ${fmt(revenue.shrimp)} AED`,
+      moving: pumps.shrimpToSalt,
+      why: why(reasoning[3])
+    },
+    {
+      name: 'Salt pans',
+      water: ppm(stageSalinity.salt),
+      detail: `${revenue.saltKg.toFixed(1)} kg · ${fmt(revenue.salt)} AED`,
+      moving: pumps.shrimpToSalt,
+      hold: 'Waiting',
+      go: 'Crystallising',
+      why: why(reasoning[3])
+    }
+  ]
 
   return (
     <main className="app-main data-page">
@@ -25,27 +62,47 @@ export default function DataPage() {
         </span>
         <h2>The numbers behind the farm</h2>
         <p>
-          Everything here is computed by the same control engine driving the
-          simulation — {fmt(scenario.wellSalinity)} ppm well water,{' '}
+          One day on this loop — {fmt(scenario.wellSalinity)} ppm well water,{' '}
           {scenario.sunHours} sun hours, {scenario.farmCount}{' '}
           {scenario.farmCount === 1 ? 'farm' : 'farms'}. Change the scenario on
           the Simulation page and these move with it.
         </p>
       </header>
 
-      <div className="data-grid">
-        <SalinityGraph history={history} />
-        <LogPanel reasoning={reasoning} pumpStatus={pumps} />
-      </div>
+      <ol className="data-grid data-flow">
+        {stages.map((stage, index) => (
+          <li className="data-stage" key={stage.name}>
+            <span className="data-stage-index" aria-hidden="true">{index + 1}</span>
+            <div className="data-stage-copy">
+              <strong>{stage.name}</strong>
+              <span>{stage.why}</span>
+            </div>
+            <div className="data-stage-figures">
+              <b>{stage.water}</b>
+              <em>{stage.detail}</em>
+              <i className={stage.moving ? 'is-on' : ''}>
+                {stage.moving ? (stage.go || 'Moving on') : (stage.hold || 'Holding')}
+              </i>
+            </div>
+          </li>
+        ))}
+      </ol>
 
-      <MetricsPanel
-        wellSalinity={scenario.wellSalinity}
-        farmCount={scenario.farmCount}
-        sunHours={scenario.sunHours}
-        revenue={revenue}
-        soilHealth={soilHealth}
-        pumpStatus={pumps}
-      />
+      <aside className="metrics-panel data-summary">
+        <h2>What comes back</h2>
+        <p className="data-summary-salt">
+          <b>{fmt(saltRemovedKg)} kg</b>
+          <span>{why(reasoning[4]) || 'salt kept out of the soil today'}</span>
+        </p>
+        <p>
+          <b>{fmt(revenue.total)} AED</b>
+          <span>from salicornia, shrimp and salt today</span>
+        </p>
+        <p>
+          <b>{fmt(revenue.total * 365)} AED</b>
+          <span>if this day repeats for a year</span>
+        </p>
+      </aside>
     </main>
   )
 }

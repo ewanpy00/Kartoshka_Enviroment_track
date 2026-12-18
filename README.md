@@ -18,7 +18,7 @@ The same loop is shown four ways, in the order of the pitch.
 
 **Data.** Every reading is logged — salinity at each stage, what each pump did, and why — so the result can be checked against the numbers.
 
-**Demo**, in the header, plays that path automatically with subtitles. Press Escape to stop. The script is in [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md).
+**Demo** starts when the site opens and plays that path with subtitles. Pause holds it. Stop ends it. When it finishes on its own, you are left on the website. The script is in [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md).
 
 ## Run it locally
 

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Pause, Play, Square } from 'lucide-react'
 import './DemoSubtitles.css'
 
-export default function DemoSubtitles({ onStop }) {
+export default function DemoSubtitles() {
   const [state, setState] = useState(null)
   useEffect(() => {
     const update = ({ detail }) => setState(detail)
@@ -23,7 +23,7 @@ export default function DemoSubtitles({ onStop }) {
         <button type="button" onClick={() => action('previous')} aria-label="Previous line" title="Previous line (←)"><ChevronLeft size={18} /><span>Previous</span></button>
         <button type="button" onClick={() => action('pause')} aria-label={state.paused ? 'Resume demo' : 'Pause demo'} title="Pause or resume (Space)">{state.paused ? <Play size={16} /> : <Pause size={16} />}<span>{state.paused ? 'Resume' : 'Pause'}</span></button>
         <button type="button" onClick={() => action('next')} aria-label="Next line" title="Next line (→)"><span>Next</span><ChevronRight size={18} /></button>
-        <button type="button" onClick={onStop} aria-label="End demo" title="End demo (Esc)"><X size={16} /><span>End</span></button>
+        <button type="button" onClick={() => action('end')} aria-label="Stop demo" title="Stop demo"><Square size={15} /><span>Stop</span></button>
       </div>
     </section>
   )

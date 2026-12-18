@@ -61,9 +61,9 @@ Navigate to Data. Focus the graph and log on line 20, then the impact figures on
 
 ## Closing
 
-Keep Data visible for the closing lines. Restore the starting page and scroll position when finished or stopped.
+Keep Data visible for the closing lines. When the demo finishes, open the Simulation page so the visitor is on the website. Pause holds the demo in place.
 
 | # | Subtitle | Audio file |
 |---|---|---|
 | 22 | Brine is not waste. It is a crop we have not harvested yet. | `assets/vo/22.mp3` |
-| 23 | Liwa Farms. Monitor. Control. Grow — sustainably. | `assets/vo/23.mp3` |
+| 23 | That's the loop. The website is open from here — have a look around. | subtitle only, until a new recording replaces `assets/vo/23.mp3` |
