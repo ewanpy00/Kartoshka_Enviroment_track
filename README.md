@@ -18,7 +18,7 @@ The same loop is shown four ways, in the order of the pitch.
 
 **Data.** Every reading is logged — salinity at each stage, what each pump did, and why — so the result can be checked against the numbers.
 
-**Demo** starts when the site opens and plays that path with subtitles. Pause holds it. Stop ends it. When it finishes on its own, you are left on the website. The script is in [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md).
+**Demo** is a two-minute animated film: the brine problem, its effect on Al Dhafra's farms, the loop, the numbers at scale, the proof, and the closing line. The site opens on a welcome screen with **Play the demo** and **Go to the site**; the header's **Demo** button replays it. Space pauses, ← → change part, M mutes, F goes full screen, Esc returns to the site. The script is in [docs/DEMO_PROMPT_FINAL.md](docs/DEMO_PROMPT_FINAL.md); every on-screen figure sits in one `FIG` block in [src/film/DemoFilm.jsx](src/film/DemoFilm.jsx). Narration plays when recordings are added as `assets/film/part-1.mp3` … `part-6.mp3`; until then the film runs on subtitles.
 
 ## Run it locally
 
