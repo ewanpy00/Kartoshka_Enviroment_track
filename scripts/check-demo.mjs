@@ -11,6 +11,7 @@ try {
   page.on('pageerror', error => errors.push(error.message))
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
   await page.addInitScript(() => {
+    window.__skipDemoAutostart = true
     window.demoChecks = { cues: [], arrivals: [], audio: [] }
     window.addEventListener('demo-tour-arrive', ({ detail }) => window.demoChecks.arrivals.push({ ...detail, at: performance.now() }))
     window.addEventListener('platform-demo-cue', ({ detail }) => {
@@ -38,11 +39,15 @@ try {
   await page.keyboard.press('ArrowRight'); await cue('02')
   await page.keyboard.press('ArrowLeft'); await cue('01')
   await page.keyboard.press('Escape')
+  await page.waitForTimeout(200)
+  assert.equal(await page.locator('#platform-demo-narration').evaluate(a => a.paused), true)
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.demoRunning), 'true')
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent('platform-demo-control', { detail: { action: 'end' } })))
   await page.waitForFunction(() => !document.documentElement.dataset.demoRunning)
   await page.locator('.demo-subtitles').waitFor({ state: 'detached' })
   assert.equal(await navigation.getByRole('button', { name: 'Data', exact: true }).getAttribute('aria-current'), 'page')
   assert.equal(await page.locator('.demo-subtitles, #platform-demo-narration, .demo-highlight').count(), 0)
-  console.log('PASS: audio pause/resume, next, previous, Escape, initial-page restoration and cleanup')
+  console.log('PASS: audio pause/resume, next, previous, Escape pauses, forced end restores the page')
 
   await page.evaluate(() => { window.demoChecks = { cues: [], arrivals: [], audio: [] } })
   await mkdir('artifacts/demo', { recursive: true })
@@ -72,7 +77,7 @@ try {
     await page.keyboard.press('Space')
     await page.keyboard.press('ArrowRight'); await cue('19')
     assert.ok(await page.locator('.hw-video').evaluate(v => v.currentTime) >= before)
-    await page.keyboard.press('Escape')
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent('platform-demo-control', { detail: { action: 'end' } })))
     await page.locator('.demo-subtitles').waitFor({ state: 'detached' })
     assert.deepEqual(errors, [])
     await page.setViewportSize({ width: 390, height: 844 })
@@ -80,7 +85,7 @@ try {
     const box=await page.locator('.demo-subtitles').boundingBox()
     assert.ok(box.x>=0 && box.x+box.width<=390 && box.y+box.height<=844)
     await page.screenshot({ path: 'artifacts/demo/mobile-subtitles.png' })
-    await page.keyboard.press('Escape')
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent('platform-demo-control', { detail: { action: 'end' } })))
     console.log('PASS: final subtitle contrast, rapid cue skipping, camera pause/resume, rig excerpt, video pause/resume, mobile layout')
     await browser.close()
     process.exit(0)
@@ -109,11 +114,11 @@ try {
   await page.waitForFunction(() => !document.documentElement.dataset.demoRunning, null, { timeout: 20000 })
   const result = await page.evaluate(() => window.demoChecks)
   assert.deepEqual(result.cues.map(c => c.id), Array.from({ length: 23 }, (_, i) => String(i+1).padStart(2,'0')))
-  assert.equal(result.audio.length, 23)
+  assert.equal(result.audio.length, 22)
   assert.equal(await page.locator('.demo-error').count(), 0)
-  assert.equal(await navigation.getByRole('button', { name: 'Data', exact: true }).getAttribute('aria-current'), 'page')
+  assert.equal(await navigation.getByRole('button', { name: 'Simulation', exact: true }).getAttribute('aria-current'), 'page')
   assert.deepEqual(errors, [])
-  console.log(`PASS: complete narrated tour, 23 real audio playbacks, no browser errors, ${((Date.now()-start)/1000).toFixed(1)} seconds`)
+  console.log(`PASS: complete narrated tour, 22 recordings plus a spoken closing line, no browser errors, ${((Date.now()-start)/1000).toFixed(1)} seconds`)
 
   await navigation.getByRole('button', { name: 'Hardware', exact: true }).click()
   await page.getByRole('tab', { name: /Recording/ }).click()

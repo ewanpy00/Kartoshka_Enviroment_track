@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { LogIn, LogOut, Play, Square } from 'lucide-react'
+import { LogIn, LogOut, Pause, Play, Square } from 'lucide-react'
 import SimulatorPhase from './phases/SimulatorPhase'
 import RealFarmPhase from './phases/RealFarmPhase'
 import HardwarePhase from './phases/HardwarePhase'
@@ -17,18 +17,9 @@ import './demo/PlatformTheme.css'
 export default function App() {
   const [view, setView] = useState('dashboard')
   const [demoOpen, setDemoOpen] = useState(false)
+  const [demoPaused, setDemoPaused] = useState(false)
   const [demoError, setDemoError] = useState(null)
   const demoAbort = useRef(null)
-  useEffect(() => {
-    const stop = (event) => {
-      if (event.key === 'Escape') demoAbort.current?.abort()
-    }
-    window.addEventListener('keydown', stop)
-    return () => {
-      window.removeEventListener('keydown', stop)
-      demoAbort.current?.abort()
-    }
-  }, [])
   const startDemo = async () => {
     if (demoAbort.current) return
     setDemoError(null)
@@ -43,11 +34,34 @@ export default function App() {
         setDemoError(error.message || 'The demo could not continue.')
       }
     } finally {
-      demoAbort.current = null
-      setDemoOpen(false)
-      document.querySelector('.demo-trigger')?.focus({ preventScroll: true })
+      if (demoAbort.current === controller) {
+        demoAbort.current = null
+        setDemoOpen(false)
+        setDemoPaused(false)
+      }
     }
   }
+  useEffect(() => {
+    const onKey = (event) => {
+      if (event.key !== 'Escape' || !demoAbort.current) return
+      window.dispatchEvent(new CustomEvent('platform-demo-control', { detail: { action: 'pause', paused: true } }))
+    }
+    const onState = ({ detail }) => setDemoPaused(!!detail?.paused)
+    const onControl = ({ detail }) => {
+      if (detail?.action === 'end') demoAbort.current?.abort()
+    }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('platform-demo-state', onState)
+    window.addEventListener('platform-demo-control', onControl)
+    if (!window.__skipDemoAutostart) startDemo()
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('platform-demo-state', onState)
+      window.removeEventListener('platform-demo-control', onControl)
+      demoAbort.current?.abort()
+      demoAbort.current = null
+    }
+  }, [])
   const [loginOpen, setLoginOpen] = useState(false)
   const { user, signOut } = useAuth()
   const pageTitle = NAV.find((item) => item.id === view)?.label ?? 'Dashboard'
@@ -55,7 +69,7 @@ export default function App() {
   return (
     <div className="app">
       <Sidebar view={view} onChange={setView} />
-      <DemoSubtitles onStop={() => demoAbort.current?.abort()} />
+      <DemoSubtitles />
       {demoError && <div className="demo-error" role="alert">{demoError}<button type="button" onClick={() => setDemoError(null)}>Dismiss</button></div>}
       <div className="app-body">
         <header className="app-header">
@@ -68,13 +82,25 @@ export default function App() {
                 type="button"
                 className="header-btn demo-trigger"
                 onClick={() =>
-                  demoOpen ? demoAbort.current?.abort() : startDemo()
+                  demoOpen
+                    ? window.dispatchEvent(new CustomEvent('platform-demo-control', { detail: { action: 'pause' } }))
+                    : startDemo()
                 }
-                aria-pressed={demoOpen}
+                aria-pressed={demoOpen && !demoPaused}
               >
-                {demoOpen ? <Square size={15} /> : <Play size={15} />}
-                <span>{demoOpen ? 'Stop demo' : 'Demo'}</span>
+                {demoOpen && !demoPaused ? <Pause size={15} /> : <Play size={15} />}
+                <span>{demoOpen ? (demoPaused ? 'Resume' : 'Pause') : 'Demo'}</span>
               </button>
+              {demoOpen && (
+                <button
+                  type="button"
+                  className="header-btn"
+                  onClick={() => window.dispatchEvent(new CustomEvent('platform-demo-control', { detail: { action: 'end' } }))}
+                >
+                  <Square size={15} />
+                  <span>Stop</span>
+                </button>
+              )}
               {user ? (
                 <button
                   type="button"

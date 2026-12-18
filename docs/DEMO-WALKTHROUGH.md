@@ -4,11 +4,11 @@ Click **Demo** in the top-right header. The app follows the supplied 23-line pit
 
 The generated English narration is attached as `assets/vo/01.mp3` through `23.mp3`. No music is included. The full script and actions are in [DEMO-SCRIPT.md](DEMO-SCRIPT.md); `src/demo/demoScript.js` is the source of truth.
 
-Use **→** for next, **←** for previous, **Space** to pause/resume, and **Esc** to end. Buttons in the subtitle bar provide the same controls; they fade until hover or keyboard focus. A pause freezes narration, camera travel and recording playback together.
+The demo starts when the site opens. Use **→** for next, **←** for previous, and **Space** or **Esc** to pause. Resume from the header or with Space. A pause freezes narration, camera travel and recording playback together. The demo is not cancelled from those keys.
 
 Simulation lines begin on real camera-arrival events, and the camera holds until the line finishes. Other lines follow the voice clips, with extra viewing time for the rig, data and closing. Normal runtime is about 2 minutes 35 seconds, depending on rendering performance and presenter settings.
 
-The rig recording is muted only during the guided demo to prevent its existing voiceover overlapping the pitch. The guided excerpt starts at 12.3 seconds so the pumps and LCD are shown instead of repeating the film's introduction. Normal Hardware → Recording playback keeps its audio and starts from the beginning. Completion and cancellation stop all demo media, remove the subtitle and highlight, and restore the starting page and scroll position. Scenario values and presenter settings are not changed.
+The rig recording is muted only during the guided demo to prevent its existing voiceover overlapping the pitch. The guided excerpt starts at 12.3 seconds so the pumps and LCD are shown instead of repeating the film's introduction. Normal Hardware → Recording playback keeps its audio and starts from the beginning. When the last line finishes, the demo closes and the Simulation page is left open. Cancelling from a test restores the page you were on. Scenario values and presenter settings are not changed.
 
 ## Run and verify
 

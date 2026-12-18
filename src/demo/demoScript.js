@@ -23,7 +23,7 @@ export const DEMO_CUES = [
   {"id":"20","scene":"Data","view":"data","focus":".data-grid","minSeconds":9,"text":"Every reading is logged — salinity at each stage, what each pump did, and why."},
   {"id":"21","scene":"Data","view":"data","focus":".data-page > .metrics-panel","minSeconds":7,"text":"That is what lets a farmer trust it, and what lets us prove it works."},
   {"id":"22","scene":"Closing","view":"data","focus":".data-page","minSeconds":7,"text":"Brine is not waste. It is a crop we have not harvested yet."},
-  {"id":"23","scene":"Closing","view":"data","focus":".data-page","minSeconds":5,"text":"Liwa Farms. Monitor. Control. Grow — sustainably."}
+  {"id":"23","scene":"Closing","view":"data","focus":".data-page","minSeconds":6,"text":"That's the loop. The website is open from here — have a look around."}
 ]
 
 const files = import.meta.glob('../../assets/vo/*.mp3', {
@@ -34,7 +34,9 @@ const files = import.meta.glob('../../assets/vo/*.mp3', {
 
 export const DEMO_SCRIPT = DEMO_CUES.map((cue) => ({
   ...cue,
-  audio: files[`../../assets/vo/${cue.id}.mp3`],
+  // Cue 23 was reworded. The old clip still says the slogan, so this line is
+  // subtitle-only until a new recording is generated.
+  audio: cue.id === '23' ? undefined : files[`../../assets/vo/${cue.id}.mp3`],
 }))
 
 export const DEMO_TOUR_SPEED = 1.6

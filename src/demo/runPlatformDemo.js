@@ -1,11 +1,13 @@
 import { DEMO_SCRIPT, DEMO_TOUR_SPEED } from './demoScript'
 
 const labels = { scale: 'At Scale', dashboard: 'Simulation', hardware: 'Hardware', data: 'Data' }
+let activeRun = 0
 const stopped = () => new DOMException('Demo stopped', 'AbortError')
 const tourCommand = (detail) => window.dispatchEvent(new CustomEvent('demo-tour-command', { detail }))
 
 /** One shared sequencer for the Demo button and the browser runner. */
 export async function runPlatformDemo({ signal } = {}) {
+  const runId = ++activeRun
   const nav = () => [...document.querySelectorAll('.sidebar-nav button')]
   const initial = nav().find((b) => b.getAttribute('aria-current') === 'page')?.getAttribute('aria-label')
   const initialScroll = { left: window.scrollX, top: window.scrollY }
@@ -96,7 +98,7 @@ export async function runPlatformDemo({ signal } = {}) {
   const control = ({ detail }) => {
     if (detail.action === 'next') move(1)
     if (detail.action === 'previous') move(-1)
-    if (detail.action === 'pause') setPaused(!paused)
+    if (detail.action === 'pause') setPaused(detail.paused ?? !paused)
   }
   const key = (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest?.('input, textarea, select, [contenteditable="true"]')) return
@@ -200,8 +202,6 @@ export async function runPlatformDemo({ signal } = {}) {
     }
   } finally {
     audio.pause(); audio.removeAttribute('src'); audio.load(); audio.remove()
-    stopRecording()
-    tourCommand({ action: 'stop' })
     observer?.disconnect()
     window.removeEventListener('platform-demo-control', control)
     window.removeEventListener('keydown', key)
@@ -209,10 +209,19 @@ export async function runPlatformDemo({ signal } = {}) {
     window.removeEventListener('resize', measure)
     signal?.removeEventListener('abort', abort)
     ring.remove()
+    if (runId !== activeRun) return
+    stopRecording()
+    tourCommand({ action: 'stop' })
     delete document.documentElement.dataset.demoRunning
     delete document.documentElement.dataset.demoCue
-    nav().find((b) => b.getAttribute('aria-label') === initial)?.click()
-    requestAnimationFrame(() => window.scrollTo({ ...initialScroll, behavior: 'instant' }))
+    const finished = index >= DEMO_SCRIPT.length && !signal?.aborted
+    if (finished) {
+      nav().find((b) => b.getAttribute('aria-label') === 'Simulation')?.click()
+      requestAnimationFrame(() => window.scrollTo({ left: 0, top: 0, behavior: 'instant' }))
+    } else {
+      nav().find((b) => b.getAttribute('aria-label') === initial)?.click()
+      requestAnimationFrame(() => window.scrollTo({ ...initialScroll, behavior: 'instant' }))
+    }
     window.dispatchEvent(new CustomEvent('platform-demo-state', { detail: null }))
   }
 }
