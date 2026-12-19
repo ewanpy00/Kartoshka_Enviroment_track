@@ -100,7 +100,7 @@ function Scrub() {
  * procedurally, so we get real reflections with no external HDR file and no
  * network request.
  */
-function ProceduralEnvironment({ intensity = 0.55 }) {
+export function ProceduralEnvironment({ intensity = 0.55 }) {
   const gl = useThree((s) => s.gl)
   const scene = useThree((s) => s.scene)
 
@@ -122,7 +122,7 @@ function ProceduralEnvironment({ intensity = 0.55 }) {
 }
 
 /* ---------------- sun + shadow rig ---------------- */
-function SunRig({ sunHours }) {
+export function SunRig({ sunHours }) {
   const sun = useMemo(() => sunPosition(sunHours), [sunHours])
   const intensity = 0.9 + (sunHours - 4) / 10
 
@@ -339,7 +339,8 @@ function TourRig({
 }
 
 /* ---------------- the site ---------------- */
-function FarmSite({
+export function FarmSite({
+  filmTime,
   wellSalinity,
   pumpStatus,
   focusZone,
@@ -362,7 +363,7 @@ function FarmSite({
     <WellHead />,
     <PalmGrove />,
     <SalicorniaBeds vigour={vigour} />,
-    <ShrimpBasin level={shrimpLevel} density={r.shrimp ?? 0.5} />,
+    <ShrimpBasin filmTime={filmTime} level={shrimpLevel} density={r.shrimp ?? 0.5} />,
     <SaltPans crust={saltCrust} />,
     <SoilPlots health={soilHealth} />,
   ]
@@ -426,7 +427,7 @@ function FarmSite({
             ]}
             active={forced || !!pumpStatus?.[zone.pumpKey]}
             color={zone.color}
-            speed={flowSpeed}
+            filmTime={filmTime} speed={flowSpeed}
           />
         )
       })}
@@ -440,7 +441,7 @@ function FarmSite({
         y={1.35}
         active={!!pumpStatus?.flushSoil}
         color="#38bdf8"
-        speed={flowSpeed}
+        filmTime={filmTime} speed={flowSpeed}
       />
 
       {[0, 2, 4].map((i, n) => (

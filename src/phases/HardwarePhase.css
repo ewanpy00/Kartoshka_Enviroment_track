@@ -119,6 +119,16 @@
   object-fit: contain;
 }
 
+/* Keep the recording separate from the simulated pump readout. */
+.hw-recording {
+  align-self: center;
+  width: min(100%, 1440px, max(560px, calc((100dvh - 266px) * 16 / 9)));
+  max-height: none;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  background: #072b31;
+}
+
 /* ---------- connection diagram ---------- */
 .hw-diagram {
   display: flex;

@@ -1,5 +1,4 @@
 import { Boxes, Cpu, Globe2, LineChart, Settings, Bell } from 'lucide-react'
-import logo from '../../assets/logo_l.png'
 import './Sidebar.css'
 
 export const NAV = [
@@ -16,8 +15,9 @@ export default function Sidebar({ view, onChange }) {
   return (
     <aside className="sidebar">
       <div className="sidebar-brand">
-        <h1 className="brand">
-          <img src={logo} alt="Liwa Farms" className="brand-logo" />
+        <h1 className="brand" aria-label="Halocycle">
+          <img src="/halocycle.svg" alt="" width="40" height="40" />
+          <span>Halocycle</span>
         </h1>
         <p className="tagline">Closed-Loop Salinity Solution</p>
       </div>

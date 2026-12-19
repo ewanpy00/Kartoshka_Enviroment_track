@@ -9,7 +9,7 @@ import Sidebar, { NAV } from './components/Sidebar'
 import { NotificationsPage, SettingsPage } from './pages/SectionPage'
 import DataPage from './pages/DataPage'
 import { useAuth } from './auth/AuthContext'
-import DemoFilm from './film/DemoFilm'
+import DemoFilm, { Welcome } from './film/DemoFilm'
 import './App.css'
 import './demo/PlatformTheme.css'
 
@@ -21,10 +21,14 @@ export default function App() {
   const { user, signOut } = useAuth()
   const pageTitle = NAV.find((item) => item.id === view)?.label ?? 'Dashboard'
 
+  if (film === 'welcome') {
+    return <Welcome onPlay={() => setFilm('play')} onExplore={() => setFilm(null)} />
+  }
+  if (film === 'play') return <DemoFilm onExit={() => setFilm(null)} />
+
   return (
     <div className="app">
       <Sidebar view={view} onChange={setView} />
-      {film && <DemoFilm welcome={film === 'welcome'} onExit={() => setFilm(null)} />}
       <div className="app-body">
         <header className="app-header">
           <div className="header-content">

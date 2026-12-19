@@ -18,8 +18,7 @@ try {
   })
   await page.goto(url)
   await page.getByRole('button', { name: /Play the demo/ }).click()
-  await page.waitForSelector('.film-end', { timeout: 0 })
-  await page.waitForTimeout(3000)
+  await page.getByTitle('Replay').waitFor({ timeout: 0 })
 } finally {
   await browser.close()
 }

@@ -1,8 +1,10 @@
-# Liwa Farms — Closed-Loop Salinity Solution
+# Halocycle — Closed-Loop Salinity Solution
+
+![Halocycle simulation showing the well, date palms, Salicornia beds, shrimp basin, salt pans and soil plots](docs/halocycle-simulation.png)
 
 Desalination keeps about forty percent of the water. The other sixty percent leaves as brine, salty enough that it is cheaper to throw away than to clean. That brine is dumped, and the salt stays in the land and the sea around it.
 
-Liwa Farms takes that unused water and runs it through a longer loop that pays its way back. The freshest water goes to the date palms already on the farm. What they leave behind grows Salicornia. Saltier water raises brine shrimp, sold as fish feed. The sun finishes what is left, and the salt is harvested. None of it goes back into the soil.
+Halocycle takes that unused water and runs it through a longer loop that pays its way back. The freshest water goes to the date palms already on the farm. What they leave behind grows Salicornia. Saltier water raises brine shrimp, sold as fish feed. The sun finishes what is left, and the salt is harvested. None of it goes back into the soil.
 
 Live site: https://kartoshka-enviroment-track.vercel.app
 
@@ -18,7 +20,11 @@ The same loop is shown four ways, in the order of the pitch.
 
 **Data.** Every reading is logged — salinity at each stage, what each pump did, and why — so the result can be checked against the numbers.
 
-**Demo** is a two-minute animated film: the brine problem, its effect on Al Dhafra's farms, the loop, the numbers at scale, the proof, and the closing line. The site opens on a welcome screen with **Play the demo** and **Go to the site**; the header's **Demo** button replays it. Space pauses, ← → change part, M mutes, F goes full screen, Esc returns to the site. The script is in [docs/DEMO_PROMPT_FINAL.md](docs/DEMO_PROMPT_FINAL.md); every on-screen figure sits in one `FIG` block in [src/film/DemoFilm.jsx](src/film/DemoFilm.jsx). Narration plays when recordings are added as `assets/film/part-1.mp3` … `part-6.mp3`; until then the film runs on subtitles.
+The welcome screen offers **Play the demo** and **Explore the platform**. The platform’s **Demo** button also starts the narrated film. Use the timeline to seek anywhere, the header segments to change chapters, or the six simulation steps to jump to a farm stage. Space plays or pauses, the arrow keys seek five seconds, M mutes, F toggles fullscreen and Esc opens the dashboard.
+
+The player uses a single recorded narration track as its clock. The captions live in `src/film/script.json`. To regenerate the audio, run `python3 video-demo/film_voice.py --env /path/to/.env` with an OpenRouter key, then `python3 video-demo/mix_film.py` with FFmpeg installed. The generator reuses local WAV files under `video-demo/assets/film/` by zero-based chapter and line number. Remove changed clips from that cache before regenerating. The MP3 and clock file ship with the site. Playback needs no credentials.
+
+The prototype chapter uses three shots of the pump test timed to the narration. The camera follows the tubing while the controller photos appear in a separate panel. The standalone film ends with a six-second replay of the upper tube. The render scripts require OpenCV, NumPy, Pillow and FFmpeg. After changing its narration, run `python3 video-demo/cut_prototype.py "/path/to/MicrosoftTeams-video (1).mp4"` to align the hardware footage to the five cues in `src/film/clock.json`. Both cuts use the three LCD photographs in `video-demo/assets/targets/`. The 250, 600 and 1,100 ppm settings are for the hardware demonstration only. After mixing, run `python3 video-demo/render_hardware.py "/path/to/MicrosoftTeams-video (1).mp4"` for the standalone recording. The route labels explain the tank sequence and are not a live telemetry feed.
 
 ## Run it locally
 

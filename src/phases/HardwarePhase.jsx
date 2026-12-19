@@ -14,7 +14,7 @@ import './HardwarePhase.css'
 const MODES = [
   { id: 'diagram', label: 'Connection', icon: Activity, hint: 'No device needed' },
   { id: 'camera', label: 'Live rig', icon: Camera, hint: 'Laptop camera' },
-  { id: 'video', label: 'Recording', icon: Video, hint: 'Pre-recorded' }
+  { id: 'video', label: 'Recording', icon: Video, hint: '40 s · Narrated' }
 ]
 
 const PUMP_LABELS = {
@@ -70,7 +70,7 @@ export default function HardwarePhase({ mode: shownMode, probe: withProbe = fals
           <span className="hw-eyebrow">
             <Cpu size={14} strokeWidth={2.5} /> Phase 2 · Hardware
           </span>
-          <h2>The same control logic, on a real board</h2>
+          <h2>{mode === 'video' ? 'Halocycle salinity test' : 'The same control logic, on a real board'}</h2>
         </div>
 
         <div className="hw-modes" role="tablist" aria-label="View">
@@ -94,77 +94,78 @@ export default function HardwarePhase({ mode: shownMode, probe: withProbe = fals
         </div>
       </header>
 
-      <div className="hw-body">
-        <section className="hw-stage">
-          {mode === 'diagram' && <ConnectionDiagram reading={reading} connected={connected} />}
-          {mode === 'camera' && <CameraView />}
-          {mode === 'video' && (
-            DEMO_VIDEO_SRC ? <video className="hw-video" src={DEMO_VIDEO_SRC} controls playsInline preload="metadata" /> :
-            <div className="hw-video-placeholder">
-              <Video size={38} strokeWidth={1.3} />
-              <span>Physical prototype</span>
-              <h3>See the loop in action</h3>
-              <p>Our actual Arduino and pump demonstration will appear here.</p>
-              <span>Recording coming soon</span>
+      {mode === 'video' ? (
+        <video
+          className="hw-video hw-recording"
+          aria-label="Halocycle salinity test with narration and captions"
+          src={DEMO_VIDEO_SRC}
+          controls
+          playsInline
+          preload="metadata"
+        />
+      ) : (
+        <div className="hw-body">
+          <section className="hw-stage">
+            {mode === 'diagram' && <ConnectionDiagram reading={reading} connected={connected} />}
+            {mode === 'camera' && <CameraView />}
+          </section>
+
+          <aside className="hw-readout">
+            <div className={`hw-status is-${status.tone}`}>
+              <i />
+              {status.text}
             </div>
-          )}
-        </section>
 
-        <aside className="hw-readout">
-          <div className={`hw-status is-${status.tone}`}>
-            <i />
-            {status.text}
-          </div>
+            <div className="hw-reading">
+              <span className="hw-reading-label">EC probe</span>
+              {probe ? (
+                <>
+                  <strong>{Math.round(reading.tds).toLocaleString()}</strong>
+                  <em>ppm{reading.temperature != null && ` · ${reading.temperature}°C`}</em>
+                </>
+              ) : (
+                <>
+                  <strong className="is-empty">—</strong>
+                  <em>awaiting sensor</em>
+                </>
+              )}
+            </div>
 
-          <div className="hw-reading">
-            <span className="hw-reading-label">EC probe</span>
-            {probe ? (
-              <>
-                <strong>{Math.round(reading.tds).toLocaleString()}</strong>
-                <em>ppm{reading.temperature != null && ` · ${reading.temperature}°C`}</em>
-              </>
-            ) : (
-              <>
-                <strong className="is-empty">—</strong>
-                <em>awaiting sensor</em>
-              </>
-            )}
-          </div>
+            <div className="hw-pumps">
+              <h3>Relay channels</h3>
+              {PUMP_ORDER.map((key, i) => (
+                <div
+                  key={key}
+                  className={`hw-pump ${reading?.pumps?.[key] ? 'is-on' : ''}`}
+                >
+                  <span className="hw-pump-ch">{i + 1}</span>
+                  <span className="hw-pump-name">{PUMP_LABELS[key]}</span>
+                  <span className="hw-pump-state">
+                    {reading?.pumps?.[key] ? 'ON' : 'off'}
+                  </span>
+                </div>
+              ))}
+            </div>
 
-          <div className="hw-pumps">
-            <h3>Relay channels</h3>
-            {PUMP_ORDER.map((key, i) => (
-              <div
-                key={key}
-                className={`hw-pump ${reading?.pumps?.[key] ? 'is-on' : ''}`}
+            {!probe && (
+              <button
+                type="button"
+                className="hw-simulate"
+                onClick={() => deviceRef.current?.attachProbe(5000)}
               >
-                <span className="hw-pump-ch">{i + 1}</span>
-                <span className="hw-pump-name">{PUMP_LABELS[key]}</span>
-                <span className="hw-pump-state">
-                  {reading?.pumps?.[key] ? 'ON' : 'off'}
-                </span>
-              </div>
-            ))}
-          </div>
+                <Zap size={14} strokeWidth={2.5} />
+                Simulate probe
+              </button>
+            )}
 
-          {!probe && (
-            <button
-              type="button"
-              className="hw-simulate"
-              onClick={() => deviceRef.current?.attachProbe(5000)}
-            >
-              <Zap size={14} strokeWidth={2.5} />
-              Simulate probe
-            </button>
-          )}
-
-          <p className="hw-note">
-            <CircleAlert size={13} strokeWidth={2} />
-            Board is simulated until the TDS probe arrives. It speaks the real
-            wire format, so connecting the Arduino changes the source only.
-          </p>
-        </aside>
-      </div>
+            <p className="hw-note">
+              <CircleAlert size={13} strokeWidth={2} />
+              This panel simulates the board. Open Recording to see the physical
+              probe and pumps in the Halocycle test.
+            </p>
+          </aside>
+        </div>
+      )}
     </main>
   )
 }

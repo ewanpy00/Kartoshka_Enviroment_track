@@ -48,21 +48,13 @@
 }
 
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0;
-  /* The file is a square with a large black margin. Crop to the mark. */
-  width: 142px;
-  height: 48px;
-  overflow: hidden;
-}
-
-.brand-logo {
-  display: block;
-  width: 176px;
-  height: 176px;
-  max-width: none;
-  margin: -64px 0 0 -16px;
-  /* Screen drops the black so the mark sits on the teal bar. */
-  mix-blend-mode: screen;
+  font: 26px Georgia, serif;
+  letter-spacing: -.04em;
+  color: #fff9e9;
 }
 
 .tagline {
@@ -277,17 +269,6 @@
     gap: 12px;
   }
 
-  .brand {
-    width: 124px;
-    height: 42px;
-  }
-
-  .brand-logo {
-    width: 154px;
-    height: 154px;
-    margin: -56px 0 0 -14px;
-  }
-
   .phase-selector {
     width: 190px;
   }
@@ -301,17 +282,6 @@
   .app-header {
     height: 56px;
     padding: 0 12px;
-  }
-
-  .brand {
-    width: 112px;
-    height: 38px;
-  }
-
-  .brand-logo {
-    width: 140px;
-    height: 140px;
-    margin: -51px 0 0 -13px;
   }
 
   .phase-selector {
