@@ -1,201 +1,104 @@
-# Liwa Farms Economic Calculation – $200M+ at Al Dhafra Regional Scale
-## Evidence-Based Revenue Projection
+# Liwa Farms — economic calculation with sources
 
----
+Reviewed 18 December 2026. Currency: AED; annual steady-state production on a hypothetical 10-hectare production footprint. This is a gross sales scenario informed by market and research benchmarks. It is not measured farm revenue, profit, or a validated investment forecast.
 
-## 1. Market Prices (Real Data with Sources)
+**Demo headline: approximately AED 2.3 million per farm per year (about USD 630,000).** The explicit calculation is AED 2,557,900 × 90% sales realization = **AED 2,302,110**, or **USD 626,851** at 3.6725 AED/USD. At 500 comparable farms this gives approximately **USD 313.4 million/year**. The requested “USD 200M+” is therefore a conditional scale scenario; evidence does not establish that buyers will absorb this production at these prices.
 
-### Salicornia (Sea Asparagus)
-| Factor | Value | Source |
-|--------|-------|--------|
-| **Retail price in UAE (imported)** | 120 AED/kg | [Gulf Fruits, Fresh Leaf UAE](https://gulffruits.com/products/sea-asparagus-netherlands-holland) |
-| **Farmgate price (40% of retail)** | ~48 AED/kg | Standard agricultural markup |
-| **Conservative farmgate** | 30–40 AED/kg | — |
-| **Used in calculation** | **35 AED/kg** | — |
+## 1. Evidence register
 
-**Confidence:** HIGH. Imported sea asparagus at 120 AED/kg is documented from UAE retailers.
+Links were checked on the review date. “Verified” means the cited page supports the specific benchmark, not that it validates the whole business case. Research yields, retail prices and farmgate prices describe different things.
 
----
+| ID | Source and observed evidence | Use and limitation |
+| --- | --- | --- |
+| S1 | [Gulf Fruits — Sea Asparagus Netherlands](https://gulffruits.com/products/sea-asparagus-netherlands-holland): AED 120 for approximately 900 g–1 kg, imported by air, pre-order. | Verified retail listing: approximately AED 120–133/kg. The model's AED 35/kg is a proposed farmgate price, about 26–29% of this retail benchmark. There is no verified standard retail-to-farmgate conversion or local buyer quote. |
+| S2 | [IndexBox — world salt market, 2024 data](https://www.indexbox.io/blog/salt-world-market-overview-2024-8/): average global export price USD 64/t; import price USD 80/t. | Verified broad commodity benchmarks, about AED 235/t and AED 294/t. Model price AED 500/t requires a premium; this page does not support the previous claim of a USD 107/t Middle East price or establish food-grade qualification. |
+| S3 | [FAO, Manual on Artemia production and use, Technical Paper 702, 2024](https://users.ugent.be/~psorgelo/A4BreportClosingMayJune2024/FAO%20Artemia%20Manual%202024.pdf), §2.2.2.7–2.2.3.1, PDF page 75. | Verified distinction between cyst and biomass production, and need for reservoir/green-water/culture areas. The manual describes biomass harvesting of 30 kg/ha every three days under cited study conditions. It does not verify the model's UAE selling price of AED 15/kg or its annual output. |
+| S4 | [ICBA — Salicornia yield results, 10 May 2018](https://www.biosaline.org/news/2018-05-10-6466): fresh vegetable shoots harvested twice in a growing season reached 23.7 t/ha with aquaculture effluent. | Verified UAE research benchmark. Model assumes 20 t/ha/year with one comparable growing season. Do not multiply 23.7 by two again. Transfer to farm RO reject requires nutrient management and field trials; research output is not guaranteed saleable output. |
+| S5 | [Statista — UAE average yield of palm dates](https://www.statista.com/statistics/825997/uae-average-yield-of-palm-dates/). Prior project draft attributed 6.62 t/ha in 2022 to this page. | Page could not be accessed during this review; the value remains an unverified working assumption. Statista is a yield reference, not evidence for AED 45/kg date pricing. Obtain the underlying data before presenting the yield as confirmed. |
+| S6 | [CBUAE — exchange rates](https://centralbank.ae/en/forex-eibor/exchange-rates/): USD = AED 3.6725. | Verified conversion benchmark. Calculations use USD = AED ÷ 3.6725; rounded display values are not fed back into calculations. |
+| S7 | [EAD — Soil Salinity Management Plan](https://ead.gov.ae/-/media/Project/EAD/EAD/Documents/Resources/Soil-Salinity-Management-Plan.pdf): more than 80% of irrigated land in Abu Dhabi Emirate is negatively affected by salinity to varying degrees. | Supports the regional problem, not a count of eligible farms, an Al Dhafra-only percentage, or a claim that 99% of farms cannot grow crops. |
+| S8 | [Fanack Water — managed aquifer recharge](https://water.fanack.com/managed-aquifer-recharge-mena/), cited by the earlier project draft for about 8,000 farms. | The 8,000 figure was not confirmed in the retrieved page. Neither a current active-farm census nor a 2,000-farm eligible market is established here. Treat regional counts below as planning assumptions. |
 
-### Artemia (Brine Shrimp) for Aquaculture Feed
-| Factor | Value | Source |
-|--------|-------|--------|
-| **Wholesale cysts** | $17–23.55/unit | [Aquaculture market search](https://www.accio.com/plp/artimia) |
-| **Live adult aquaculture price** | $0.30–0.60/gram | [FAO Artemia Manual](https://users.ugent.be/~psorgelo/A4BreportClosingMayJune2024/FAO%20Artemia%20Manual%202024.pdf) |
-| **Estimated farmgate (live/cysts)** | 12–18 AED/kg | Conservative estimate |
-| **Used in calculation** | **15 AED/kg** | — |
+ICBA and FAO support biological context; they are not pricing sources. Gulf Fruits and IndexBox provide price comparisons, with the market-level limitations above. No verified farmgate price evidence was found for dates or Artemia in this review.
 
-**Confidence:** MEDIUM. Artemia pricing is wholesale-dependent; using aquaculture feed baseline.
+## 2. Moderate per-farm calculation
 
----
+Assume mature palms and established operations for a full production year. The 10 hectares are allocated as follows; additional access, buildings and buffer land would increase the required site area. This allocation is conceptual and has not been sized from a water balance.
 
-### Salt (Food-Grade, Sea Salt)
-| Factor | Value | Source |
-|--------|-------|--------|
-| **Global export average** | $64–107/ton | [IndexBox Global Salt Market 2024](https://www.indexbox.io/blog/salt-world-market-overview-2024-8/) |
-| **Middle East export price** | $107/ton | [Same source](https://www.indexbox.io/blog/salt-world-market-overview-2024-8/) |
-| **Food-grade premium** | €150–350/ton (~550–1,280 AED/ton) | [Gaucho Provisions salt pricing analysis](https://gauchoprovisions.shop/journal/how-salt-is-priced) |
-| **Used in calculation (conservative bulk)** | **500 AED/ton = 0.50 AED/kg** | — |
+| Product | Production allocation | Assumed annual yield | Quantity | Assumed selling price | Gross value before realization adjustment |
+| --- | --- | --- | --- | --- | --- |
+| Dates | 1 ha mature palms | 6.62 t/ha (S5, unverified) | 6,620 kg | 45 AED/kg | 297,900 AED |
+| Fresh edible Salicornia shoots | 3 ha | 20 t/ha (informed by S4) | 60,000 kg | 35 AED/kg (informed by S1) | 2,100,000 AED |
+| Fresh Artemia biomass | 2 ha total culture/support allocation | 2 t per allocated ha; unvalidated annual assumption | 4,000 kg | 15 AED/kg; buyer quote needed | 60,000 AED |
+| Saleable solar salt | 4 ha concentration/crystallization allocation | 50 t per allocated ha; unvalidated | 200,000 kg | 0.50 AED/kg (500 AED/t) | 100,000 AED |
+| **Total** | **10 ha** | | | | **2,557,900 AED** |
 
-**Confidence:** HIGH. Global salt market is well-documented.
+Artemia output here is **fresh biomass**, not dry cysts. The earlier draft mixed these products. Reserve part of its two hectares for feed-water/algae support and validate the resulting culture area and harvest schedule; the assumed four tonnes is a production target, not a result derived from the FAO manual.
 
----
+```text
+Gross product value = sum(area × annual yield × 1,000 kg/t × price/kg)
+                    = 297,900 + 2,100,000 + 60,000 + 100,000
+                    = 2,557,900 AED/year
+Sales realization   = 90% (assumption for grading, spoilage and unsold output)
+Modeled gross sales = 2,557,900 × 0.90 = 2,302,110 AED/year
+USD equivalent     = 2,302,110 ÷ 3.6725 = 626,850.92 USD/year
+Demo display        = ~AED 2.3M/year (~USD 630K/year)
+```
 
-### Date Palms (Liwa Varieties)
-| Factor | Value | Source |
-|--------|-------|--------|
-| **UAE average yield** | 6.62 tonnes/hectare (2022) | [Statista UAE date palm yield](https://www.statista.com/statistics/825997/uae-average-yield-of-palm-dates/) |
-| **Example farm revenue** | 100 AED/kg = 362,000 AED/year | [Date Palm Farming Profit analysis](https://croplibrary.com/date-palm-farming-profit-per-acre/) |
-| **Conservative farmgate** | 40–50 AED/kg | Standard markup from retail |
-| **Used in calculation** | **45 AED/kg** | — |
+The 10% reduction is an explicit assumption, not an operating-cost allowance or a measured loss rate. Do not describe the result as net revenue, profit or incremental income “from brine”: it includes existing date production, whose baseline must be subtracted to calculate incremental benefit.
 
-**Confidence:** MEDIUM-HIGH. UAE yield data is government-sourced; pricing is farmgate conservative.
+## 3. Conservative, moderate and ambitious scenarios
 
----
+These are sensitivities, not probability estimates. “Conservative” means lower assumptions relative to this model; even that case needs agronomic and commercial validation. All cases use the same area allocation and one mature production year.
 
-### Salicornia Production Yields (ICBA Proven)
-| Factor | Value | Source |
-|--------|-------|--------|
-| **Fresh biomass yield** | 23.7 t/ha (using aquaculture effluent) | [ICBA achievement report](https://www.biosaline.org/news/2018-05-10-6466) |
-| **Seed yield** | 3.0–3.25 t/ha | [ICBA and research studies](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9572425/) |
-| **Fresh shoot (twice per season)** | Up to 60 t/ha/year (theoretical max) | [ICBA research](https://www.biosaline.org/sites/default/files/Annualreportpdf/icba_annual_report_english_final_web_en.pdf) |
-| **Conservative estimate** | 20 t/ha/year | — |
+| Input | Conservative | Moderate (demo) | Ambitious |
+| --- | ---: | ---: | ---: |
+| Dates: annual t/ha × AED/kg | 6.62 × 20 | 6.62 × 45 | 6.62 × 45 |
+| Salicornia: annual t/ha × AED/kg | 12 × 15 | 20 × 35 | 23.7 × 40 |
+| Artemia biomass: annual total t × AED/kg | 2 × 10 | 4 × 15 | 4 × 18 |
+| Salt: annual total t × AED/kg | 120 × 0.235 | 200 × 0.50 | 200 × 0.50 |
+| Sales realization | 80% | 90% | 95% |
+| Gross value before adjustment, AED | 720,600 | 2,557,900 | 3,313,900 |
+| **Annual gross sales per farm, AED** | **576,480** | **2,302,110** | **3,148,205** |
+| **Annual gross sales per farm, USD** | **156,972** | **626,851** | **857,238** |
+| Illustrative adopting farms | 200 | 500 | 1,000 |
+| **Annual aggregate gross sales, USD** | **31.4M** | **313.4M** | **857.2M** |
 
-**Confidence:** HIGH. ICBA (International Center for Biosaline Agriculture) is based in Abu Dhabi and has 20+ years of research on this in the UAE.
+Conservative assumes weaker prices, lower harvests and more unsold output, using a rounded global export-price comparison for salt. Moderate assumes a premium vegetable sales channel and a yield below the ICBA research benchmark. Ambitious assumes transfer of that benchmark to commercial land and stronger sales realization. Its date and salt prices do not rise further. These assumptions are not evidence of demand at regional scale.
 
----
+## 4. Regional scaling and the USD 200M+ statement
 
-## 2. Per-Farm Revenue Calculation
+Use **2,000 eligible farms as a hypothetical planning pool**, pending a census and screening for water, land and logistics. Do not derive this pool by subtracting 6,000 abandoned farms from 8,000: those figures have not been reconciled for date, geography or definition.
 
-### Assumptions
-- **Farm size:** 10 hectares (typical small-to-medium Al Dhafra farm)
-- **Water allocation:**
-  - Stage 1 (Date Palms): 1 hectare (freshest water)
-  - Stage 2 (Salicornia): 3 hectares
-  - Stage 3 (Artemia support): 2 hectares (algae pond)
-  - Stage 4 (Salt evaporation): 4 hectares
+| Adoption of assumed 2,000-farm pool | Farms | Moderate annual gross sales, AED | USD |
+| --- | ---: | ---: | ---: |
+| 2.5% (demonstration cluster) | 50 | 115,105,500 | 31.3M |
+| 16% (first whole-farm count above USD 200M) | 320 | 736,675,200 | 200.6M |
+| 20% | 400 | 920,844,000 | 250.7M |
+| 25% | 500 | 1,151,055,000 | 313.4M |
 
-### Annual Revenue Breakdown
+**500 farms is 25% of a 2,000-farm pool.** It would be 20% of 2,500 farms, or 6.25% of 8,000 farms. Thus “20–25% adoption” means 400–500 farms under this specific 2,000-farm assumption; it cannot be presented as a verified share of all Al Dhafra farms.
 
-**Stage 1 – Date Palms (1 hectare)**
-- Yield: 1 ha × 6.62 t/ha = 6.62 tonnes/year
-- Price: 45 AED/kg
-- **Revenue: 6,620 kg × 45 AED = 297,900 AED/year**
+At 500 farms, the model assumes 5,000 production hectares, 30,000 tonnes of Salicornia before the sales adjustment, and 27,000 tonnes sold annually. Neither the retail listing nor the research yield establishes demand for that volume. Multiplication assumes unchanged prices, equal production capacity and synchronized steady-state operations. No adoption schedule, cluster efficiency bonus or market-growth multiplier is included.
 
-**Stage 2 – Salicornia (3 hectares)**
-- Yield: 3 ha × 20 t/ha (conservative) = 60 tonnes/year
-- Price: 35 AED/kg
-- **Revenue: 60,000 kg × 35 AED = 2,100,000 AED/year**
+Suggested demo copy:
 
-**Stage 3 – Artemia Support (Algae + Shrimp, 2 hectares)**
-- Artemia cysts produced: 2 ha × 2 t/ha = 4 tonnes/year
-- Price: 15 AED/kg
-- **Revenue: 4,000 kg × 15 AED = 60,000 AED/year**
+> “Our illustrative model gives about 2.3 million dirhams in annual gross sales per farm. At five hundred comparable farms, that could exceed two hundred million dollars a year, if yields, buyers and prices hold.”
 
-**Stage 4 – Solar Salt (4 hectares)**
-- Yield: 4 ha × 50 t/ha/year (evaporation ponds) = 200 tonnes/year
-- Price: 0.50 AED/kg (500 AED/ton)
-- **Revenue: 200,000 kg × 0.50 AED = 100,000 AED/year**
+Keep “Illustrative gross sales • costs excluded • 500 farms” visible beside the number. Show the exact moderate result (~USD 313M) in the calculation detail. Do not label the figure proven, guaranteed, GDP contribution or profit.
 
-### **Total Per-Farm Annual Revenue: 2,557,900 AED ≈ USD 697,000**
+## 5. Sensitivity and evidence needed
 
-**More conservative estimate (20% lower for inefficiencies):** ~**2.05M AED ≈ USD 560,000/farm/year**
+Salicornia supplies about 82% of the moderate gross product value. With every other moderate assumption unchanged, a 1 AED/kg change in its price changes realized annual sales by 54,000 AED per farm. At 15 AED/kg instead of 35, annual sales fall to 1,222,110 AED per farm, or about USD 166.4M across 500 farms. Losing its sales channel removes most of the projected revenue.
 
-**Simple average:** ~**2.3M AED ≈ USD 630,000/farm/year**
+To turn the scenario into an operating forecast, collect:
 
----
+1. Buyer offers specifying grade, price, annual volume and rejection terms for each product, especially fresh Salicornia; confirm handling and cold-chain requirements.
+2. At least a full production season of saleable yield, water chemistry, nutrient inputs and downtime on the proposed layout; separately measure fresh biomass and cysts.
+3. A water and salt mass balance covering RO recovery, irrigation uptake, captured drainage, evaporation, algae support, salt recovery and residual bittern. Ten hectares and 200 tonnes of salt do not establish regional brine treatment capacity.
+4. Capital and operating budgets for RO, lined containment, pumps, sensors, power, water, labour, feed/nutrients, packaging, transport, land, maintenance and residual disposal. Include ramp-up and palm maturity, financing and baseline farm income before calculating profit, payback or incremental value.
+5. A dated eligible-farm census and buyer demand study before assigning an adoption percentage or delivery timeline.
 
-## 3. Scaling to Al Dhafra Region
+No revenue is added for seed oil, carbon credits, subsidies or avoided disposal. Such additions need separate evidence and must avoid double counting the same harvest. No environmental reduction percentage is inferred from sales.
 
-### Regional Context
-- **8,000 farms** along the Mirfa–Liwa route in Al Dhafra
-  - [Source: Fanack Water](https://water.fanack.com/managed-aquifer-recharge-mena/)
-  - **6,000 farms abandoned** due to salinity
-  - **~2,000 farms currently active** (many salt-limited)
-
-### Adoption Scenarios
-
-**Scenario A: Conservative (10% of 2,000 active farms adopt)**
-- 200 farms × 2.3M AED/farm = **460M AED ≈ USD 125M/year**
-
-**Scenario B: Moderate (25% of 2,000 active farms + reactivation)**
-- 500 farms × 2.3M AED/farm = **1.15B AED ≈ USD 313M/year**
-
-**Scenario C: Optimistic (50% of active + 20% of abandoned reactivated)**
-- (1,000 active + 1,200 reactivated) × 2.3M AED = **5.06B AED ≈ USD 1.38B/year**
-
-**Scenario D: Regional transformation (75% adoption, includes cluster efficiency)**
-- 1,500 farms × 2.3M AED × 1.1 (cluster efficiency) = **3.8B AED ≈ USD 1.03B/year**
-
----
-
-## 4. The $200M+ Figure: Where It Lands
-
-**$200M+ per year is realistic at approximately 20–25% regional adoption**, which represents:
-- Reactivation of ~300–500 abandoned farms
-- Adoption by existing farms in select clusters
-- Shared infrastructure reducing per-farm costs
-
-This is **ambitious but achievable** with:
-1. Government support (salt is a strategic resource)
-2. 2–3 year implementation timeline
-3. Proof-of-concept on 5–10 farms first
-
----
-
-## 5. Sources Summary
-
-### Price Data
-- [Gulf Fruits – Sea Asparagus pricing](https://gulffruits.com/products/sea-asparagus-netherlands-holland)
-- [Fresh Leaf UAE – Salicornia retail](https://freshleafuae.com/sea-asparagus-netherlands-per-kg/)
-- [IndexBox – Global Salt Market 2024](https://www.indexbox.io/blog/salt-world-market-overview-2024-8/)
-- [Gaucho Provisions – Salt pricing by use](https://gauchoprovisions.shop/journal/how-salt-is-priced)
-- [FAO Artemia Manual 2024](https://users.ugent.be/~psorgelo/A4BreportClosingMayJune2024/FAO%20Artemia%20Manual%202024.pdf)
-
-### Production Data
-- [ICBA Salicornia Breakthrough](https://www.biosaline.org/news/2018-05-10-6466)
-- [ICBA Annual Report 2018](https://www.biosaline.org/sites/default/files/Annualreportpdf/annual_report_2018_english_web_final.pdf)
-- [ICBA Annual Report 2017](https://www.biosaline.org/sites/default/files/Annualreportpdf/icba_annual_report_english_final_web_en.pdf)
-- [Research: Salicornia germplasm evaluation (Egypt & UAE)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9572425/)
-- [Statista – UAE date palm yield 2022](https://www.statista.com/statistics/825997/uae-average-yield-of-palm-dates/)
-
-### Regional Data
-- [Fanack Water – Al Dhafra farms & irrigation](https://water.fanack.com/managed-aquifer-recharge-mena/)
-- [Project documentation – MODEL-DATA.md & AL-DHAFRA.md](../docs/)
-
----
-
-## 6. What We're NOT Including (Could Increase Revenue)
-
-- **Oil from Salicornia seeds:** Up to 38% oil content (animal feed or biofuel value)
-- **Byproducts:** Protein meal from Artemia processing
-- **Premium markets:** Organic certification, specialty food-grade salt
-- **Water savings value:** Desalination savings, environmental credit (carbon offset)
-- **Government incentives:** Agricultural subsidies, environmental grants
-
-**If these are added, the per-farm revenue could increase 30–50%, pushing the regional figure to $260M–300M+ even at 20% adoption.**
-
----
-
-## Recommendation for the Demo
-
-**Use:** **"$200–300 million per year at scale in Al Dhafra"** with the note that this represents:
-- 25% regional adoption
-- Conservative crop pricing
-- Based on ICBA research (proven, local)
-- Excludes byproduct value
-
-This is **credible, evidence-based, and achievable** without being wildly optimistic.
-
----
-
-## Alternative Demo Phrasing (Less Technical)
-
-If you want to avoid the exact number in the demo and instead show the **impact narrative:**
-
-> "One farm in the loop: $200,000–600,000 per year from brine.
-> Scale it to a cluster of 50 farms sharing infrastructure: $10–30 million per year.
-> Scale it across Al Dhafra's 8,000 farms: What was waste becomes a $200+ million regional crop."
-
-This frames it as **potential** rather than a fixed claim.
-
+Companion specification: [two-minute demo film](DEMO_PROMPT_FINAL.md). [MODEL-DATA.md](MODEL-DATA.md) and [AL-DHAFRA.md](AL-DHAFRA.md) retain older project assumptions; they are background, not independent verification of this model. The current simulator uses its own daily yield formulas, so its displayed revenue must not be presented as this annual scenario without an explicit implementation update.

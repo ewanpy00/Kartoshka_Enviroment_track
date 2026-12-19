@@ -6,6 +6,10 @@ Liwa Farms takes that unused water and runs it through a longer loop that pays i
 
 Live site: https://kartoshka-enviroment-track.vercel.app
 
+## Partnership
+
+Halocycle and [Tech Maze](<docs/partnership/Halocycle_and_Techmaze(MoU).pdf>) are working together on a machine that takes high-salinity reject water and grades the salt for farming, aquaculture, feed, and industrial use. Halocycle brings the process and the grading logic. Tech Maze designs, builds, and installs the prototype. The memorandum runs from 16 December 2026 to 16 December 2027. No money changes hands under it; each side covers its own costs.
+
 ## What the site shows
 
 The same loop is shown four ways, in the order of the pitch.
@@ -18,7 +22,7 @@ The same loop is shown four ways, in the order of the pitch.
 
 **Data.** Every reading is logged — salinity at each stage, what each pump did, and why — so the result can be checked against the numbers.
 
-**Demo** starts when the site opens and plays that path with subtitles. Pause holds it. Stop ends it. When it finishes on its own, you are left on the website. The script is in [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md).
+**Demo.** A six-scene, two-minute interactive film opens with a welcome screen. Press Play for Kore narration, synchronized captions, the proposed loop, recorded bench hardware and an illustrative economic model. Pause, jump chapters, mute, toggle captions or inspect Sources & calculation. The ending holds until you enter the site or replay. The header's Demo button reopens it. The specification is in [docs/DEMO_PROMPT_FINAL.md](docs/DEMO_PROMPT_FINAL.md).
 
 ## Run it locally
 
@@ -42,3 +46,17 @@ npm run demo     # play the guided demo in a browser
 ## Where the numbers come from
 
 Stage salinities, yields, and prices are documented in [docs/MODEL-DATA.md](docs/MODEL-DATA.md). The bench build, including which wires go where, is in [docs/HARDWARE-BUILD.md](docs/HARDWARE-BUILD.md).
+
+## Interactive film development
+
+`src/demo/film.json` is the 120-second timeline and caption source. `DemoFilm.jsx` drives audio, visuals and captions from one clock; `FilmScenes.jsx` uses the existing control engine for its labeled simulation view. The full economic source register is downloadable inside the player.
+
+Kore narration and the silent prototype excerpt ship in `public/demo/`. Voice provenance and script hashes are in `public/demo/voice.json`. To regenerate narration with an OpenRouter credential (sent only as an authentication header):
+
+```bash
+python3 scripts/generate-film-voice.py --env /path/to/.env
+```
+
+This uses paid OpenRouter speech generation and requires Python 3, ffmpeg and ffprobe. Unchanged verified clips are reused. The prototype excerpt comes from seconds 3–15 of `video-demo/assets/prototype-landscape.mp4`.
+
+With the development server running, `node scripts/test-film.mjs` checks playback, chapter boundaries, pause, replay, focus, mobile layout and audio fallback using installed Chrome. Review screenshots are written to `/tmp/liwa-film-review/`. `npm run demo` plays the film end to end.
