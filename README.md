@@ -1,10 +1,10 @@
-# Hello Cycle — Closed-Loop Salinity Solution
+# Halocycle — Closed-Loop Salinity Solution
 
-![Hello Cycle simulation showing the well, date palms, Salicornia beds, shrimp basin, salt pans and soil plots](docs/halocycle-simulation.png)
+![Halocycle simulation showing the well, date palms, Salicornia beds, shrimp basin, salt pans and soil plots](docs/halocycle-simulation.png)
 
 Desalination keeps about forty percent of the water. The other sixty percent leaves as brine, salty enough that it is cheaper to throw away than to clean. That brine is dumped, and the salt stays in the land and the sea around it.
 
-Hello Cycle takes that unused water and runs it through a longer loop that pays its way back. The freshest water goes to the date palms already on the farm. What they leave behind grows Salicornia. Saltier water raises brine shrimp, sold as fish feed. The sun finishes what is left, and the salt is harvested. None of it goes back into the soil.
+Halocycle takes that unused water and runs it through a longer loop that pays its way back. The freshest water goes to the date palms already on the farm. What they leave behind grows Salicornia. Saltier water raises brine shrimp, sold as fish feed. The sun finishes what is left, and the salt is harvested. None of it goes back into the soil.
 
 Deployed site: [https://kartoshka-enviroment-track.vercel.app](https://kartoshka-enviroment-track.vercel.app)
 
@@ -12,7 +12,7 @@ Judges: open the deployed site, then read [JUDGES.md](JUDGES.md). That file is t
 
 ## Partnership
 
-Hello Cycle and [Tech Maze](<docs/partnership/Halocycle_and_Techmaze(MoU).pdf>) are working together on a machine that takes high-salinity reject water and grades the salt for farming, aquaculture, feed, and industrial use. Hello Cycle brings the process and the grading logic. Tech Maze designs, builds, and installs the prototype. The memorandum runs from 16 December 2026 to 16 December 2027. No money changes hands under it; each side covers its own costs.
+Halocycle and [Tech Maze](<docs/partnership/Halocycle_and_Techmaze(MoU).pdf>) are working together on a machine that takes high-salinity reject water and grades the salt for farming, aquaculture, feed, and industrial use. Halocycle brings the process and the grading logic. Tech Maze designs, builds, and installs the prototype. The memorandum runs from 16 December 2026 to 16 December 2027. No money changes hands under it; each side covers its own costs.
 
 ## What the site shows
 
