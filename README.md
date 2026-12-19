@@ -2,9 +2,11 @@
 
 Desalination keeps about forty percent of the water. The other sixty percent leaves as brine, salty enough that it is cheaper to throw away than to clean. That brine is dumped, and the salt stays in the land and the sea around it.
 
-Liwa Farms takes that unused water and runs it through a longer loop that pays its way back. The freshest water goes to the date palms already on the farm. What they leave behind grows Salicornia. Saltier water raises brine shrimp, sold as fish feed. The sun finishes what is left, and the salt is harvested. None of it goes back into the soil.
+Desalination already works, and farms already use it. What is unfinished is the salty water left over: it is thrown away, and the salt stays in the land. Liwa Farms closes that gap. The leftover water goes to the date palms already on the farm, then to Salicornia, brine shrimp, and salt. The salt leaves as something that can be sold.
 
 Live site: https://kartoshka-enviroment-track.vercel.app
+
+Judges: start with [JUDGES.md](JUDGES.md). It is a five-minute path through the live site, the Al Dhafra figures, the bench rig, and the sources.
 
 ## Partnership
 
@@ -47,16 +49,18 @@ npm run demo     # play the guided demo in a browser
 
 Stage salinities, yields, and prices are documented in [docs/MODEL-DATA.md](docs/MODEL-DATA.md). The bench build, including which wires go where, is in [docs/HARDWARE-BUILD.md](docs/HARDWARE-BUILD.md).
 
-## Interactive film development
+## How the work is organised
 
-`src/demo/film.json` is the 120-second timeline and caption source. `DemoFilm.jsx` drives audio, visuals and captions from one clock; `FilmScenes.jsx` uses the existing control engine for its labeled simulation view. The full economic source register is downloadable inside the player.
+The decision logic is written once. The pages, the film, and the bench sketches only use it. Numbers and sources stay in documents, not buried in the pitch.
 
-Kore narration and the silent prototype excerpt ship in `public/demo/`. Voice provenance and script hashes are in `public/demo/voice.json`. To regenerate narration with an OpenRouter credential (sent only as an authentication header):
-
-```bash
-python3 scripts/generate-film-voice.py --env /path/to/.env
 ```
-
-This uses paid OpenRouter speech generation and requires Python 3, ffmpeg and ffprobe. Unchanged verified clips are reused. The prototype excerpt comes from seconds 3–15 of `video-demo/assets/prototype-landscape.mp4`.
-
-With the development server running, `node scripts/test-film.mjs` checks playback, chapter boundaries, pause, replay, focus, mobile layout and audio fallback using installed Chrome. Review screenshots are written to `/tmp/liwa-film-review/`. `npm run demo` plays the film end to end.
+JUDGES.md                 the five-minute path for the panel
+src/core                  the one control engine: salinity, pumps, revenue
+src/phases                Simulation, Hardware, and At Scale
+src/visualization         the 3D farm
+src/demo                  the film: timeline, scenes, captions
+src/hardware              the wire format shared with the Arduino
+arduino/                  numbered sketches, one job each, in build order
+docs/                     sources, economics, the hardware build, the partnership
+public/demo               the voice and film files the site plays
+```
