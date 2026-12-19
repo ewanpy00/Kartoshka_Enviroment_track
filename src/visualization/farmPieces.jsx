@@ -243,13 +243,13 @@ export function SalicorniaBeds({ position = [0, 0, 0], vigour = 1 }) {
 /* ------------------------------------------------------------------ *
  * Zone 4 — shrimp basin, 18 x 12 m with earth berms.
  * ------------------------------------------------------------------ */
-export function ShrimpBasin({ position = [0, 0, 0], level = 1, density = 1 }) {
+export function ShrimpBasin({ filmTime, position = [0, 0, 0], level = 1, density = 1 }) {
   const water = useRef()
 
   useFrame(({ clock }) => {
     if (!water.current) return
     // Gentle swell so the surface does not read as a flat plastic slab.
-    water.current.position.y = 0.52 + Math.sin(clock.elapsedTime * 0.8) * 0.012
+    water.current.position.y = 0.52 + Math.sin((filmTime?.current ?? clock.elapsedTime) * 0.8) * 0.012
   })
 
   return (
@@ -291,7 +291,7 @@ export function ShrimpBasin({ position = [0, 0, 0], level = 1, density = 1 }) {
         />
       </mesh>
 
-      <ArtemiaSwarm density={density} level={level} />
+      <ArtemiaSwarm filmTime={filmTime} density={density} level={level} />
     </group>
   )
 }
@@ -301,7 +301,7 @@ export function ShrimpBasin({ position = [0, 0, 0], level = 1, density = 1 }) {
  * and a shimmer rather than individual animals — which is why the basin looked
  * empty before. Up close (during the tour) the individual specks resolve.
  */
-function ArtemiaSwarm({ density = 1, level = 1 }) {
+function ArtemiaSwarm({ filmTime, density = 1, level = 1 }) {
   const ref = useRef()
   const count = 420
 
@@ -321,7 +321,7 @@ function ArtemiaSwarm({ density = 1, level = 1 }) {
   useFrame(({ clock }) => {
     const pts = ref.current
     if (!pts) return
-    const t = clock.elapsedTime
+    const t = (filmTime?.current ?? clock.elapsedTime)
     const arr = pts.geometry.attributes.position.array
     for (let i = 0; i < count; i++) {
       // Lazy drift, the way a brine shrimp cloud actually moves.
@@ -515,6 +515,7 @@ const DROPS = 5
  * the same component works for the linear, ring and block plans.
  */
 export function FlowPipe({
+  filmTime,
   from = [0, 0],
   to = [1, 0],
   y = 2.1,
@@ -544,7 +545,7 @@ export function FlowPipe({
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.1)
     flow.current += ((active ? 1 : 0) - flow.current) * Math.min(dt * 5, 1)
-    const f = flow.current
+    const f = filmTime ? Number(active) : flow.current
 
     if (tubeRef.current) tubeRef.current.material.emissiveIntensity = f * 0.45
     if (lampRef.current) {
@@ -553,9 +554,11 @@ export function FlowPipe({
     }
     const speedNow = speedRef.current
     // Default 0.33 used to spin at 14 rad/s. Keep that, and follow the slider.
-    if (rotorRef.current)
-      rotorRef.current.rotation.x += dt * f * speedNow * (14 / 0.33)
-    phase.current = (phase.current + dt * speedNow) % 1
+    if (rotorRef.current) {
+      const speed = f * speedNow * (14 / 0.33)
+      rotorRef.current.rotation.x = filmTime ? filmTime.current * speed : rotorRef.current.rotation.x + dt * speed
+    }
+    phase.current = filmTime ? (filmTime.current * speedNow) % 1 : (phase.current + dt * speedNow) % 1
 
     dropsRef.current.forEach((drop, i) => {
       if (!drop) return

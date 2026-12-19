@@ -1,3 +1,3 @@
-import hardwareDemoVideo from '../../assets/hardware-demo.mp4'
+import hardwareDemoVideo from '../../assets/halocycle-hardware.mp4'
 
 export const DEMO_VIDEO_SRC = hardwareDemoVideo

@@ -72,18 +72,7 @@
     overflow: hidden;
   }
 
-  /* Clip to the leaves. The wordmark does not fit this rail. */
-  .sidebar .brand {
-    width: 52px;
-    height: 40px;
-  }
-
-  .sidebar .brand-logo {
-    width: 176px;
-    height: 176px;
-    margin: -64px 0 0 -16px;
-  }
-
+  .sidebar .brand span,
   .sidebar-brand .tagline,
   .nav-item span {
     display: none;

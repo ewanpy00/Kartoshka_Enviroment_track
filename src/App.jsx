@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { LogIn, LogOut, Play } from 'lucide-react'
 import SimulatorPhase from './phases/SimulatorPhase'
 import RealFarmPhase from './phases/RealFarmPhase'
@@ -9,27 +9,25 @@ import Sidebar, { NAV } from './components/Sidebar'
 import { NotificationsPage, SettingsPage } from './pages/SectionPage'
 import DataPage from './pages/DataPage'
 import { useAuth } from './auth/AuthContext'
-import DemoFilm from './demo/DemoFilm'
+import DemoFilm, { Welcome } from './film/DemoFilm'
 import './App.css'
 import './demo/PlatformTheme.css'
 
 export default function App() {
   const [view, setView] = useState('dashboard')
-  const [demoOpen, setDemoOpen] = useState(() => !window.__skipDemoAutostart)
-  const [demoReplay, setDemoReplay] = useState(false)
-  const demoTrigger = useRef(null)
-  const closeDemo = () => {
-    setDemoOpen(false)
-    setView('dashboard')
-    requestAnimationFrame(() => demoTrigger.current?.focus())
-  }
+  // The film is the front door: a welcome screen on open, replayed from the header.
+  const [film, setFilm] = useState('welcome')
   const [loginOpen, setLoginOpen] = useState(false)
   const { user, signOut } = useAuth()
   const pageTitle = NAV.find((item) => item.id === view)?.label ?? 'Dashboard'
 
+  if (film === 'welcome') {
+    return <Welcome onPlay={() => setFilm('play')} onExplore={() => setFilm(null)} />
+  }
+  if (film === 'play') return <DemoFilm onExit={() => setFilm(null)} />
+
   return (
-    <>
-    <div className="app" inert={demoOpen ? '' : undefined}>
+    <div className="app">
       <Sidebar view={view} onChange={setView} />
       <div className="app-body">
         <header className="app-header">
@@ -38,9 +36,9 @@ export default function App() {
               <p className="page-title">{pageTitle}</p>
             </div>
             <div className="header-actions">
-              <button ref={demoTrigger} type="button" className="header-btn demo-trigger"
-                onClick={() => { setDemoReplay(true); setDemoOpen(true) }}>
-                <Play size={15} /><span>Demo</span>
+              <button type="button" className="header-btn demo-trigger" onClick={() => setFilm('play')}>
+                <Play size={15} />
+                <span>Demo</span>
               </button>
               {user ? (
                 <button
@@ -71,17 +69,20 @@ export default function App() {
 
         <LoginDialog open={loginOpen} onClose={() => setLoginOpen(false)} />
 
-        {!demoOpen && (view === 'dashboard' || view === 'settings') && (
-          <SimulatorPhase onNavigate={setView} />
+        {/* Not rendered under the film: it runs its own copies, and two 3D scenes would compete. */}
+        {!film && (
+          <>
+            {(view === 'dashboard' || view === 'settings') && (
+              <SimulatorPhase onNavigate={setView} />
+            )}
+            {view === 'hardware' && <HardwarePhase />}
+            {view === 'scale' && <RealFarmPhase />}
+            {view === 'data' && <DataPage />}
+            {view === 'notifications' && <NotificationsPage />}
+            {view === 'settings' && <SettingsPage />}
+          </>
         )}
-        {view === 'hardware' && <HardwarePhase />}
-        {view === 'scale' && <RealFarmPhase />}
-        {view === 'data' && <DataPage />}
-        {view === 'notifications' && <NotificationsPage />}
-        {view === 'settings' && <SettingsPage />}
       </div>
     </div>
-    {demoOpen && <DemoFilm onClose={closeDemo} replay={demoReplay} />}
-    </>
   )
 }

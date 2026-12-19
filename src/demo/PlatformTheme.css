@@ -210,14 +210,6 @@
   text-transform: uppercase;
   color: var(--accent);
 }
-.demo-highlight {
-  position: fixed;
-  z-index: 1000;
-  border: 2px solid #a6c782;
-  border-radius: 16px;
-  box-shadow: 0 0 0 9999px #10261d45;
-  pointer-events: none;
-}
 @media (max-width: 768px) {
   .app .sidebar-brand {
     padding: 5px;
@@ -296,14 +288,3 @@
     padding-top: 12px;
   }
 }
-
-/* Keep the existing header controls reachable while the automated pass runs. */
-html[data-demo-running] .app-header {
-  z-index: 1010;
-}
-.app .demo-trigger[aria-pressed='true'] {
-  background: #244e38;
-  color: white;
-}
-
-html[data-demo-running] .app-body :is(section, header, figure, aside, .card, .farm-simulator, .metrics-panel) { scroll-margin-top: 90px; }

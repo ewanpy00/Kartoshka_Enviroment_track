@@ -1,0 +1,56 @@
+[
+  [
+    "The coast",
+    [
+      "Along the Al Dhafra coast, four plants turn seawater into fresh water. Let’s look inside Mirfa Two.",
+      "Under pressure, water passes through a membrane. The salt stays behind.",
+      "In this example, forty percent becomes fresh water. The other sixty percent leaves as concentrated brine.",
+      "Where does that brine go? Back to the sea, into evaporation ponds, or into the soil.",
+      "As salt builds up, it can damage marine habitats and make it harder for crops to grow."
+    ]
+  ],
+  [
+    "The farms",
+    [
+      "Inland, around eight thousand farms in Al Dhafra draw water from wells.",
+      "Each dot represents ten farms. As the water gets saltier, fewer crops can survive.",
+      "In our regional estimate, ninety-nine percent face limits on what they can grow.",
+      "What if we could put that salt water to work?"
+    ]
+  ],
+  [
+    "The loop",
+    [
+      "Halocycle routes water according to how much salt it carries.",
+      "The freshest water goes to the date palms first.",
+      "The runoff feeds Salicornia, a crop that thrives in salty water.",
+      "In the next pond, brine shrimp grow in even saltier water. We can sell them as fish feed.",
+      "The sun evaporates the remaining water, leaving salt ready to harvest.",
+      "We collect the salt instead of letting it build up in the soil."
+    ]
+  ],
+  [
+    "The return",
+    [
+      "What could that harvest earn? Our model starts with twenty-five thousand dollars in annual sales per farm.",
+      "Fifty farms sharing infrastructure could bring in one and a quarter million dollars a year.",
+      "Across eight thousand farms, that would mean two hundred million dollars in potential annual sales."
+    ]
+  ],
+  [
+    "The prototype",
+    [
+      "The first tank holds three pumps and a salinity probe.",
+      "With each spoonful of salt, the probe measures the changing concentration.",
+      "The display shows the demo target. Here, the controller selects Salicornia.",
+      "A relay switches on the selected pump. Saltier water goes to the brine shrimp.",
+      "The saltiest water goes to the last tank, where it evaporates and leaves salt behind."
+    ]
+  ],
+  [
+    "Halocycle",
+    [
+      "Brine is a crop we haven’t harvested yet."
+    ]
+  ]
+]

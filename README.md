@@ -1,8 +1,10 @@
-# Liwa Farms — Closed-Loop Salinity Solution
+# Hello Cycle — Closed-Loop Salinity Solution
+
+![Hello Cycle simulation showing the well, date palms, Salicornia beds, shrimp basin, salt pans and soil plots](docs/halocycle-simulation.png)
 
 Desalination keeps about forty percent of the water. The other sixty percent leaves as brine, salty enough that it is cheaper to throw away than to clean. That brine is dumped, and the salt stays in the land and the sea around it.
 
-Desalination already works, and farms already use it. What is unfinished is the salty water left over: it is thrown away, and the salt stays in the land. Liwa Farms closes that gap. The leftover water goes to the date palms already on the farm, then to Salicornia, brine shrimp, and salt. The salt leaves as something that can be sold.
+Hello Cycle takes that unused water and runs it through a longer loop that pays its way back. The freshest water goes to the date palms already on the farm. What they leave behind grows Salicornia. Saltier water raises brine shrimp, sold as fish feed. The sun finishes what is left, and the salt is harvested. None of it goes back into the soil.
 
 Deployed site: [https://kartoshka-enviroment-track.vercel.app](https://kartoshka-enviroment-track.vercel.app)
 
@@ -10,7 +12,7 @@ Judges: open the deployed site, then read [JUDGES.md](JUDGES.md). That file is t
 
 ## Partnership
 
-Halocycle and [Tech Maze](<docs/partnership/Halocycle_and_Techmaze(MoU).pdf>) are working together on a machine that takes high-salinity reject water and grades the salt for farming, aquaculture, feed, and industrial use. Halocycle brings the process and the grading logic. Tech Maze designs, builds, and installs the prototype. The memorandum runs from 16 December 2026 to 16 December 2027. No money changes hands under it; each side covers its own costs.
+Hello Cycle and [Tech Maze](<docs/partnership/Halocycle_and_Techmaze(MoU).pdf>) are working together on a machine that takes high-salinity reject water and grades the salt for farming, aquaculture, feed, and industrial use. Hello Cycle brings the process and the grading logic. Tech Maze designs, builds, and installs the prototype. The memorandum runs from 16 December 2026 to 16 December 2027. No money changes hands under it; each side covers its own costs.
 
 ## What the site shows
 
@@ -24,7 +26,11 @@ The same loop is shown four ways, in the order of the pitch.
 
 **Data.** Every reading is logged — salinity at each stage, what each pump did, and why — so the result can be checked against the numbers.
 
-**Demo.** A six-scene, two-minute interactive film opens with a welcome screen. Press Play for Kore narration, synchronized captions, the proposed loop, recorded bench hardware and an illustrative economic model. Pause, jump chapters, mute, toggle captions or inspect Sources & calculation. The ending holds until you enter the site or replay. The header's Demo button reopens it. The specification is in [docs/DEMO_PROMPT_FINAL.md](docs/DEMO_PROMPT_FINAL.md).
+The welcome screen offers **Play the demo** and **Explore the platform**. The platform’s **Demo** button also starts the narrated film. Use the timeline to seek anywhere, the header segments to change chapters, or the six simulation steps to jump to a farm stage. Space plays or pauses, the arrow keys seek five seconds, M mutes, F toggles fullscreen and Esc opens the dashboard.
+
+The player uses a single recorded narration track as its clock. The captions live in `src/film/script.json`. To regenerate the audio, run `python3 video-demo/film_voice.py --env /path/to/.env` with an OpenRouter key, then `python3 video-demo/mix_film.py` with FFmpeg installed. The generator reuses local WAV files under `video-demo/assets/film/` by zero-based chapter and line number. Remove changed clips from that cache before regenerating. The MP3 and clock file ship with the site. Playback needs no credentials.
+
+The prototype chapter uses three shots of the pump test timed to the narration. The camera follows the tubing while the controller photos appear in a separate panel. The standalone film ends with a six-second replay of the upper tube. The render scripts require OpenCV, NumPy, Pillow and FFmpeg. After changing its narration, run `python3 video-demo/cut_prototype.py "/path/to/MicrosoftTeams-video (1).mp4"` to align the hardware footage to the five cues in `src/film/clock.json`. Both cuts use the three LCD photographs in `video-demo/assets/targets/`. The 250, 600 and 1,100 ppm settings are for the hardware demonstration only. After mixing, run `python3 video-demo/render_hardware.py "/path/to/MicrosoftTeams-video (1).mp4"` for the standalone recording. The route labels explain the tank sequence and are not a live telemetry feed.
 
 ## Run it locally
 
@@ -48,19 +54,3 @@ npm run demo     # play the guided demo in a browser
 ## Where the numbers come from
 
 Stage salinities, yields, and prices are documented in [docs/MODEL-DATA.md](docs/MODEL-DATA.md). The bench build, including which wires go where, is in [docs/HARDWARE-BUILD.md](docs/HARDWARE-BUILD.md).
-
-## How the work is organised
-
-The decision logic is written once. The pages, the film, and the bench sketches only use it. Numbers and sources stay in documents, not buried in the pitch.
-
-```
-JUDGES.md                 the five-minute path for the panel
-src/core                  the one control engine: salinity, pumps, revenue
-src/phases                Simulation, Hardware, and At Scale
-src/visualization         the 3D farm
-src/demo                  the film: timeline, scenes, captions
-src/hardware              the wire format shared with the Arduino
-arduino/                  numbered sketches, one job each, in build order
-docs/                     sources, economics, the hardware build, the partnership
-public/demo               the voice and film files the site plays
-```
