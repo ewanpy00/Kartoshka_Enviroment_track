@@ -6,6 +6,10 @@ Liwa Farms takes that unused water and runs it through a longer loop that pays i
 
 Live site: https://kartoshka-enviroment-track.vercel.app
 
+## Partnership
+
+Halocycle and [Tech Maze](<docs/partnership/Halocycle_and_Techmaze(MoU).pdf>) are working together on a machine that takes high-salinity reject water and grades the salt for farming, aquaculture, feed, and industrial use. Halocycle brings the process and the grading logic. Tech Maze designs, builds, and installs the prototype. The memorandum runs from 16 December 2026 to 16 December 2027. No money changes hands under it; each side covers its own costs.
+
 ## What the site shows
 
 The same loop is shown four ways, in the order of the pitch.
