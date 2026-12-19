@@ -4,9 +4,9 @@ Desalination keeps about forty percent of the water. The other sixty percent lea
 
 Desalination already works, and farms already use it. What is unfinished is the salty water left over: it is thrown away, and the salt stays in the land. Liwa Farms closes that gap. The leftover water goes to the date palms already on the farm, then to Salicornia, brine shrimp, and salt. The salt leaves as something that can be sold.
 
-Live site: https://kartoshka-enviroment-track.vercel.app
+Deployed site: [https://kartoshka-enviroment-track.vercel.app](https://kartoshka-enviroment-track.vercel.app)
 
-Judges: start with [JUDGES.md](JUDGES.md). It is a five-minute path through the live site, the Al Dhafra figures, the bench rig, and the sources.
+Judges: open the deployed site, then read [JUDGES.md](JUDGES.md). That file is the five-minute path through the demo, the Al Dhafra figures, the bench rig, and the sources.
 
 ## Partnership
 
