@@ -169,7 +169,7 @@ To reproduce the 45-second prototype film from saved assets: `python3 video-demo
 
 ## Partnership
 
-No proven partnership documentation (signed letter, recorded agreement, or partner confirmation messages) is included in this repository. We are not claiming partnership bonus points without proof.
+Hello Cycle and [Tech Maze](<docs/partnership/Halocycle_and_Techmaze(MoU).pdf>) are working together on a machine that takes high-salinity reject water and grades the salt for farming, aquaculture, feed, and industrial use. Hello Cycle brings the process and the grading logic. Tech Maze designs, builds, and installs the prototype. The memorandum runs from 16 December 2026 to 16 December 2027. No money changes hands under it; each side covers its own costs.
 
 ## History of the work
 
